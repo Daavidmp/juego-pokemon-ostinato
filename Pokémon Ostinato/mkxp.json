@@ -33,7 +33,7 @@
     //==========================================================================
     "integerScalingActive": true,
     "integerScalingLastMile": true,
-    "smoothScaling": 1,
+    "smoothScaling": 0,
     "smoothScalingMipmaps": true,
     //==========================================================================
     // Things you may want to/should change.
