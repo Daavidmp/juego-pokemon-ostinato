@@ -119,3 +119,51 @@ for es, id_ in TIPOS.items():
 col = json.load(open(os.path.join(D, 'tipos.json'), encoding='utf-8'))
 print({TIPOS[k]: v for k, v in col.items()})
 print('hecho')
+
+# --- 2026-11-24 (2) ---------------------------------------------------------
+# iconos de la barra ya ampliados (sin zoom en el juego: nada de dientes de sierra)
+for i in range(1, 5):
+    m = Image.open(os.path.join(S, 'icono%d.png' % i)).split()[3]
+    w0, h0 = m.size
+    for k, esc in ((1, 1.05), (2, 1.10), (3, 1.15)):
+        w1, h1 = round(w0 * esc), round(h0 * esc)
+        a = m.resize((w1, h1), Image.LANCZOS)
+        im = Image.new('RGBA', (w1, h1), (0, 0, 0, 0)); im.putalpha(a)
+        im.save(OUT + 'icono%d_sel%d.png' % (i, k))
+
+# flechas azules hacia abajo (lo que se ha bajado)
+def flecha_abajo(nombre, a, w=40):
+    c = capa(w, 44); d = ImageDraw.Draw(c)
+    x = w / 2
+    pts = [(x, 38), (x + a, 20), (x + a * .44, 20), (x + a * .44, 4), (x - a * .44, 4), (x - a * .44, 20), (x - a, 20)]
+    sp = [(px * SS, py * SS) for px, py in pts]
+    d.polygon(sp, fill=hexc('3C82DC') + (255,))
+    d.line(sp + [sp[0]], fill=hexc('173E78') + (255,), width=int(1.5 * SS), joint='curve')
+    baja(c, w, 44).save(OUT + nombre)
+flecha_abajo('flecha_azul_g.png', 16)
+flecha_abajo('flecha_azul_p.png', 13, 32)
+
+# la banda de los mensajes a todo el ancho (MensajeAncho): rgba(0,0,0,.8) y su linea de luz arriba
+C = os.path.dirname(OUT.rstrip('/')) + '/'
+b = Image.new('RGBA', (1920, 150), (0, 0, 0, 204))
+linea = np.zeros((4, 1920, 4), np.uint8); linea[..., :3] = 255
+xs = np.arange(1920) / 1920.0
+al = np.where(xs < .2, xs / .2, np.where(xs > .8, (1 - xs) / .2, 1.0)) * .55
+linea[..., 3] = (al * 255).astype(np.uint8)[None, :]
+b.alpha_composite(Image.fromarray(linea), (0, 0))
+b.save(C + 'banda_ancha.png')
+# la flechita de "sigue": triangulo blanco con borde oscuro (34x24)
+c = capa(34, 24); d = ImageDraw.Draw(c)
+sp = [(3 * SS, 3 * SS), (17 * SS, 20 * SS), (31 * SS, 3 * SS)]
+d.polygon(sp, fill=(255, 255, 255, 255))
+d.line(sp + [sp[0]], fill=hexc('111111') + (255,), width=2 * SS, joint='curve')
+baja(c, 34, 24).save(C + 'flecha_mensaje.png')
+print('hecho 2')
+
+# --- debilidades compactas (cuando no caben en una fila): circulo de 40, icono de 29
+for es, id_ in TIPOS.items():
+    Image.open(os.path.join(D, 'assets4', 'tipo_%s.png' % es)).convert('RGBA').resize((29, 29), Image.LANCZOS).save(OUT + 'tipos/%s_p.png' % id_)
+sh = Image.new('RGBA', (56, 56), (0, 0, 0, 0))
+ImageDraw.Draw(sh).ellipse([8, 10, 47, 49], fill=(0, 0, 0, 64))
+sh.filter(ImageFilter.GaussianBlur(1.5)).save(OUT + 'sombra_tipo_p.png')
+print('hecho 3')

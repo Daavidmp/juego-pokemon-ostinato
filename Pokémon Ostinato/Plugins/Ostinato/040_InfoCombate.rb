@@ -368,14 +368,15 @@ class OstInfoModal
     @sprites["capa"].bitmap = Bitmap.new(OstInfo::ANCHO, OstCombate::ALTO)
     @sprites["capa"].x = OstInfo::X
     @sprites["capa"].z = 3
+    # los iconos van ya ampliados en sus PNG (1,05 / 1,10 / 1,15, suavizados):
+    # sin zoom del juego, que los pixelaba
     @iconos = []
-    @zoom_icono = [1.0, 1.0, 1.0, 1.0]
+    @paso_icono = [0, 0, 0, 0]
+    @cambio_icono = 0.0
     OstInfo::PESTANAS.each_with_index do |(x, y, w, h), i|
       s = Sprite.new(@viewport)
-      s.ox = w / 2.0
-      s.oy = h / 2.0
-      s.x = OstInfo::X + x + w / 2.0
-      s.y = y + h / 2.0
+      s.x = (OstInfo::X + x + w / 2.0).round
+      s.y = (y + h / 2.0).round
       s.z = 4
       @iconos.push(s)
     end
@@ -480,10 +481,15 @@ class OstInfoModal
   # los iconos crecen y los dibujos se mueven
   def actualizar
     ahora = System.uptime
+    # el de la vista actual crece en 160 ms (tres pasos ya dibujados)
+    paso = [((ahora - @cambio_icono) / 0.16 * 3).floor + 1, 3].min
     @iconos.each_with_index do |s, i|
-      meta = (i == @vista) ? 1.15 : 1.0
-      @zoom_icono[i] += (meta - @zoom_icono[i]) * 0.3
-      s.zoom_x = s.zoom_y = @zoom_icono[i]
+      p = (i == @vista) ? paso : 0
+      next if @paso_icono[i] == p && s.bitmap
+      @paso_icono[i] = p
+      s.bitmap = OstInfo.bmp((p == 0) ? "icono#{i + 1}.png" : "icono#{i + 1}_sel#{p}.png")
+      s.ox = s.bitmap.width / 2
+      s.oy = s.bitmap.height / 2
     end
     @animados.each do |s, d, k|
       next if s.disposed? || d[1] <= 1
@@ -520,9 +526,8 @@ class OstInfoModal
     @extra.each { |s| s.dispose if !s.disposed? }
     @extra = []
     @animados = []
-    @iconos.each_with_index do |s, i|
-      s.bitmap = OstInfo.bmp("icono#{i + 1}#{(i == v) ? '_sel' : ''}.png")
-    end
+    @cambio_icono = System.uptime
+    actualizar
     b = @sprites["capa"].bitmap
     b.clear
     @sprites["radar"].visible = (v == 0)
@@ -651,26 +656,28 @@ class OstInfoModal
       end
       OstInfo::ESTADISTICAS.each_with_index do |(st, nom), k|
         y = y0 + 70 + k * 48
-        sube = (bt.stages[st] rescue 0).to_i
-        sube = 0 if sube < 0
-        sube = 6 if sube > 6
+        # +1..+6: flechas rojas hacia arriba; -1..-6: flechas azules hacia abajo
+        etapa = (bt.stages[st] rescue 0).to_i
+        etapa = 6 if etapa > 6
+        etapa = -6 if etapa < -6
+        cuantas = etapa.abs
+        tam = doble ? "p" : "g"
+        fl = OstInfo.bmp((etapa < 0) ? "flecha_azul_#{tam}.png" : "flecha_#{tam}.png")
         if doble
           OstInfo.letra(b, OstInfo::F600, 24)
           OstInfo.texto(b, x0 + 18, y + 31.6, nom, 0, 130)
           sx = x0 + 140
           paso = 36
-          fl = OstInfo.bmp("flecha_p.png")
         else
           OstInfo.letra(b, OstInfo::F600, 27)
           OstInfo.texto(b, 48, y + 32.8, nom, 0, 200)
           sx = 266
           paso = 72
-          fl = OstInfo.bmp("flecha_g.png")
         end
         pt = OstInfo.bmp("punto.png")
         6.times do |j|
           cx = sx + paso / 2 + j * paso
-          if j < sube
+          if j < cuantas
             b.blt(cx - fl.width / 2, y - 1, fl, fl.rect)
           else
             b.blt(cx - 7, y + 22 - 7, pt, pt.rect)
@@ -720,33 +727,104 @@ class OstInfoModal
     OstInfo.letra(b, OstInfo::F500, 28)
     OstInfo.parrafo(b, 48, 707, (datos ? datos.pokedex_entry : ""), 28, 690, OstInfo::C3A, 3)
     # debilidades: circulo del color del tipo con su icono, el nombre y x4 si toca
-    x = 48
     deb = OstInfo.debilidades(tipos)
     if deb.empty?
       OstInfo.letra(b, OstInfo::F600, 28)
-      OstInfo.texto(b, x, 976.2, "Ninguna", 0, 600)
+      OstInfo.texto(b, 48, 976.2, "Ninguna", 0, 600)
+      return
     end
-    deb.each do |t, x4|
-      sombra = OstInfo.bmp("sombra_tipo.png")
-      b.blt(x - 8, 933 - 8, sombra, sombra.rect)
-      col = OstInfo::COLOR_TIPO[t] || [130, 130, 130]
-      OstInfo.pildora(b, x, 933, 64, 64, Color.new(col[0], col[1], col[2]))
-      ic = OstInfo.bmp("tipos/#{t}.png")
-      b.blt(x + 9, 933 + 9, ic, ic.rect)
-      x += 64 + 12
-      OstInfo.letra(b, OstInfo::F600, 28)
+    # Como en el diseno (circulo de 64 y nombre a 28) si caben en una fila; si
+    # no, mas pequenas (circulo de 40 y nombre a 22) en una o dos filas; y si ni
+    # asi, solo los circulos.
+    grande = ost_medir_debil(b, deb, 64, 28, 22, 12, 30)
+    if grande.sum + 30 * (deb.length - 1) <= 690
+      ost_fila_debil(b, deb, 48, 933, 64, 28, 22, 12, 30)
+      return
+    end
+    filas = ost_repartir(ost_medir_debil(b, deb, 40, 22, 16, 8, 20), deb, 20, 690)
+    if filas.length <= 2
+      y0 = (filas.length == 1) ? 945 : 925
+      filas.each_with_index do |fila, r|
+        ost_fila_debil(b, fila, 48, y0 + r * 44, 40, 22, 16, 8, 20)
+      end
+    else
+      filas = ost_repartir(deb.map { 40 }, deb, 10, 690)
+      filas.each_with_index do |fila, r|
+        x = 48
+        fila.each do |t, x4|
+          ost_circulo_tipo(b, t, x, 925 + r * 44, 40)
+          ost_por4(b, x + 22, 925 + r * 44 - 4, 16) if x4
+          x += 50
+        end
+      end
+    end
+  end
+
+  # ancho de cada ficha de debilidad: circulo, hueco, nombre y x4
+  def ost_medir_debil(b, deb, lado, css, css4, hueco, _sep)
+    deb.map do |t, x4|
+      OstInfo.letra(b, OstInfo::F600, css)
+      w = lado + hueco + b.text_size(GameData::Type.get(t).name.to_s).width rescue lado
+      if x4
+        OstInfo.letra(b, OstInfo::F700, css4)
+        w += hueco + b.text_size(OstInfo::POR4).width + (css4 * 20 / 22.0).round
+      end
+      w
+    end
+  end
+
+  # reparte las fichas en filas de "ancho" px como mucho
+  def ost_repartir(anchos, deb, sep, ancho)
+    filas = [[]]
+    usado = 0
+    deb.each_with_index do |d, i|
+      extra = filas[-1].empty? ? anchos[i] : sep + anchos[i]
+      if usado + extra > ancho && !filas[-1].empty?
+        filas.push([])
+        usado = anchos[i]
+      else
+        usado += extra
+      end
+      filas[-1].push(d)
+    end
+    return filas
+  end
+
+  def ost_circulo_tipo(b, t, x, y, lado)
+    pequeno = (lado < 64)
+    sombra = OstInfo.bmp(pequeno ? "sombra_tipo_p.png" : "sombra_tipo.png")
+    b.blt(x - 8, y - 8, sombra, sombra.rect)
+    col = OstInfo::COLOR_TIPO[t] || [130, 130, 130]
+    OstInfo.pildora(b, x, y, lado, lado, Color.new(col[0], col[1], col[2]))
+    ic = OstInfo.bmp(pequeno ? "tipos/#{t}_p.png" : "tipos/#{t}.png")
+    b.blt(x + (lado - ic.width) / 2, y + (lado - ic.height) / 2, ic, ic.rect)
+  end
+
+  # la etiqueta negra "x4" (alto y radio en proporcion a su letra)
+  def ost_por4(b, x, y, css4)
+    OstInfo.letra(b, OstInfo::F700, css4)
+    alto = (30 * css4 / 22.0).round
+    w = b.text_size(OstInfo::POR4).width + (css4 * 20 / 22.0).round
+    OstInfo.redondo(b, x, y, w, alto, (8 * css4 / 22.0).round, Color.new(35, 35, 35))
+    OstInfo.texto(b, x, y + (alto - css4 * 1.2) / 2.0 + css4, OstInfo::POR4, 1, w, OstInfo::BLANCO)
+    return w
+  end
+
+  # una fila de fichas: circulo, nombre (centrado con el circulo) y x4
+  def ost_fila_debil(b, fila, x, y, lado, css, css4, hueco, sep)
+    fila.each do |t, x4|
+      ost_circulo_tipo(b, t, x, y, lado)
+      x += lado + hueco
+      OstInfo.letra(b, OstInfo::F600, css)
       nom = GameData::Type.get(t).name rescue t.to_s
-      OstInfo.texto(b, x, 976.2, nom, 0, 300)
+      OstInfo.texto(b, x, y + (lado - css * 1.2) / 2.0 + css, nom, 0, 300)
       x += b.text_size(nom).width
       if x4
-        x += 12
-        OstInfo.letra(b, OstInfo::F700, 22)
-        w = b.text_size(OstInfo::POR4).width + 20
-        OstInfo.redondo(b, x, 950, w, 30, 8, Color.new(35, 35, 35))
-        OstInfo.texto(b, x, 973.8, OstInfo::POR4, 1, w, OstInfo::BLANCO)
-        x += w
+        x += hueco
+        alto = (30 * css4 / 22.0).round
+        x += ost_por4(b, x, (y + (lado - alto) / 2.0).round, css4)
       end
-      x += 30
+      x += sep
     end
   end
 end

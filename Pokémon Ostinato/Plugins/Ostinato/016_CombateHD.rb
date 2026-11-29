@@ -83,6 +83,20 @@ module OstCombate
     bitmap.draw_text(x, base - t, ancho, (t * 1.2).round, txt.to_s, alin)
   end
 
+  # Con medidas del diseno (Claude Design, Barlow): mkxp pinta la letra a un
+  # 87,5 % de lo pedido con letra() y la base 0,118 x tamano mas arriba
+  # (medido en la pildora de Pistola Agua). css = font-size del diseno;
+  # base = su linea base de verdad.
+  # (tamano de fuente = css x 0,7 / 0,6125 = css x 1,143; letra() pide mayusculas = tamano x 0,7)
+  def self.letra_css(bitmap, nombre, css)
+    letra(bitmap, nombre, css * 0.8)
+  end
+
+  def self.escribe_css(bitmap, x, base, txt, alin = 0, ancho = 800, color = Color.new(35, 35, 35))
+    t = bitmap.font.size
+    escribe(bitmap, x, (base + 0.118 * t).round, txt, alin, ancho, color)
+  end
+
   def self.rival_doble?; return @rival_doble; end
   def self.rival_doble=(v); @rival_doble = v; end
 
@@ -800,7 +814,12 @@ class Battle::Scene::CommandMenu
 
   alias ostcomb_dispose dispose
   def dispose
-    @ostLetras&.each { |l| l.bitmap.dispose if l && !l.disposed? && l.bitmap }
+    @ostLetras&.each do |l|
+      next if !l || l.disposed? || !l.bitmap
+      l.bitmap.dispose if !(@ostLetrasCache || {}).value?(l.bitmap)
+      l.bitmap = nil
+    end
+    ost_soltar_letras if @ostLetrasCache
     ostcomb_dispose
     @ostZona&.dispose
   end
@@ -824,21 +843,19 @@ class Battle::Scene::CommandMenu
     refresh
   end
 
+  # La elegida crece un 3 % en tres pasos (1,01 / 1,02 / 1,03) con piezas ya
+  # ampliadas y suavizadas (boton_s1.png...) y las letras escritas a su tamano:
+  # el zoom del juego las pixelaba (bordes en sierra).
+  OST_PASOS = [1.0, 1.01, 1.02, 1.03]
+
   alias ostcomb_refresh refresh
   def refresh
     return ostcomb_refresh if !@ost
+    ost_soltar_letras
+    @ostPaso ||= [0, 0, 0, 0]
     4.times do |i|
-      t = @textos[i + 1]
-      hay = !nil_or_empty?(t)
-      sel = (i == @index)
-      @ostFondo[i].bitmap = OstCombate.bmp(sel ? "boton_sel" : "boton")
-      b = @ostLetras[i].bitmap
-      b.clear
-      if hay
-        OstCombate.letra(b, OstCombate::F_TITULO, 28)
-        OstCombate.escribe(b, 39, 64, t.to_s, 0, 220,
-                           sel ? Color.new(255, 255, 255) : Color.new(35, 35, 35))
-      end
+      hay = !nil_or_empty?(@textos[i + 1])
+      ost_pintar(i)
       ["fondo_#{i}", "icono_#{i}", "letras_#{i}", "zona_#{i}"].each do |k|
         @visibility[k] = hay
         @sprites[k].visible = @visible && hay if @sprites[k]
@@ -846,15 +863,63 @@ class Battle::Scene::CommandMenu
     end
   end
 
+  def ost_soltar_letras
+    (@ostLetrasCache || {}).each_value { |b| b.dispose if b && !b.disposed? }
+    @ostLetrasCache = {}
+  end
+
+  def ost_letras(i, paso, sel)
+    clave = [i, paso, sel]
+    b = @ostLetrasCache[clave]
+    return b if b && !b.disposed?
+    s = OST_PASOS[paso]
+    b = Bitmap.new((OST_W * s).round, (OST_H * s).round)
+    t = @textos[i + 1]
+    if !nil_or_empty?(t)
+      OstCombate.letra(b, OstCombate::F_TITULO, 28 * s)
+      OstCombate.escribe(b, (39 * s).round, (64 * s).round, t.to_s, 0, (230 * s).round,
+                         sel ? Color.new(255, 255, 255) : Color.new(35, 35, 35))
+    end
+    @ostLetrasCache[clave] = b
+    return b
+  end
+
+  # pone las piezas del boton i en su paso de tamano
+  def ost_pintar(i)
+    p = @ostPaso[i]
+    s = OST_PASOS[p]
+    sel = (i == @index)
+    suf = (p > 0) ? "_s#{p}" : ""
+    f = @ostFondo[i]
+    f.bitmap = OstCombate.bmp((sel ? "boton_sel" : "boton") + suf)
+    f.ox = f.bitmap.width / 2.0
+    f.oy = f.bitmap.height / 2.0
+    nombre, ix, iy = OST_ICONO[i]
+    ic = @ostIcono[i]
+    ic.bitmap = OstCombate.bmp(nombre + suf)
+    ic.ox = (OST_W / 2.0 - ix) * s
+    ic.oy = (OST_H / 2.0 - iy) * s
+    l = @ostLetras[i]
+    viejo = l.bitmap
+    l.bitmap = ost_letras(i, p, sel)
+    # el bitmap vacio del principio (no es de la cache)
+    viejo.dispose if viejo && viejo != l.bitmap && !viejo.disposed? && !@ostLetrasCache.value?(viejo)
+    l.ox = l.bitmap.width / 2.0
+    l.oy = l.bitmap.height / 2.0
+    [f, ic, l].each { |sp| sp.zoom_x = sp.zoom_y = 1.0 }
+  end
+
   def update
     super
     return if !@ost || !@ostFondo
+    @ostPaso ||= [0, 0, 0, 0]
+    @ostTic = ((@ostTic || 0) + 1) % 3     # un paso cada 3 fotogramas (~150 ms en total)
+    return if @ostTic != 0
     4.times do |i|
-      meta = (i == @index) ? OST_GRANDE : 1.0
-      @ostZoom[i] += (meta - @ostZoom[i]) * 0.35
-      [@ostFondo[i], @ostIcono[i], @ostLetras[i]].each do |s|
-        s.zoom_x = s.zoom_y = @ostZoom[i] if s && !s.disposed?
-      end
+      meta = (i == @index) ? 3 : 0
+      next if @ostPaso[i] == meta
+      @ostPaso[i] += (meta > @ostPaso[i]) ? 1 : -1
+      ost_pintar(i)
     end
   end
 end
@@ -978,7 +1043,13 @@ class Battle::Scene::FightMenu
 
   alias ostcomb_dispose dispose
   def dispose
-    @ostLetras&.each { |l| l.bitmap.dispose if l && !l.disposed? && l.bitmap }
+    @ostLetras&.each do |l|
+      next if !l || l.disposed? || !l.bitmap
+      l.bitmap.dispose if !(@ostLetrasCache || {}).value?(l.bitmap)
+      l.bitmap = nil
+    end
+    (@ostLetrasCache || {}).each_value { |b| b.dispose if b && !b.disposed? }
+    @ostLetrasCache = {}
     @ostMega.bitmap.dispose if @ostMega && !@ostMega.disposed? && @ostMega.bitmap
     ostcomb_dispose
     @ostZona&.dispose
@@ -1017,39 +1088,84 @@ class Battle::Scene::FightMenu
     return ""
   end
 
+  # La elegida crece un 3,5 % en tres pasos con las pildoras ya ampliadas y
+  # suavizadas (ataques/TIPO_s1..s3.png) y el texto escrito a su tamano en cada
+  # paso: el zoom del juego dejaba los bordes y las letras en sierra.
+  OST_PASOS = [1.0, 1.012, 1.024, 1.035]
+
+  # el texto de la pildora i (nombre, eficacia, PP) a la escala del paso p
+  def ost_letras(i, p)
+    @ostLetrasCache ||= {}
+    b = @ostLetrasCache[[i, p]]
+    return b if b && !b.disposed?
+    k = OST_PASOS[p]
+    b = Bitmap.new((OST_W * k).round, (OST_H * k).round)
+    @ostLetrasCache[[i, p]] = b
+    m = ((@battler) ? @battler.moves : [])[i]
+    return b if !m || !m.id
+    t = ost_tipo(m)
+    color = OST_BLANCO.include?(t) ? Color.new(255, 255, 255) : Color.new(35, 35, 35)
+    # medidas del diseno (las pildoras de Claude Design): nombre 34 px con la
+    # base en 42 (57,5 sin eficacia), eficacia 19 px con base en 70, PP 40 px
+    # con base en 57; todo desde x 100 y los PP centrados en 512
+    OstCombate.letra_css(b, OstCombate::F_TITULO, 34.3 * k)
+    nombre = m.name.to_s
+    # si no cabe hasta la parte negra, mas pequena
+    css = 34.3
+    while css > 24 && b.text_size(nombre).width > 300 * k
+      css -= 1
+      OstCombate.letra_css(b, OstCombate::F_TITULO, css * k)
+    end
+    ef = ost_eficacia(m)
+    # sin la linea de la eficacia (ataques de estado, o en dobles), el nombre en medio
+    OstCombate.escribe_css(b, (98 * k).round, (ef.empty? ? 56.5 : 41) * k, nombre, 0, (320 * k).round, color)
+    if !ef.empty?
+      OstCombate.letra_css(b, OstCombate::F_ETIQUETA, 19 * k)
+      OstCombate.escribe_css(b, (99 * k).round, 70 * k, ef, 0, (300 * k).round, color)
+    end
+    if m.total_pp > 0
+      frac = m.pp.to_f / m.total_pp
+      col = (m.pp == 0) ? Color.new(255, 90, 90) : (frac <= 0.25) ? Color.new(255, 160, 70) :
+            (frac <= 0.5) ? Color.new(255, 225, 80) : Color.new(255, 255, 255)
+      OstCombate.letra_css(b, OstCombate::F_TEXTO, 40 * k)
+      OstCombate.escribe_css(b, ((OST_PP_X - 100) * k).round, 57 * k, "#{m.pp}/#{m.total_pp}", 1, (200 * k).round, col)
+    end
+    return b
+  end
+
+  # pildora y texto de i en su paso de tamano (girando sobre OST_GIRO)
+  def ost_pintar(i)
+    @ostPaso ||= [0, 0, 0, 0]
+    p = @ostPaso[i]
+    k = OST_PASOS[p]
+    m = ((@battler) ? @battler.moves : [])[i]
+    t = (m && m.id) ? ost_tipo(m) : "NORMAL"
+    pi = @ostPildora[i]
+    pi.bitmap = OstCombate.bmp("ataques/" + t + ((p > 0) ? "_s#{p}" : ""))
+    pi.ox = (OST_PAD + OST_W * OST_GIRO) * k
+    pi.oy = (OST_PAD + OST_H / 2.0) * k
+    l = @ostLetras[i]
+    viejo = l.bitmap
+    l.bitmap = ost_letras(i, p)
+    viejo.dispose if viejo && viejo != l.bitmap && !viejo.disposed? && !@ostLetrasCache.value?(viejo)
+    l.ox = OST_W * OST_GIRO * k
+    l.oy = OST_H / 2.0 * k
+    [pi, l].each { |s| s.zoom_x = s.zoom_y = 1.0 }
+  end
+
   def ost_dibujar(i)
     moves = (@battler) ? @battler.moves : []
     m = moves[i]
     hay = !!(m && m.id)
-    b = @ostLetras[i].bitmap
-    b.clear
-    if hay
-      t = ost_tipo(m)
-      @ostPildora[i].bitmap = OstCombate.bmp("ataques/" + t)
-      color = OST_BLANCO.include?(t) ? Color.new(255, 255, 255) : Color.new(35, 35, 35)
-      OstCombate.letra(b, OstCombate::F_TITULO, 24)
-      nombre = m.name.to_s
-      # si no cabe hasta la parte negra, mas pequena
-      cap = 24
-      while cap > 16 && b.text_size(nombre).width > 300
-        cap -= 1
-        OstCombate.letra(b, OstCombate::F_TITULO, cap)
-      end
-      ef = ost_eficacia(m)
-      # sin la linea de la eficacia (ataques de estado, o en dobles), el nombre en medio
-      OstCombate.escribe(b, 98, ef.empty? ? 57 : 42, nombre, 0, 320, color)
-      if !ef.empty?
-        OstCombate.letra(b, OstCombate::F_ETIQUETA, 14)
-        OstCombate.escribe(b, 99, 71, ef, 0, 300, color)
-      end
-      if m.total_pp > 0
-        frac = m.pp.to_f / m.total_pp
-        col = (m.pp == 0) ? Color.new(255, 90, 90) : (frac <= 0.25) ? Color.new(255, 160, 70) :
-              (frac <= 0.5) ? Color.new(255, 225, 80) : Color.new(255, 255, 255)
-        OstCombate.letra(b, OstCombate::F_TEXTO, 29)
-        OstCombate.escribe(b, OST_PP_X - 100, 60, "#{m.pp}/#{m.total_pp}", 1, 200, col)
-      end
+    # el texto cambia (PP, eficacia...): fuera lo guardado de esta pildora
+    @ostLetrasCache ||= {}
+    @ostLetrasCache.keys.select { |c| c[0] == i }.each do |c|
+      bm = @ostLetrasCache.delete(c)
+      next if !bm || bm.disposed?
+      @ostLetras[i].bitmap = nil if @ostLetras[i].bitmap == bm
+      bm.dispose
     end
+    ost_pintar(i)
     ["pildora_#{i}", "letras_#{i}", "button_#{i}"].each do |k|
       @visibility[k] = hay
       @sprites[k].visible = @visible && hay if @sprites[k]
@@ -1088,13 +1204,20 @@ class Battle::Scene::FightMenu
   def update
     super
     return if !@ost || !@ostPildora
+    @ostPaso ||= [0, 0, 0, 0]
+    @ostTic = ((@ostTic || 0) + 1) % 3     # un paso de tamano cada 3 fotogramas
     Pokemon::MAX_MOVES.times do |i|
       sel = (i == @index)
-      @ostZoom[i] += ((sel ? 1.035 : 1.0) - @ostZoom[i]) * 0.35
+      if @ostTic == 0
+        meta = sel ? 3 : 0
+        if @ostPaso[i] != meta
+          @ostPaso[i] += (meta > @ostPaso[i]) ? 1 : -1
+          ost_pintar(i)
+        end
+      end
       @ostDx[i] += ((sel ? -10.0 : 0.0) - @ostDx[i]) * 0.35
       [@ostPildora[i], @ostLetras[i]].each do |s|
         next if !s || s.disposed?
-        s.zoom_x = s.zoom_y = @ostZoom[i]
         s.x = OST_X + OST_W * OST_GIRO + @ostDx[i].round
       end
     end
@@ -1327,6 +1450,7 @@ class Battle::Scene
     ret = -1
     mouseState = pbInitializeMouseState
     infoState = pbInitializeMouseState   # la barra "Y Info" (040)
+    xState = pbInitializeMouseState      # la barra X, accion rapida (043)
     loop do
       oldIndex = cw.index
       pbUpdate(cw)
@@ -1334,7 +1458,13 @@ class Battle::Scene
         ost_abrir_info(idxBattler)
         mouseState = pbInitializeMouseState
         infoState = pbInitializeMouseState
+        xState = pbInitializeMouseState
         next
+      end
+      if respond_to?(:ost_x_pedida?) && ost_x_pedida?(cw, xState, mode)
+        pbPlayDecisionSE
+        ret = ost_accion_rapida
+        break
       end
       if Input.trigger?(Input::UP)
         cw.index = ost_fila_siguiente(cw, -1, proc { |i| !nil_or_empty?(texts[i + 1]) })
@@ -1381,6 +1511,7 @@ class Battle::Scene
     needRefresh = false
     mouseState = pbInitializeMouseState
     megaState = pbInitializeMouseState   # el del boton de mega: el de los ataques cuenta por indice
+    infoState = pbInitializeMouseState   # la barra "Y Info": quita y pone la banda del ataque (044)
     loop do
       if needFullRefresh
         pbShowWindow(FIGHT_BOX)
@@ -1422,6 +1553,22 @@ class Battle::Scene
         else
           needFullRefresh = true
           needRefresh = true
+        end
+      end
+      # la Y (o pinchar "Y Info") quita y pone la info del ataque; Escape la quita
+      if cw.respond_to?(:ost_info_poner)
+        pulsaY = Input.trigger?(Input::SPECIAL) || (Input.triggerex?(:Y) rescue false)
+        if !pulsaY && cw.ost_y_barra
+          pulsaY = !!(pbCheckMouseButtons([cw.ost_y_barra], infoState) rescue false)
+        end
+        if pulsaY
+          pbPlayCursorSE
+          cw.ost_info_poner(!cw.ost_info_puesta?)
+          next
+        elsif Input.trigger?(Input::BACK) && cw.ost_info_puesta?
+          pbPlayCancelSE
+          cw.ost_info_poner(false)
+          next
         end
       end
       if Input.trigger?(Input::USE)
@@ -1713,7 +1860,10 @@ module OstCombate
   PRONOMBRES = "(?:te|le|les|se|lo|la|os|nos)"
 
   def self.plural(battle, msg)
-    return msg if !msg.is_a?(String) || !battle.opponent
+    return msg if !msg.is_a?(String)
+    # la traduccion junta "de"/"a" con "el Wooloo salvaje": "del", "al"
+    msg = msg.gsub(/\b([Dd])e el\b/) { "#{$1}el" }.gsub(/\b([Aa]) el\b/) { "#{$1}l" }
+    return msg if !battle.opponent
     battle.opponent.each do |t|
       next if !t || !PAREJAS.include?(t.trainer_type)
       nombre = Regexp.escape(t.full_name)

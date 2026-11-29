@@ -547,3 +547,18 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   Graphics/UI/Ostinato/Combate/info/ (las genera recursos/info_combate/piezas_info.py desde el diseno: barras en la diagonal del dibujo,
   x = 1744,7 - 0,3665*y). Letra nueva Fonts/OstMedia.ttf (Barlow Semi Condensed Medium, OFL). 016 llama a
   ost_info_pedida?/ost_abrir_info desde pbCommandMenuEx. Probado escondido en individual (ruta 1) y doble (colegas).
+- MENSAJES A TODO EL ANCHO (2026-11-24, 041_BandaMensajes.rb, maqueta MensajeAncho, variante "tu ficha sube"): banda
+  Combate/banda_ancha.png en y 930 (150 de alto) que entra desde abajo en 0,26 s; texto a x 96, base 1020, letra 44
+  (dos lineas: sube media linea); flechita Combate/flecha_mensaje.png a la derecha, botando. Con mensaje, tus fichas
+  suben 150 (PokemonDataBox#ost_sube) y los botones y la X/Y salen por la derecha (CommandMenu#ost_animar); solo se
+  anima entre banda y menu. Info: bajadas con flechas azules hacia abajo; iconos de la barra ya ampliados en PNG.
+- X = ACCION RAPIDA (2026-11-24, 043_AccionRapida.rb, maqueta AccionRapida): la barra X lleva el ultimo objeto usado en
+  combate ($PokemonGlobal.ost_ultimo_objeto, se guarda con la partida): icono 36, nombre y "x5"; si no hay o no
+  queda, "Items". Con la X (Input::ACTION = Z; la X del teclado solo con mode 0; o pinchando) se usa sin abrir la
+  Mochila (Scene#pbItemMenu con @ost_rapido: Pocion al que elige, Poke Ball al primer rival en pie); si no, abre la
+  Mochila.
+- ANIMACIONES A 1920 (042_AnimacionesHD.rb): las celdas de foco "pantalla" se llevan por la linea usuario-objetivo
+  (antes salian arriba a la izquierda: Grunido) y todas crecen con el zoom de su Pokemon; la captura con Poke Ball
+  usa medidas de 1920 (copia de createProcesses de la v21 cambiada) y las bolas de todas las animaciones van a x2,5.
+- BOTONES DEL MENU sin zoom del juego: boton(_sel)_s1..s3 e icono_*_s1..s3 ya ampliados (1,01-1,03) con suavizado y
+  las letras escritas a su tamano en cada paso (016 CommandMenu#ost_pintar).
