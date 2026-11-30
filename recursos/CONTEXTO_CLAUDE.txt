@@ -592,3 +592,19 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   importado; se le quita el haz claro que pinta por su cuenta). 039 elige el fotograma por lo de lado que va el haz (0 hacia
   abajo, 5 de lado) y lo pone en espejo si el charco esta a la derecha. Compilado con recursos/bolas/compilar.py.
   Sin probar en el juego.
+
+24. LORE v5 EN EL JUEGO (2026-11-30; el lore nuevo esta en Documents/Pokemon-Ostinato/OSTINATO-v5-LORE.md y MANDA sobre la v4)
+- Resumen: Tacet villana pura (quiere ser la unica voz; el Silenciador vacia a la gente y ella se queda lo arrancado); los 8
+  gimnasios guardan trozos de un sello y las 8 medallas dan UN deseo al pie de la letra; Dolce junto las 8 y pidio «que a Kaia
+  no le pase nada» (por eso Kaia siente «nada» y Tacet no puede tocarla); Kaia quiere las 8 para que vuelva su padre; Sol se
+  lo revela al darle la primera medalla.
+- 025_ObraTeatro: RESONANTES con GIRATINA (miedo) en vez de DARKRAI (Darkrai es el septimo, encerrado). El texto de la obra no
+  cambia: «los Silenciadores» como plaga es el mito falso que Tacet critica.
+- 014_EleccionYCombate: tras elegir Lira, Arce le da a Kaia el estuche de Dolce («...una cosa muy importante que perteneció a
+  un familiar tuyo»; «Dejaré que descubras por ti misma de quién fue... consérvalo como si fuera oro») y a Lira uno normal.
+  EleTxt14-19 en dialogos_ostinato.txt (David las escribio). Es OBJETO CLAVE: MEDALCASE «Estuche de medallas» (Data/items.dat
+  escrito con el marshal del devkit + entrada en PBS/items.txt; icono Graphics/Items/MEDALCASE.png de PixelLab, 48x48).
+- Ruta 4 (028), al perder: SecTxt30 «Tenemos que hablar con la jefa sobre esta niña. Puede que nos ocasione algún que otro
+  problema.», SecTxt31 «La jefa está ansiosa por conseguir las llaves...», SecTxt32 «(La jefa... ¿Quién será?)».
+- Textos regenerados con recursos/herramientas/textos_guion.ps1 (powershell.exe) y plugins compilados con recursos/bolas/
+  compilar.py. Sin probar en el juego.

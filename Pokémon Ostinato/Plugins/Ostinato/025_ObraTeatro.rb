@@ -47,7 +47,7 @@ module OstObra
   RESONANTES = [
     # Pokemon,   x,    color de su esfera
     ["CRESSELIA", 529,  [248, 132, 186]],   # amor
-    ["DARKRAI",   695,  [160, 92, 220]],    # miedo
+    ["GIRATINA",  695,  [160, 92, 220]],    # miedo (Darkrai no: es el septimo, encerrado; lore v5)
     ["ZAPDOS",    879,  [255, 214, 64]],    # alegria
     ["MEWTWO",    1045, [76, 146, 240]],    # calma
     ["YVELTAL",   1209, [236, 64, 56]],     # ira

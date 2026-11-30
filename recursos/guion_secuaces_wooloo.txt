@@ -50,8 +50,8 @@ SecTxt27  Secuaz: No, no, no. Eso ha sido suerte. Pura suerte.
 SecTxt28  Secuaz: Quita de en medio. Si quieres que algo salga bien, hazlo tú misma.
       // Combate contra la secuaz chica. Si gana Kaia:
 SecTxt29  Secuaz: ...Vale. Ya está. Nos vamos.
-SecTxt30  Secuaz: La jefa se va a enterar de esto, niña.
-SecTxt31  Secuaz: Y la próxima vez no vamos a ser nosotros los que vengamos.
+SecTxt30  Secuaz: Tenemos que hablar con la jefa sobre esta niña. Puede que nos ocasione algún que otro problema.
+SecTxt31  Secuaz: La jefa está ansiosa por conseguir las llaves...
       // Se van corriendo por el camino.
 SecTxt32  Kaia: (La jefa... ¿Quién será?)
       // Si Kaia pierde cualquiera de los dos combates (se cura el equipo):

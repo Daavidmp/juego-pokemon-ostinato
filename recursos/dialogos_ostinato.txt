@@ -299,6 +299,15 @@ EleTxt09  Lira: Me toca a mí entonces. Elegiré a este.
 EleTxt12  (acotación): (Levanta la cabeza. Vuelve a bajarla.)
       // A continuación habla Arce diciendo que ya están preparadas para empezar con su viaje, recomienda salir por la salida sur del pueblo.
 EleTxt13  Arce: Ya estáis listas para empezar vuestro viaje. Os recomiendo salir por el sur del pueblo.
+      // Lore v5 (2026-11-30): Arce le da a Kaia el estuche de medallas de Dolce, sin decir de quién es.
+      // Va DESPUÉS de que elija Lira y ANTES de EleTxt13 en la escena (014). La paga es en el gimnasio 1: Sol lo reconoce.
+EleTxt14  Arce: Y por último, Kaia, tengo que darte una cosa muy importante que perteneció a un familiar tuyo.
+      // (le entrega el estuche: objeto clave MEDALCASE)
+EleTxt15  Narrador: Kaia ha recibido el Estuche de medallas.
+EleTxt16  Kaia: ¿Un estuche? ¿De un familiar mío?
+EleTxt17  Arce: Sí. Dejaré que descubras por ti misma de quién fue. Eso sí, consérvalo como si fuera oro.
+EleTxt18  Arce: Y para ti, Lira, un estuche para las medallas de gimnasio.
+EleTxt19  Lira: Gracias, profesora.
 
 
 ==============================================================================

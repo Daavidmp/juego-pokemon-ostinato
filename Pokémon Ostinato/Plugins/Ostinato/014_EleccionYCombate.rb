@@ -221,6 +221,15 @@ module OstinatoEleccion
     OstDlg.run(texto("EleTxt", 9, 9, "izq2"), artes)     # Me toca a mi entonces. Elegire a este.
     $game_switches[SW_LLEVADO[j]] = true
     refrescar
+    # Arce le da a Kaia el estuche de medallas de Dolce (objeto clave MEDALCASE), sin decir de
+    # quien es (lore v5; Sol lo reconoce en el gimnasio 1). A Lira le da uno normal.
+    OstDlg.run(texto("EleTxt", 14, 14, "izq"), artes)
+    begin
+      $bag.add(:MEDALCASE)
+    rescue
+    end
+    OstDlg.run([["EleTxt15", "cap"]], {})
+    OstDlg.run(texto("EleTxt", 16, 19, ["der", "izq", "izq", "izq2"]), artes)
     # y Arce las manda al sur
     OstDlg.run(texto("EleTxt", 13, 13, "izq"), artes)
     $game_switches[SW_ELEGIDO] = true

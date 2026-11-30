@@ -6478,6 +6478,14 @@ FieldUse = Direct
 Flags = KeyItem
 Description = Bicicleta plegable con la que se va más rápido que con deportivas.
 #-------------------------------
+[MEDALCASE]
+Name = Estuche de medallas
+NamePlural = Estuches de medallas
+Pocket = 8
+Price = 0
+Flags = KeyItem
+Description = Un estuche de cuero viejo con ocho huecos para medallas de gimnasio. Perteneció a un familiar de Kaia.
+#-------------------------------
 [OLDROD]
 Name = Caña Vieja
 NamePlural = Cañas Viejas
