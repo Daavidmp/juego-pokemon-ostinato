@@ -562,3 +562,33 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   usa medidas de 1920 (copia de createProcesses de la v21 cambiada) y las bolas de todas las animaciones van a x2,5.
 - BOTONES DEL MENU sin zoom del juego: boton(_sel)_s1..s3 e icono_*_s1..s3 ya ampliados (1,01-1,03) con suavizado y
   las letras escritas a su tamano en cada paso (016 CommandMenu#ost_pintar).
+- 2026-11-30 (sobre la ciudad x1,5 de 111x63): VUELVE EL METRO DE ANTES y se cierra el muro de la verja.
+  recursos/ciudad_mejoras/arreglo_ciudad.py (NO es repetible: se aplica sobre la copia copias/20261130_121202).
+  · Metro: los 6x8 tiles viejos (capa 1 del mapa de 74x42) ampliados x1,5 a px (1248,1392), en 116 tiles nuevos al final de
+    Ciudad_Gimnasio_grande.png (ids 6512-6627). Paso y prioridad de cada casilla = los de la casilla vieja que tenia debajo
+    (cupula por encima de Kaia, cuerpo bloqueado, escalera libre de x 41 a 45 con los eventos de llegada en la fila 51;
+    x 39-40 y 46-47 bloqueadas). El suelo 915 (bloquea) bajo el metro pasa a 590.
+  · Muro: la verja (x 54-58) y los restos de x 51, filas 17-21, con la columna sana x 52 (paso y prioridad de los muros: solo la
+    base, fila 21, bloquea).
+  · Comprobado leyendo los datos y con dibuja_mapa.py (dibuja cualquier mapa desde los .rxdata). Sin probar en el juego.
+- 2026-11-30 · PARCHES DE LO MAL RECORTADO (recursos/ciudad_mejoras/parches_ciudad.py, aplicado sobre copias/20261130_122832):
+  al redibujar con PixelLab los objetos se pegaron con el fondo de su imagen. Arreglado: raya blanca (fila 31,5, x 0-6) y barra
+  blanca (fila 43,5, x 105-111); contornos fantasma del muro de ladrillo de arriba; palos sueltos (x 46, 19, 9, 67,8) y la tabla
+  de x 64,7; borde ondulado entre el cesped y el adoquin junto al gimnasio (x 19); trozos de acera pegados a las farolas de x 42
+  (filas 8 y 14) y de abajo (x 42 y 50, fila 56); base de la farola de x 7 (fila 16) en espejo. Paso y prioridad iguales que
+  antes salvo la casilla (9, 30), que ahora es libre (bloqueaba el palito). 126 tiles nuevos.
+  PENDIENTE: fachadas cortadas por rectangulos de suelo (arriba del gimnasio, x 19-37 filas 0-2; x 74-80 fila 7), azoteas
+  montadas (x 0-6 filas 43-48; x 105-111 filas 27-33) y otros bordes de cesped rectos (x 70-74 filas 10-15; x 75-85 filas 7-10).
+
+23. GIMNASIO DISCOTECA EN NITIDO (2026-11-30, mapa 20, recursos/gimnasio_discoteca/interior_px.py)
+- El mapa 20 era la sala de Gemini reducida (borrosa). Ahora: PixelLab image_to_pixelart (fiel, init_image_strength 200,
+  1 generacion cada uno) en 4 cuadrantes de 512x384 solapados 32 px, cosidos por el centro del solape -> sala_pixelart.png
+  (992x736). Salia 1 px mas baja: se sube 1 px y todo cae donde dice 039_Discoteca.
+- Tileset 51 rehecho (705 tiles) con el MISMO paso y prioridad casilla a casilla (comprobado: 0 casillas cambian; eventos de
+  la puerta iguales). La bola de la capa 2 conserva su forma. Copia de lo anterior en gimnasio_discoteca/copias/20261130_124610.
+- Pictures/Discoteca rehechas con la sala nueva: brillan.png (alfa de antes), foco0-5 (recortes nitidos), bola00-23 (el brillo
+  de cada fotograma de antes aplicado a la bola nueva). brillan_halo, oscuridad, halo, haz, punto y baldosas, igual.
+- FOCOS POR FOTOGRAMAS (lo pidio David: girar el sprite se veia mal): foco_giro0-5 (PixelLab animate_object v3 sobre el foco
+  importado; se le quita el haz claro que pinta por su cuenta). 039 elige el fotograma por lo de lado que va el haz (0 hacia
+  abajo, 5 de lado) y lo pone en espejo si el charco esta a la derecha. Compilado con recursos/bolas/compilar.py.
+  Sin probar en el juego.

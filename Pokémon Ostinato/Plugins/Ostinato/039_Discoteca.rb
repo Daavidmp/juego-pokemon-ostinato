@@ -73,8 +73,8 @@ class OstDiscotecaLuces
       @sprites.push(s)
       [s, b]
     }
-    # bola: 24 fotogramas
-    @bola_frames = (0...24).map { |i| cargar("bola%02d" % i) }
+    # bola: 16 fotogramas (PixelLab, girando)
+    @bola_frames = (0...16).map { |i| cargar("bola%02d" % i) }
     @bola = Sprite.new(@vp)
     @bola.z = 3030
     @sprites.push(@bola)
@@ -86,11 +86,13 @@ class OstDiscotecaLuces
       s.color = Color.new(*OstDiscoteca::CALIDA, 255)
       [s, l]
     }
-    # focos: aparato (debajo del velo, ordenado como un personaje), haz, charco y lente
+    # focos: aparato (debajo del velo, ordenado como un personaje), haz, charco y lente.
+    # El aparato son 6 fotogramas (foco_giro0-5, de PixelLab): del mas hacia abajo al mas de lado.
+    @foco_giro = (0...6).map { |k| cargar("foco_giro#{k}") }
     @focos = OstDiscoteca::FOCOS.each_with_index.map { |f, i|
-      cuerpo = nuevo("foco#{i}", 0)
-      cuerpo.ox = cuerpo.bitmap.width / 2
-      cuerpo.oy = cuerpo.bitmap.height
+      cuerpo = nuevo("foco_giro0", 0)
+      cuerpo.ox = 32
+      cuerpo.oy = 64
       haz = nuevo("haz", 3050, 1)
       haz.ox = 48; haz.oy = 0
       charco = nuevo("halo", 3040, 1)
@@ -168,7 +170,7 @@ class OstDiscotecaLuces
       s.opacity = (175 * (1 - pulso)).round
     }
     # bola: una vuelta de brillo cada 2,5 s
-    @bola.bitmap = @bola_frames[((t / 2.5) % 1.0 * 24).floor % 24]
+    @bola.bitmap = @bola_frames[((t / 2.5) % 1.0 * 16).floor % 16]
     poner(@bola, OstDiscoteca::BOLA_ESQ[0], OstDiscoteca::BOLA_ESQ[1])
     # lamparas, con un parpadeo muy leve
     @lamparas.each { |s, l|
@@ -181,17 +183,17 @@ class OstDiscotecaLuces
       px, py, lx, ly = f
       tx = w * 0.5 + w * 0.32 * Math.sin(0.55 * t + i * 1.1) * (i.odd? ? 1 : -1)
       ty = h * 0.62 + h * 0.2 * Math.sin(0.8 * t + i * 0.7)
-      base = Math.atan2(ly, lx)
-      ang = Math.atan2(ty - py, tx - px) - base
-      ang = (ang + Math::PI) % (2 * Math::PI) - Math::PI
-      ang = [[ang * 0.6, -0.45].max, 0.45].min
-      c = Math.cos(ang); sn = Math.sin(ang)
-      ox = px + lx * c - ly * sn
-      oy = py + lx * sn + ly * c
+      # el aparato mira hacia su charco: en espejo si esta a la derecha, y mas tumbado cuanto mas de lado
+      derecha = tx > px
+      lado = Math.atan2((tx - px).abs, [ty - py, 1.0].max) * 180 / Math::PI   # 0 hacia abajo, 90 de lado
+      k = [[((lado - 20) / 50.0 * 5).round, 0].max, 5].min
+      ox = px + (derecha ? -lx : lx)
+      oy = py + ly
       col = OstDiscoteca::COLORES[(i + (t / 2).floor) % OstDiscoteca::COLORES.size]
       color = Color.new(col[0], col[1], col[2], 255)
       poner(cuerpo, px, py)
-      cuerpo.angle = -ang * 180 / Math::PI
+      cuerpo.bitmap = @foco_giro[k]
+      cuerpo.mirror = derecha
       cuerpo.z = cuerpo.y + 32
       vx = tx - ox; vy = ty - oy
       poner(haz, ox, oy)
