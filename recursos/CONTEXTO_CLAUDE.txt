@@ -628,3 +628,20 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   del teatro; prioridad 0. Copia de lo anterior en recursos/bambalina_edificios/copias/ (gitignored).
 - Pendiente: el cartel de la tienda pone «MART»; la franja de cesped nueva del centro esta vacia; partidas guardadas en el
   mapa 12 caeran en otra casilla. Sin probar en el juego.
+- 2026-11-30, BOCA DEL TUNEL DE LA RUTA 4 (mapa 14): la montaña de siempre con un arco nuevo de PixelLab dentro
+  (referencia: casa verde; un primer intento de pared de roca rectangular se descarto: David queria que se combinara
+  con la montaña). Script recursos/tunel_boca/boca.py; tiles nuevos al final del tileset 24, en la capa 0. Paso:
+  (14-16, 6-7) pisables. Las entradas (eventos 5-7) estan en la fila 6 y los traslados del mapa 15 llegan a (14-16, 7).
+- 2026-11-30, TUNEL EN NITIDO (mapas 15-18, recursos/tunel_nitido/nitido.py): cada mapa pasado por PixelLab
+  image_to_pixelart fiel en 6 trozos (24 gens) y con el color de antes devuelto (nuevo + desenfoque(viejo,3) -
+  desenfoque(nuevo,3)), porque PixelLab apagaba colores y lamparas. Solo cambian los pixeles de los tiles en
+  TunelRuta4.png, TunelRuta4_3.png y TunelRuta4_4.png (un tile por casilla): paso, prioridad y eventos igual.
+  Las imagenes de luz de 029 (brillo_N, oscuro_N, agua_N) no se han tocado.
+- 2026-11-30, TEATRO POR DENTRO EN NITIDO (mapa 13): el dibujo es pixel art a x2 EXACTO (cada pixel = 2x2), asi que se
+  hace a su tamaño real: recursos/tunel_nitido/teatro_nativo.py (480x496 -> PixelLab fiel fuerza 100 -> color de antes ->
+  x2 sin suavizar). Un primer intento a tamaño de mapa rompia la rejilla y dejaba zonas blandas (David: «la mesa del
+  principio»). Capas 1-2 con su forma de antes; solo cambia Teatro Bambalina.png. ANTES de pasar un mapa por PixelLab,
+  mirar si es pixel art a x2 (reducir a la mitad con BOX y volver a ampliar: error 0).
+  Despues se quitan los puntitos sueltos de otro color con recursos/tunel_nitido/motas.py (D=24, a tamaño real: un
+  pixel con <= 1 vecino parecido y rodeado por >= 5 vecinos parecidos entre si toma el color de ellos; las lineas de 1 px
+  sobreviven). Una paleta cerrada (quantize) se descarto: se comia los verdes y los azules.
