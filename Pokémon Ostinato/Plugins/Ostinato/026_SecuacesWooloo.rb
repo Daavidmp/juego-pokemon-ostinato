@@ -26,8 +26,8 @@ module OstSecuaces
   SW_ESCENA  = 92
   SW_CALMADO = 93
   NIVEL      = 9
-  KAIA_EN    = [29, 16]              # donde se para Kaia, mirando a la fuente
-  SALIDA     = [40, 12]              # por donde se van los secuaces
+  KAIA_EN    = [29, 20]              # donde se para Kaia, mirando a la fuente
+  SALIDA     = [40, 16]              # por donde se van los secuaces
   DIR_JEFE   = "Graphics/UI/Ostinato/Jefe/"
   CARTEL     = "Graphics/Titles/BamCalmar.png"
 

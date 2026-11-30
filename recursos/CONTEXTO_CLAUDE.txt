@@ -608,3 +608,23 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   problema.», SecTxt31 «La jefa está ansiosa por conseguir las llaves...», SecTxt32 «(La jefa... ¿Quién será?)».
 - Textos regenerados con recursos/herramientas/textos_guion.ps1 (powershell.exe) y plugins compilados con recursos/bolas/
   compilar.py. Sin probar en el juego.
+
+================================================================================
+25. VILLA BAMBALINA CON EDIFICIOS NUEVOS (2026-11-30, mapa 12, recursos/bambalina_edificios/construir.py)
+================================================================================
+- Escala: EL JUGADOR SERA KAIA (Graphics/Characters/kaia.png, frames 64x64, figura ~50 px de alto). Los edificios van
+  ~1,35 veces Exterior1 y cada puerta mide unos 40x52 px, centrada en una casilla con el umbral en el borde de la fila.
+- Estilo: TODA generacion usa de referencia la casa verde de Exterior1 (recursos/bambalina_edificios/ref_casa_verde.png),
+  con PixelLab create_image_pro_from_style (referencia rellenada a 256 = 10 gens; 340 = 15; 512 = 25).
+- 9 edificios nuevos (piezas/): teatro, telas, casa de piedra, casa roja (x2), taller verde, tramoya, pintura, tienda. El
+  Centro Pokemon es el de siempre (David no quiere tocarlo). Las aberturas de telas, pintura y taller verde se subieron por
+  codigo (filas repetidas) para que Kaia quepa.
+- Mapa 60x33 -> 60x43: 4 filas de arboles arriba (teatro) y 6 filas encima del barranco central (fila vieja 19, tramoya).
+  Fila vieja y -> y+4 si y<19, y+10 si y>=19. Movidos: eventos del mapa, traslados de los mapas 11 (29,41) y 14 (58,16-17),
+  022_TaquillaTeatro (PUERTA 8,9; ESCALON 8,10; TIQUERA 9,11; gente +4, dos movidos por las farolas del teatro) y
+  026_SecuacesWooloo (KAIA_EN 29,20; SALIDA 40,16).
+- Tiles nuevos al FINAL del tileset 25 (los de antes no se mueven: 007_Farolas busca las farolas por id). Las farolas del
+  teatro nuevo son dibujo, no brillan. Paso: bloqueado lo que tiene >= 35 % de edificio, menos la puerta y la escalinata
+  del teatro; prioridad 0. Copia de lo anterior en recursos/bambalina_edificios/copias/ (gitignored).
+- Pendiente: el cartel de la tienda pone «MART»; la franja de cesped nueva del centro esta vacia; partidas guardadas en el
+  mapa 12 caeran en otra casilla. Sin probar en el juego.

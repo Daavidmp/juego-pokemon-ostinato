@@ -24,22 +24,22 @@ module OstTaquilla
   SW_VISTA    = 80
   SW_ENTRADA  = 81
   PRECIO      = 10
-  PUERTA      = [8, 5]           # la puerta del teatro
-  ESCALON     = [8, 6]           # la casilla de delante (la barrera)
+  PUERTA      = [8, 9]           # la puerta del teatro
+  ESCALON     = [8, 10]           # la casilla de delante (la barrera)
   DENTRO      = [14, 29]         # la alfombrilla roja de dentro del teatro
-  TIQUERA     = [9, 7]
+  TIQUERA     = [9, 11]
   ID_TIQ      = 960
   ID_LIRA     = 969
   GENTE = [
-    [961, "mujer1",    5, 8], [962, "anciano1",  6, 8], [963, "hombre1",   7, 8],
-    [964, "chaval1",   9, 8], [965, "chica1",   10, 8], [966, "anciana1", 11, 8],
-    [967, "veterano",  6, 9], [968, "montanero", 10, 9],
-    [970, "anciano2",  4, 7], [971, "chaval2",   5, 7], [972, "mujer2",    6, 7],
-    [973, "nina",     10, 7], [974, "pescador", 11, 7], [975, "criadora", 12, 7],
-    [976, "campista",  4, 8], [977, "ornitologo", 12, 8], [978, "chaval3",  4, 9],
-    [979, "veterana",  5, 9], [980, "operario",  7, 9], [981, "asistente", 9, 9],
-    [982, "campistaa", 11, 9], [983, "anciana2", 3, 7], [984, "chica1",   13, 7],
-    [985, "anciano1", 13, 8]
+    [961, "mujer1",      5, 12], [962, "anciano1",    6, 12], [963, "hombre1",     7, 12],
+    [964, "chaval1",     9, 12], [965, "chica1",    10, 12], [966, "anciana1",  11, 12],
+    [967, "veterano",    6, 13], [968, "montanero",  10, 13],
+    [970, "anciano2",    4, 11], [971, "chaval2",     5, 11], [972, "mujer2",      3, 12],
+    [973, "nina",      12, 13], [974, "pescador",  11, 11], [975, "criadora",  12, 11],
+    [976, "campista",    4, 12], [977, "ornitologo",  12, 12], [978, "chaval3",    4, 13],
+    [979, "veterana",    5, 13], [980, "operario",    7, 13], [981, "asistente",   9, 13],
+    [982, "campistaa",  11, 13], [983, "anciana2",   3, 11], [984, "chica1",    13, 11],
+    [985, "anciano1",  13, 12]
   ]
   # quien grita cada frase de la gente
   GRITOS = [["GenteTxt00", 961], ["GenteTxt01", 964], ["GenteTxt02", 966],
@@ -114,9 +114,9 @@ module OstTaquilla
   def self.escena
     tiq = ev(ID_TIQ)
     # Kaia se para al fondo y llega Lira
-    ir($game_player, 13, 9, PBMoveRoute::TURN_UP)
-    lira = crear(ID_LIRA, "Lira", "sora", 14, 11, 8)
-    ir(lira, 14, 9, PBMoveRoute::TURN_UP)
+    ir($game_player, 13, 13, PBMoveRoute::TURN_UP)
+    lira = crear(ID_LIRA, "Lira", "sora", 14, 15, 8)
+    ir(lira, 14, 13, PBMoveRoute::TURN_UP)
     OstDlg.esperar(0.3)
     # el anuncio y el jaleo
     dialogo([["TiqTxt00", "izq"], ["TiqTxt01", "izq"]])
@@ -144,8 +144,8 @@ module OstTaquilla
     end
     $game_switches[SW_VISTA] = true
     # Kaia y Lira se acercan a la taquilla
-    ir($game_player, 8, 8, PBMoveRoute::TURN_UP)
-    ir(lira, 7, 8, PBMoveRoute::TURN_UP)
+    ir($game_player, 8, 12, PBMoveRoute::TURN_UP)
+    ir(lira, 7, 12, PBMoveRoute::TURN_UP)
     OstMapa.mirarse($game_player, tiq)
     OstMapa.mirarse(tiq, $game_player)
     dialogo([["TiqTxt02", "izq"], ["BamTxt02", "der"], ["TiqTxt03", "izq"]])
