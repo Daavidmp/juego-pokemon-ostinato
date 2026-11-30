@@ -10,7 +10,7 @@ Como decide, en cada mapa:
   de suelo en la casilla entera Y en su mitad de abajo (donde pisa Kaia).
 - Se descarta si al abrirla une dos zonas que antes estaban separadas (cruzaria una pared) o si toca el borde del mapa.
 - Solo una pasada: no se va comiendo los objetos casilla a casilla.
-Sin --escribir solo dibuja <Downloads>/paso_fino_mapaNN.png: rojo = bloqueada, verde = se abre, amarillo = descartada.
+Sin --escribir solo dibuja Descargas/paso_fino/paso_fino_mapaNN.png (al doble, con las coordenadas): rojo = bloqueada, verde = se abre, amarillo = descartada.
 Al escribir: si el tile de la casilla solo sale en esa casilla se le quita el bloqueo en el tileset; si se repite en
 otras casillas, se hace una copia del tile (al final de la hoja) sin bloqueo y se pone solo ahi.
 """
@@ -24,12 +24,12 @@ import numpy as np
 
 sys.path.insert(0, "/mnt/c/Users/david.martinez/pkmn-devkit")
 from devkit.rxdata import marshal  # noqa: E402
-from PIL import Image  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 J = os.path.join(AQUI, "..", "..", "Pokémon Ostinato") + "/"
 DATA = J + "Data/"
-DESCARGAS = "/mnt/c/Users/david.martinez/Downloads/"
+DESCARGAS = "/mnt/c/Users/david.martinez/Downloads/paso_fino/"
 T = 32
 args = sys.argv[1:]
 ESCRIBIR = "--escribir" in args
@@ -141,6 +141,13 @@ def procesa(mid):
                 (255, 0, 0, 70) if B[x][y] else None
             if col:
                 vista.alpha_composite(Image.new("RGBA", (T, T), col), (x * T, y * T))
+    vista = vista.resize((W * T * 2, H * T * 2), Image.NEAREST)          # al doble, con las coordenadas escritas
+    d = ImageDraw.Draw(vista)
+    for x, y in abrir + descartes:
+        d.rectangle([x * 2 * T, y * 2 * T, x * 2 * T + 2 * T - 1, y * 2 * T + 2 * T - 1], outline=(255, 255, 255))
+        d.text((x * 2 * T + 3, y * 2 * T + 3), f"{x},{y}", fill=(0, 0, 0))
+        d.text((x * 2 * T + 2, y * 2 * T + 2), f"{x},{y}", fill=(255, 255, 255))
+    os.makedirs(DESCARGAS, exist_ok=True)
     vista.convert("RGB").save(DESCARGAS + "paso_fino_mapa%02d.png" % mid)
     print(f"mapa {mid}: {len(abrir)} casillas se abren, {len(descartes)} descartadas (unirian zonas o borde)")
 
