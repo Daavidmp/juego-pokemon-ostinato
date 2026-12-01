@@ -30,7 +30,11 @@ import errores
 
 PUERTO_SERVIDOR = 8766          # TCP http: solo /descargar y /version (la primera descarga, desde el navegador)
 PUERTO_SEGURO = 8767            # TCP https: todo lo demás, con el certificado propio del anfitrión
-PUERTO_SALA = 24872             # UDP: la sala de Citra (su puerto de siempre)
+PUERTO_SALA = 24872             # UDP: la sala 1 de Citra (su puerto de siempre)
+# 2.5.0: una sala de Citra por combate (con todos en la misma, varios combates a la vez se estorban): Sala 1 = 24872,
+# Sala 2 = 24873...
+SALAS_CITRA = 4
+PUERTOS_SALAS = [PUERTO_SALA + k for k in range(SALAS_CITRA)]
 DUELO_MEDALLA = 4               # los duelos acaban al llegar al 4.º gimnasio (el gran torneo, a mitad de aventura)
 LATIDO = 5                      # segundos entre latidos de cada jugador
 CONECTADO = 20                  # sin latido en este tiempo, sale como desconectado
@@ -85,13 +89,13 @@ def ip_local():
 
 
 def abrir_puertos():
-    """Abre TCP PUERTO_SERVIDOR y UDP PUERTO_SALA hacia este PC. Devuelve (ok, ip_publica)."""
+    """Abre TCP PUERTO_SERVIDOR y UDP PUERTOS_SALAS hacia este PC. Devuelve (ok, ip_publica)."""
     control = _upnp_control()
     if not control:
         return False, None
     local = ip_local()
     ok = True
-    for proto, puerto in (('TCP', PUERTO_SERVIDOR), ('TCP', PUERTO_SEGURO), ('UDP', PUERTO_SALA)):
+    for proto, puerto in (('TCP', PUERTO_SERVIDOR), ('TCP', PUERTO_SEGURO), *(('UDP', s) for s in PUERTOS_SALAS)):
         try:
             _soap(control, 'AddPortMapping', {'NewRemoteHost': '', 'NewExternalPort': puerto, 'NewProtocol': proto,
                                               'NewInternalPort': puerto, 'NewInternalClient': local, 'NewEnabled': 1,
@@ -109,7 +113,7 @@ def cerrar_puertos():
     control = _upnp_control()
     if not control:
         return
-    for proto, puerto in (('TCP', PUERTO_SERVIDOR), ('TCP', PUERTO_SEGURO), ('UDP', PUERTO_SALA)):
+    for proto, puerto in (('TCP', PUERTO_SERVIDOR), ('TCP', PUERTO_SEGURO), *(('UDP', s) for s in PUERTOS_SALAS)):
         try:
             _soap(control, 'DeletePortMapping', {'NewRemoteHost': '', 'NewExternalPort': puerto, 'NewProtocol': proto})
         except OSError:
@@ -464,7 +468,7 @@ class Servidor:
         # para que en un servidor nuevo nadie se registre antes con ese nombre
         self.clave_anfitrion = secrets.token_hex(16)
         self.citra_room = citra_room
-        self.sala = None
+        self.sala = None                 # las salas de Citra: [Popen] una por puerto de PUERTOS_SALAS
         self.http = None
         self.eventos = {}                # usuario -> {'hasta': último evento recibido, 'h': su huella}
         self.lock_eventos = threading.Lock()
@@ -525,7 +529,7 @@ class Servidor:
         with self.lock:
             self.sesiones[token] = u['nombre']
         return {'token': token, 'usuario': u['nombre'], 'admin': u['admin'],
-                'sala': {'puerto': PUERTO_SALA, 'clave': self.clave_sala, 'activa': self.sala_viva()}}
+                'sala': {'puerto': PUERTO_SALA, 'puertos': PUERTOS_SALAS, 'clave': self.clave_sala, 'activa': self.sala_viva()}}
 
     def _comprobar_clave(self, u, clave, ip):
         """Cambiar algo de la cuenta pide la contraseña, con el mismo límite de intentos que entrar."""
@@ -1369,22 +1373,27 @@ class Servidor:
             self._abrir_sala()
             threading.Thread(target=self._vigilar_sala, daemon=True).start()
 
+    def _abrir_una(self, k):
+        return subprocess.Popen([str(self.citra_room), '--room-name', f'Pokelocke · Sala {k + 1}', '--port', str(PUERTOS_SALAS[k]),
+                                 '--max_members', '16',
+                                 '--preferred-game', 'Pokemon Y', '--preferred-game-id', '0004000000055E00',
+                                 '--room-description', f'Sala {k + 1} de Pokelocke: un combate por sala'],
+                                creationflags=0x08000000)
+
     def _abrir_sala(self):
-        self.sala = subprocess.Popen([str(self.citra_room), '--room-name', 'Pokelocke', '--port', str(PUERTO_SALA),
-                                      '--max_members', '16',
-                                      '--preferred-game', 'Pokemon Y', '--preferred-game-id', '0004000000055E00',
-                                      '--room-description', 'Sala de Pokelocke'],
-                                     creationflags=0x08000000)
+        self.sala = [self._abrir_una(k) for k in range(SALAS_CITRA)]
 
     def sala_viva(self):
-        return self.sala is not None and self.sala.poll() is None
+        salas = self.sala if isinstance(self.sala, list) else [self.sala]
+        return all(s is not None and s.poll() is None for s in salas)
 
     def _vigilar_sala(self):
-        """Si la sala se cae se abre otra; mientras no vuelva, sala_viva() lo dice y la ventana lo avisa."""
+        """Si una sala se cae se abre otra en su puerto; mientras no vuelva, sala_viva() lo dice y la ventana lo avisa."""
         while self.sala is not None:
             time.sleep(10)
-            if self.sala is not None and not self.sala_viva():
-                self._abrir_sala()
+            for k, s in enumerate(list(self.sala or [])):
+                if self.sala is not None and s.poll() is not None:
+                    self.sala[k] = self._abrir_una(k)
 
     def parar(self):
         for nombre in ('http', 'https'):
@@ -1393,9 +1402,9 @@ class Servidor:
                 s.shutdown()
                 s.server_close()
                 setattr(self, nombre, None)
-        sala, self.sala = self.sala, None
-        if sala:
-            sala.terminate()
+        salas, self.sala = self.sala, None
+        for s in salas if isinstance(salas, list) else [salas] if salas else []:
+            s.terminate()
 
 
 # ---------- el cliente (en todos los Pokelocke) ----------

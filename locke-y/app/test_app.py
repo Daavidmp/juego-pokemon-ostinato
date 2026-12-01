@@ -364,6 +364,17 @@ o.sala = subprocess.Popen([sys.executable, '-c', 'pass'])
 o.sala.wait()
 ver(not o.sala_viva(), 'una sala que se ha caído no sale como activa')
 o.sala = None
+# 2.5.0: cuatro salas de Citra, una por combate; si se cae una, no salen como activas
+vivas = [subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)']) for _ in range(3)]
+caida = subprocess.Popen([sys.executable, '-c', 'pass'])
+caida.wait()
+o.sala = vivas + [caida]
+ver(not o.sala_viva(), 'con una de las 4 salas caída, no salen como activas')
+o.sala = vivas + [vivas[0]]
+ver(o.sala_viva(), 'las 4 salas en marcha salen como activas')
+ver(online.PUERTOS_SALAS == [24872, 24873, 24874, 24875], 'las salas de Citra en los puertos 24872-24875')
+o.parar()
+ver(all(v.wait(5) is not None for v in vivas) and o.sala is None, 'al apagar el servidor se cierran todas las salas')
 amigo = o.entrar('Amigo', 'clave2', '2.2.2.2')['token']
 try:
     o.pedir_log(amigo, 'Daavidmp')

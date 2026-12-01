@@ -19,7 +19,7 @@ NO jugando. En el PC anfitrión, en este orden:
      de donde lo reparte el servidor (/descargar).
 4. Instalar ese PokelockeSetup.exe en el PC anfitrión y repartirlo a todos: el online va ahora por https:8767 con
    ese certificado, así que los Pokelocke de antes no entran hasta reinstalar (ven el aviso). Abrir el 8767 en el
-   router lo hace la app por UPnP; si no, abrir a mano TCP 8766, TCP 8767 y UDP 24872.
+   router lo hace la app por UPnP; si no, abrir a mano TCP 8766, TCP 8767 y UDP 24872-24875 (las 4 salas de Citra).
 5. Probar con David (NO abrir el juego en su PC: lo prueba él), y apuntar aquí lo que falle:
    [ ] instalar sin permisos de administrador; accesos directos; Pokelocke abre la biblioteca
    [ ] «Primeros pasos»: entrar con Daavidmp (admin), añadir ROM, preparar con normas Mega, ver el vídeo
@@ -770,3 +770,12 @@ Hechas con Gemini Nano Banana 2 editando SIEMPRE la misma base (no generando de 
 - David: «baja al Pokémon rival un pelín abajo y a la derecha para que toque suelo». En el estadio del torneo el suelo
   está más abajo que en los fondos de Ostinato: OST_POS.RIVAL_X 1060 (antes 1010) y SUELO_RIVAL_Y 690 (antes 576); la
   sombra va con él.
+
+== 2.5.0 (2026-12-01): 4 salas de Citra, una por combate ==
+- David: «que se puedan jugar 4 combates al menos a la vez; distintas salas para cada combate». El servidor abre 4
+  citra-room (online.SALAS_CITRA, PUERTOS_SALAS 24872-24875, «Pokelocke · Sala 1..4»); _vigilar_sala reabre la que se
+  caiga en su puerto; sala_viva() = las 4 en marcha; parar() las cierra todas; UPnP abre los 4 UDP. Las notas de «Cómo
+  entrar en la sala» dicen: los dos del mismo combate en la misma sala, cada combate en una distinta; Sala 1 para
+  intercambios. Azahar sigue rellenando el puerto de la Sala 1 (cada uno lo cambia en el diálogo). Pruebas en test_app.py.
+  NO probado con Citra de verdad: el anfitrión tiene que instalar la versión nueva y abrir los puertos 24873-24875 a mano
+  si no tira de UPnP.

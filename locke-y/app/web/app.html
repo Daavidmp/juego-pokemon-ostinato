@@ -1077,7 +1077,7 @@
     </div>
     <div class="portada-izq">
       <button class="redondo-video" type="button" data-sonido aria-label="Silenciar la música"></button>
-      <span>Versión 2.4.2</span>
+      <span>Versión 2.5.0</span>
     </div>
     <div class="portada-jugar">
       <span id="p-progreso"></span>
@@ -1158,7 +1158,7 @@
     <section class="tb-hud tb-carta tb-objetivo" id="tb-objetivo" aria-label="Siguiente objetivo"></section>
     <section class="tb-hud tb-carta tb-marcador" id="tb-marcador" aria-label="Vidas y medallas"></section>
     <div class="tb-hud tb-abajo"><div class="tb-equipo" id="tb-equipo" aria-label="Tu equipo"></div><div class="tb-carta tb-jugar" id="tb-jugar"></div></div>
-    <span class="tb-hud tb-credito">Creado por David Martínez Palacios · Versión 2.4.2</span>
+    <span class="tb-hud tb-credito">Creado por David Martínez Palacios · Versión 2.5.0</span>
   </div>
 
   <footer>
@@ -4872,16 +4872,18 @@ function pintarNotas(o) {
     <p class="suave" style="font-size: 14px;">En Citra: <b>Multijugador → Conectar directamente a una sala</b>, y escribe:</p>
     <dl>
       <dt>Server Address</dt><dd>${esc(direccion)}</dd>
-      <dt>Puerto</dt><dd>24872</dd>
+      <dt>Puerto</dt><dd>el de vuestra sala (abajo)</dd>
       <dt>Apodo</dt><dd>${s ? esc(s.usuario) : 'tu usuario'}</dd>
       <dt>Contraseña</dt><dd>vacía</dd>
     </dl>
-    ${o.servidor && !o.sala ? '<p class="aviso-hex"><b>La sala no está en marcha.</b> Se vuelve a abrir sola; si esto no se quita en medio minuto, apaga y enciende el servidor.</p>' : ''}
+    <p class="suave" style="font-size: 14px;"><b>Una sala por combate</b>: los dos del mismo combate entráis en la misma, y cada combate en una distinta (hasta 4 a la vez). Para intercambiar o charlar, la Sala 1.</p>
+    <dl>${[1, 2, 3, 4].map((k) => `<dt>Sala ${k}</dt><dd>puerto ${24871 + k}</dd>`).join('')}</dl>
+    ${o.servidor && !o.sala ? '<p class="aviso-hex"><b>Alguna sala no está en marcha.</b> Se vuelve a abrir sola; si esto no se quita en medio minuto, apaga y enciende el servidor.</p>' : ''}
     ${o.servidor && o.direccion ? `<p class="aviso-hex">Eres el servidor: tú pones 127.0.0.1. Los demás ponen <b>${esc(o.sala_ip || o.direccion)}</b> (en números: Citra no acepta el nombre).</p>` : ''}
     <ol>
       <li><b>Alt+Q</b> para sacar el juego a una ventana y <b>Alt+Tab</b> a la ventana principal de Citra.</li>
       <li>Conecta con los datos de arriba. El apodo es distinto para cada uno: de 4 a 20 letras o números, sin espacios.</li>
-      <li>Comprueba en el chat de la sala que estáis todos. No cierres esa ventana.</li>
+      <li>Comprueba en el chat de la sala que estáis los dos. No cierres esa ventana.</li>
       <li>Vuelve al juego, <b>Alt+Q</b> otra vez, y en el <b>PSS</b> pulsa al otro jugador → <b>Combate</b>.</li>
     </ol>
     ${o.servidor || o.direccion ? '' : '<p class="suave" style="font-size: 13px;">La sala solo existe mientras el anfitrión tenga el servidor encendido.</p>'}`;

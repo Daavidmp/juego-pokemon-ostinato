@@ -111,7 +111,7 @@ como `inno-setup` o instalado).
 - El online va cifrado: al construir, si el PC no tiene, se crea un certificado propio del servidor (la clave privada
   se queda en `%LOCALAPPDATA%\Pokelocke\datos\servidor` y nunca va en el instalador) y el instalador lleva el
   certificado: los Pokelocke de los demás solo hablan con ese servidor. Puertos: TCP 8767 (https, todo), TCP 8766
-  (http, solo la primera descarga del instalador) y UDP 24872 (la sala de Citra); la app los abre con UPnP.
+  (http, solo la primera descarga del instalador) y UDP 24872-24875 (las 4 salas de Citra, una por combate); la app los abre con UPnP.
   Si se cambia de PC anfitrión, hay que construir el instalador en el nuevo y repartirlo otra vez.
 - No lleva la ROM (cada uno elige la suya). Sí lleva un Java mínimo hecho con jlink y LockeSettings y MegaFases
   compilados, así que no hay que instalar Java (para construir hace falta un JDK 17 o superior).
