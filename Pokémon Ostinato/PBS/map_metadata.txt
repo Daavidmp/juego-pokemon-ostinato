@@ -117,3 +117,9 @@ SnapEdges = true
 [020]
 Name = Gimnasio Discoteca
 SnapEdges = true
+#-------------------------------
+[044]
+Name = Ciudad Sonaja
+Outdoor = true
+ShowArea = true
+SnapEdges = true

@@ -645,3 +645,17 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   Despues se quitan los puntitos sueltos de otro color con recursos/tunel_nitido/motas.py (D=24, a tamaño real: un
   pixel con <= 1 vecino parecido y rodeado por >= 5 vecinos parecidos entre si toma el color de ellos; las lineas de 1 px
   sobreviven). Una paleta cerrada (quantize) se descarto: se comia los verdes y los azules.
+
+================================================================================
+26. CIUDAD SONAJA (2026-12-01, mapa 44 de 115x64, tileset 58, recursos/sonaja_mapa/construir_sonaja.py)
+================================================================================
+- IGUAL QUE LA FOTO DE FIREFLY (plano_firefly.png): 12 px de la foto = 1 casilla. A esa escala casas y pisos de la foto
+  miden lo mismo que los nuestros (escala de Kaia). El suelo sale de clasificar la foto por colores (asfalto, acera,
+  hierba, arena, bosque, montaña), con limpieza y un retoque a mano (bloque del Centro: la tienda parecia asfalto).
+- Bosque y montañas COMO EN VILLA BAMBALINA: arboles redondos de Exterior1 (filas 39-45 del tileset 25) en parejas de
+  columnas, y montañas con el montículo de tierra de Exterior1 (filas 45-49; la tierra sin costura es 753/754).
+- Piezas: Centro y tienda SIN TOCAR; gimnasio y metro = los de la foto pasados a pixel art; casas y pisos de PixelLab;
+  resto del tileset 58. Objetos colocados por pixel de la foto (centro y pie).
+- El script parte de piezas/Ciudad_Sonaja_base.png y rehace todo lo añadido cada vez: se puede reescribir sin restaurar.
+- Metadata: [044] Ciudad Sonaja con SnapEdges en PBS/map_metadata.txt y Data/map_metadata.dat.
+- Pendiente: traslados de las salidas (oeste y este por carretera, norte por el camino) y puertas.
