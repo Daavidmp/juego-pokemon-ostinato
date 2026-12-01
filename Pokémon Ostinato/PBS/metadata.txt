@@ -25,7 +25,7 @@ SurfFishCharset = boy_fish_offset
 [2]
 TrainerType = POKEMONTRAINER_Leaf
 WalkCharset = kaia
-RunCharset = kaia
+RunCharset = kaia_correr
 CycleCharset = girl_bike
 SurfCharset = girl_surf
 DiveCharset = girl_surf

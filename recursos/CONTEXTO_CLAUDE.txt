@@ -659,3 +659,12 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
 - El script parte de piezas/Ciudad_Sonaja_base.png y rehace todo lo añadido cada vez: se puede reescribir sin restaurar.
 - Metadata: [044] Ciudad Sonaja con SnapEdges en PBS/map_metadata.txt y Data/map_metadata.dat.
 - Pendiente: traslados de las salidas (oeste y este por carretera, norte por el camino) y puertas.
+
+27. KAIA ANIMADA Y PARPADEO (2026-12-01, recursos/kaia_anim)
+- Andar (kaia.png) y correr (kaia_correr.png, RunCharset del jugador 2 en PBS/metadata.txt y Data/player_metadata.dat).
+  Izquierda/derecha: PixelLab animate_image (8 cuadros en frames/, el juego usa el quieto + 2, 4 y 6). Arriba/abajo: A MANO
+  (David: los de PixelLab «dan saltitos, no mueven los pies»): los pasos de kaia_original.png con las coletas movidas
+  en bloques de 2 px (COLETAS en montar.py). Hojas de 8 cuadros (kaia_andar_8f/kaia_correr_8f) solo como material.
+- Parpadeo: kaia_parp2.png (parpadeo.py: ojos cerrados solo en la columna del quieto) y Plugins/Ostinato/045_Parpadeo.rb
+  (Game_Player#character_name devuelve <hoja>_parp2 0,12 s cada 2-6 s al azar, 20 % doble; solo parada).
+- Vídeos de muestra sin abrir el juego: video.py <mapa renderizado> <salida.mp4> [vertical|parpadeo].
