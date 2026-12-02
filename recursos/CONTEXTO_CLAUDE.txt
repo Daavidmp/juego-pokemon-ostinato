@@ -685,3 +685,15 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   suelo bajo la barra (suelo limpio de entre el ropero y el felpudo), grietas, parches de las bases de los focos viejos y
   borde mellado de la tarima (color de cada fila de tablas). 56 casillas, mismo paso y prioridad (los tiles solo los usaba
   cada casilla: 0 tiles nuevos). Copia de antes en gimnasio_discoteca/copias/20261202_122950.
+
+30. GENTE EN LA DISCOTECA (2026-12-02, mapa 20, recursos/personajes_discoteca)
+- 12 personajes nuevos de Firefly al estilo de Kaia (Pokemon Negro/Blanco: cabezon, pixel de 32 al doble): disco_camarero,
+  disco_camarera, disco_barra_chico, disco_charla_chica, disco_baile_dedo/giro/robot/salto/abuelo, disco_sentado_traje,
+  disco_sentada_risa, disco_sentada_dormida (Graphics/Characters). Prompts en prompts_personajes_discoteca.md (version 3);
+  en Firefly: referencia de estructura Downloads/referencia_estructura_vecino.png y de estilo referencia_estilo_vecinos.png.
+  hoja_firefly.py <png> <salida> --factor 0.104 --sin-ojos (quita solo el verde puro del fondo, reduce a 32 y dobla);
+  lados.py arma la fila izquierda con los cuadros buenos y la derecha en espejo (Firefly mezcla las direcciones).
+- poblar_mapa20.py: 75 eventos «Gente:» (los nuevos + vecinos y la tiquera), sin texto; los animados con step_anime y una
+  fase distinta (pattern inicial) para no bailar sincronizados; el camarero va y viene por x 2, filas 9-14. Libres: el
+  pasillo de Kaia (x 14-16), el reservado del medio (Kaia y Lira en el guion de Sonaja) y el paso a la barra.
+- Video sin abrir el juego: video_gente.py <juego> <salida.mp4> [s] (luces de video_plugin.py + gente + Kaia entrando).

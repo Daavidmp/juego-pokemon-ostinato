@@ -30,6 +30,7 @@ CALIDA = [255, 184, 107]
 BOLA_X, BOLA_Y = 498.0, 417.0
 BOLA_ESQ = (448, 352)
 N_PUNTOS = 90
+PERSONAJES = None                                    # funcion (lienzo, t) que dibuja a la gente
 
 
 def carga(n):
@@ -105,6 +106,8 @@ def fotograma(t):
     # aparatos de los focos (como personajes, debajo del velo)
     for px, py, tx, ty, ox, oy, k, derecha, col in focos:
         sprite(L, FOCO, round(px), round(py), 32, 64, espejo=not derecha)
+    if PERSONAJES:                                   # gente y Kaia (personajes_discoteca/video_gente.py), bajo el velo
+        PERSONAJES(L, t)
     # 3000 velo, 3010 brillan, 3020 halo de los neones (suma)
     sprite(L, IM["oscuridad"], 0, 0)
     sprite(L, IM["brillan"], 0, 0)
@@ -133,18 +136,23 @@ def fotograma(t):
     return (np.clip(L, 0, 1) * 255).astype(np.uint8)
 
 
-ESC = 2                                              # al doble, pixel nitido
-cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W * ESC}x{H * ESC}",
-       "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium", SALIDA]
-p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
-n = int(SEG * FPS)
-for f in range(n):
-    fr = fotograma(f / FPS)
-    if ESC > 1:
-        fr = fr.repeat(ESC, 0).repeat(ESC, 1)
-    p.stdin.write(fr.tobytes())
-    if f in (0, n // 2):
-        Image.fromarray(fr).save(SALIDA.replace(".mp4", f"_{f // FPS:02d}s.png"))
-p.stdin.close()
-p.wait()
-print("video:", SALIDA, n, "fotogramas")
+def grabar():
+    ESC = 2                                              # al doble, pixel nitido
+    cmd = [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W * ESC}x{H * ESC}",
+           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "medium", SALIDA]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    n = int(SEG * FPS)
+    for f in range(n):
+        fr = fotograma(f / FPS)
+        if ESC > 1:
+            fr = fr.repeat(ESC, 0).repeat(ESC, 1)
+        p.stdin.write(fr.tobytes())
+        if f in (0, n // 2):
+            Image.fromarray(fr).save(SALIDA.replace(".mp4", f"_{f // FPS:02d}s.png"))
+    p.stdin.close()
+    p.wait()
+    print("video:", SALIDA, n, "fotogramas")
+
+
+if __name__ == "__main__":
+    grabar()
