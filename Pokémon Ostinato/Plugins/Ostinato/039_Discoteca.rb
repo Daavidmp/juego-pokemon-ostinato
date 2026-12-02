@@ -13,11 +13,12 @@ module OstDiscoteca
   MAPA = 20
   DIR  = "Graphics/Pictures/Discoteca/"
 
-  # Los 6 focos de la tarima: pie (abajo en el centro) y lente, relativa al pie.
-  FOCOS = [
-    [307.0, 280.0, -7.5, -15.2], [378.0, 280.0, -7.5, -15.2], [427.0, 280.0, -7.0, -15.2],
-    [566.5, 280.0, -7.3, -15.2], [616.5, 280.0, -7.3, -13.3], [687.0, 280.0, -7.5, -15.2]
-  ]
+  # Los 6 focos de la tarima: su pie (abajo en el centro).
+  FOCOS = [[307.0, 280.0], [378.0, 280.0], [427.0, 280.0], [566.5, 280.0], [616.5, 280.0], [687.0, 280.0]]
+  # El aparato es foco_lente.png (PixelLab, 64x64, pie en (32, 64)): la cabeza inclinada hacia la pista con la
+  # lente abajo a la DERECHA. La lente, relativa al pie (en espejo, x al reves). Antes los haces salian de la
+  # parte de atras de foco_giro0-5, que tenian la lente mirando hacia arriba.
+  LENTE = [12.5, -27.6]
   # Baldosas de la pista (4x3): esquina y fase de su latido.
   BALDOSAS = [
     [349, 404, 0.0], [424, 404, 3.665], [499, 404, 1.047], [574, 404, 4.712],
@@ -86,11 +87,9 @@ class OstDiscotecaLuces
       s.color = Color.new(*OstDiscoteca::CALIDA, 255)
       [s, l]
     }
-    # focos: aparato (debajo del velo, ordenado como un personaje), haz, charco y lente.
-    # El aparato son 6 fotogramas (foco_giro0-5, de PixelLab): del mas hacia abajo al mas de lado.
-    @foco_giro = (0...6).map { |k| cargar("foco_giro#{k}") }
+    # focos: aparato (debajo del velo, ordenado como un personaje), haz, charco y lente
     @focos = OstDiscoteca::FOCOS.each_with_index.map { |f, i|
-      cuerpo = nuevo("foco_giro0", 0)
+      cuerpo = nuevo("foco_lente", 0)
       cuerpo.ox = 32
       cuerpo.oy = 64
       haz = nuevo("haz", 3050, 1)
@@ -177,23 +176,21 @@ class OstDiscotecaLuces
       poner(s, l[0], l[1])
       s.opacity = (125 * (0.96 + 0.04 * Math.sin(t * 13.0))).round
     }
-    # focos: giran un poco hacia su charco, que barre la sala; el color salta cada 2 s
+    # focos: miran hacia su charco, que barre la sala; el color salta cada 2 s
     w, h = OstDiscoteca::ANCHO, OstDiscoteca::ALTO
+    lx, ly = OstDiscoteca::LENTE
     @focos.each_with_index { |(cuerpo, haz, charco, lente, f), i|
-      px, py, lx, ly = f
+      px, py = f
       tx = w * 0.5 + w * 0.32 * Math.sin(0.55 * t + i * 1.1) * (i.odd? ? 1 : -1)
       ty = h * 0.62 + h * 0.2 * Math.sin(0.8 * t + i * 0.7)
-      # el aparato mira hacia su charco: en espejo si esta a la derecha, y mas tumbado cuanto mas de lado
+      # el dibujo mira a la derecha: en espejo si el charco esta a la izquierda
       derecha = tx > px
-      lado = Math.atan2((tx - px).abs, [ty - py, 1.0].max) * 180 / Math::PI   # 0 hacia abajo, 90 de lado
-      k = [[((lado - 20) / 50.0 * 5).round, 0].max, 5].min
-      ox = px + (derecha ? -lx : lx)
+      ox = px + (derecha ? lx : -lx)
       oy = py + ly
       col = OstDiscoteca::COLORES[(i + (t / 2).floor) % OstDiscoteca::COLORES.size]
       color = Color.new(col[0], col[1], col[2], 255)
       poner(cuerpo, px, py)
-      cuerpo.bitmap = @foco_giro[k]
-      cuerpo.mirror = derecha
+      cuerpo.mirror = !derecha
       cuerpo.z = cuerpo.y + 32
       vx = tx - ox; vy = ty - oy
       poner(haz, ox, oy)

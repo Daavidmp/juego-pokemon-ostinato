@@ -18,8 +18,8 @@ N_BOLA = int(sys.argv[5]) if len(sys.argv) > 5 else 24
 FPS = 30
 W, H = 992, 736
 
-FOCOS = [[307.0, 280.0, -7.5, -15.2], [378.0, 280.0, -7.5, -15.2], [427.0, 280.0, -7.0, -15.2],
-         [566.5, 280.0, -7.3, -15.2], [616.5, 280.0, -7.3, -13.3], [687.0, 280.0, -7.5, -15.2]]
+FOCOS = [[307.0, 280.0], [378.0, 280.0], [427.0, 280.0], [566.5, 280.0], [616.5, 280.0], [687.0, 280.0]]
+LENTE = (12.5, -27.6)                     # foco_lente.png: lente abajo a la derecha, relativa al pie (32, 64)
 BALDOSAS = [[349, 404, 0.0], [424, 404, 3.665], [499, 404, 1.047], [574, 404, 4.712],
             [349, 468, 0.524], [424, 468, 4.189], [499, 468, 1.571], [574, 468, 5.236],
             [349, 532, 1.047], [424, 532, 4.712], [499, 532, 2.094], [574, 532, 5.76]]
@@ -38,7 +38,7 @@ def carga(n):
 
 mapa = np.asarray(Image.open(MAPA).convert("RGB")).astype(np.float32) / 255
 IM = {n: carga(n) for n in ("oscuridad", "brillan", "brillan_halo", "halo", "haz", "punto")}
-GIRO = [carga(f"foco_giro{k}") for k in range(6)]
+FOCO = carga("foco_lente")
 BOLA = [carga("bola%02d" % k) for k in range(N_BOLA)]
 
 random.seed(7)                                       # como srand(7) del plugin (otros numeros, mismo reparto)
@@ -93,18 +93,18 @@ def fotograma(t):
         L[by:by + 64, bx:bx + 75] = L[by:by + 64, bx:bx + 75] * (1 - op) + np.array([10, 0, 25]) / 255 * op
     w, h = float(W), float(H)
     focos = []
-    for i, (px, py, lx, ly) in enumerate(FOCOS):
+    lx, ly = LENTE
+    for i, (px, py) in enumerate(FOCOS):
         tx = w * 0.5 + w * 0.32 * math.sin(0.55 * t + i * 1.1) * (1 if i % 2 else -1)
         ty = h * 0.62 + h * 0.2 * math.sin(0.8 * t + i * 0.7)
         derecha = tx > px
-        lado = math.degrees(math.atan2(abs(tx - px), max(ty - py, 1.0)))
-        k = max(0, min(5, round((lado - 20) / 50.0 * 5)))
-        ox, oy = px + (-lx if derecha else lx), py + ly
+        k = 0
+        ox, oy = px + (lx if derecha else -lx), py + ly
         col = COLORES[(i + math.floor(t / 2)) % len(COLORES)]
         focos.append((px, py, tx, ty, ox, oy, k, derecha, col))
     # aparatos de los focos (como personajes, debajo del velo)
     for px, py, tx, ty, ox, oy, k, derecha, col in focos:
-        sprite(L, GIRO[k], round(px), round(py), 32, 64, espejo=derecha)
+        sprite(L, FOCO, round(px), round(py), 32, 64, espejo=not derecha)
     # 3000 velo, 3010 brillan, 3020 halo de los neones (suma)
     sprite(L, IM["oscuridad"], 0, 0)
     sprite(L, IM["brillan"], 0, 0)

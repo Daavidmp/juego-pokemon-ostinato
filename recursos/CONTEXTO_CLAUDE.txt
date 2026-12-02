@@ -668,3 +668,13 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
 - Parpadeo: kaia_parp2.png (parpadeo.py: ojos cerrados solo en la columna del quieto) y Plugins/Ostinato/045_Parpadeo.rb
   (Game_Player#character_name devuelve <hoja>_parp2 0,12 s cada 2-6 s al azar, 20 % doble; solo parada).
 - Vídeos de muestra sin abrir el juego: video.py <mapa renderizado> <salida.mp4> [vertical|parpadeo].
+
+28. FOCOS DE LA DISCOTECA CON LA LENTE BIEN (2026-12-02, mapa 20, 039_Discoteca.rb)
+- David: «las luces de los focos salen del culo». foco_giro0-5 tenian la cara plana de la lente mirando hacia
+  arriba y el haz salia del extremo ancho de atras. Voltear o girar la cabeza por codigo la deformaba (el pie esta
+  pegado; recursos/gimnasio_discoteca/focos_lente.py se queda como intento, sin usar).
+- Ahora el aparato es UN dibujo, Graphics/Pictures/Discoteca/foco_lente.png (PixelLab animate_image desde foco_giro0,
+  ultimo cuadro; original en recursos/gimnasio_discoteca/foco_lente_pixellab.png, pie centrado en (32, 64)): cabeza
+  inclinada hacia la pista con la lente abajo a la derecha. LENTE = [12.5, -27.6] desde el pie; en espejo cuando el
+  charco esta a la izquierda. FOCOS solo guarda el pie. foco_giro0-5 ya no se usan.
+- Simulacion: recursos/gimnasio_discoteca/video_plugin.py <mapa20.png> <Pictures/Discoteca> <salida.mp4> 6 16.
