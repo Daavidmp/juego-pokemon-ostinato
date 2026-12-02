@@ -678,3 +678,10 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   inclinada hacia la pista con la lente abajo a la derecha. LENTE = [12.5, -27.6] desde el pie; en espejo cuando el
   charco esta a la izquierda. FOCOS solo guarda el pie. foco_giro0-5 ya no se usan.
 - Simulacion: recursos/gimnasio_discoteca/video_plugin.py <mapa20.png> <Pictures/Discoteca> <salida.mp4> 6 16.
+
+29. DISCOTECA LIMPIA (2026-12-02, mapa 20, recursos/gimnasio_discoteca/limpia_sala.py)
+- Restos de la imagen original quitados por codigo sobre la capa 0 tal y como esta en el juego: rayo de luz pintado en la
+  pared derecha y mancha de la izquierda (color liso por fila; la viga, copiada de su tramo limpio), estampado «rlc» del
+  suelo bajo la barra (suelo limpio de entre el ropero y el felpudo), grietas, parches de las bases de los focos viejos y
+  borde mellado de la tarima (color de cada fila de tablas). 56 casillas, mismo paso y prioridad (los tiles solo los usaba
+  cada casilla: 0 tiles nuevos). Copia de antes en gimnasio_discoteca/copias/20261202_122950.
