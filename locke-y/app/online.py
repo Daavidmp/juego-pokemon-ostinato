@@ -422,6 +422,24 @@ def _grupos_al_dia(t):
     _propagar(t['partidos'])
 
 
+# ---------- formato de 9 (2.6.0) ----------
+# Eliminatoria con una previa, como la dibujó David: 2 juegan la previa y su ganador ocupa la plaza que falta en el
+# cuarto 4; los otros 7 entran directos en cuartos. Semifinales, final y 3.er puesto (los que pierden en semifinales).
+# Todo al mejor de 3. Al ser una eliminatoria sin segundas oportunidades, nunca se repite un enfrentamiento.
+# Huecos del sorteo en el orden en que se ven: 0-6 los cuartos (de dos en dos; el 6 es el cuarto 4) y 7-8 la previa.
+def _nueve_vacio():
+    h = lambda k: {'j': None, 'hueco': k}
+    ps = [_nuevo('p1', 'previa', 0, [h(7), h(8)])]
+    ps += [_nuevo(f'c{k + 1}', 'principal', 0, [h(2 * k), h(2 * k + 1)]) for k in range(3)]
+    ps += [_nuevo('c4', 'principal', 0, [h(6), {'gana': 'p1'}]),
+           _nuevo('s1', 'principal', 1, [{'gana': 'c1'}, {'gana': 'c2'}]),
+           _nuevo('s2', 'principal', 1, [{'gana': 'c3'}, {'gana': 'c4'}]),
+           _nuevo('f', 'principal', 2, [{'gana': 's1'}, {'gana': 's2'}]),
+           _nuevo('t3', 'principal', 2, [{'pierde': 's1'}, {'pierde': 's2'}], tercero=True)]
+    _propagar(ps)
+    return ps, 'f'
+
+
 def _al_dia(t):
     """Un torneo guardado con el formato de antes (rondas fijas y pases directos) pasa al de ahora con sus resultados."""
     if not t or 'partidos' in t:
@@ -1116,10 +1134,13 @@ class Servidor:
                 raise ValueError('Hacen falta al menos 2 jugadores')
             if len(jugadores) > 64:
                 raise ValueError('Como mucho 64 jugadores')
-            formato = 'grupos' if d.get('formato') == 'grupos' else 'eliminatoria'
+            formato = d.get('formato') if d.get('formato') in ('grupos', 'nueve') else 'eliminatoria'
             if formato == 'grupos' and len(jugadores) != 3 * len(LETRAS):
                 raise ValueError(f'El formato de grupos es para {3 * len(LETRAS)} jugadores (has elegido {len(jugadores)})')
-            partidos, final = (_grupos_vacios(), None) if formato == 'grupos' else _cuadro_vacio(len(jugadores))
+            if formato == 'nueve' and len(jugadores) != 9:
+                raise ValueError(f'El formato de 9 es para 9 jugadores (has elegido {len(jugadores)})')
+            partidos, final = ((_grupos_vacios(), None) if formato == 'grupos' else _nueve_vacio() if formato == 'nueve'
+                               else _cuadro_vacio(len(jugadores)))
             t = {'nombre': str(d.get('nombre') or 'Gran torneo')[:60], 'tope': d.get('tope'), 'formato': formato,
                  'pizarra': bool(d.get('pizarra')),   # 2.2.0: el cuadro con aspecto de pizarra de vestuario
                  'jugadores': jugadores, 'partidos': partidos, 'final': final, 'id': time.strftime('%Y%m%d%H%M%S'),
@@ -1133,6 +1154,8 @@ class Servidor:
         elif que in ('vaciar', 'randomizar'):            # el cuadro otra vez vacío, para volver a sortear
             if t.get('formato') == 'grupos':
                 t['partidos'], t['final'], t['firma_cuadro'] = _grupos_vacios(), None, None
+            elif t.get('formato') == 'nueve':
+                t['partidos'], t['final'] = _nueve_vacio()
             else:
                 t['partidos'], t['final'] = _cuadro_vacio(len(t['jugadores']))
             t['sorteo'] = self._sorteo_nuevo(t['jugadores'])

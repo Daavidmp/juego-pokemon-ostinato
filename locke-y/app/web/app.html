@@ -730,6 +730,7 @@
   .tn-aviso { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--rojo-claro); color: var(--rojo-texto); font-weight: 800; font-size: 14px; }
   .tn-fase-t { margin: 0 0 6px; font: 22px/1.1 Bungee, Nunito, sans-serif; }
   .tn-espera { padding: 20px 22px; border: 2px dashed var(--linea-fuerte); border-radius: 18px; color: var(--suave); font-weight: 700; max-width: 680px; }
+  .tn-hueco-previa { visibility: hidden; }
   .tn-formato { display: flex; gap: 10px; flex-wrap: wrap; }
   .tn-formato label { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 2px solid var(--linea); border-radius: 12px; font-weight: 800; cursor: pointer; min-height: 44px; }
   .tn-formato label:has(input:checked) { border-color: var(--rojo); background: var(--rojo-claro); }
@@ -1077,7 +1078,7 @@
     </div>
     <div class="portada-izq">
       <button class="redondo-video" type="button" data-sonido aria-label="Silenciar la música"></button>
-      <span>Versión 2.5.0</span>
+      <span>Versión 2.6.0</span>
     </div>
     <div class="portada-jugar">
       <span id="p-progreso"></span>
@@ -1158,7 +1159,7 @@
     <section class="tb-hud tb-carta tb-objetivo" id="tb-objetivo" aria-label="Siguiente objetivo"></section>
     <section class="tb-hud tb-carta tb-marcador" id="tb-marcador" aria-label="Vidas y medallas"></section>
     <div class="tb-hud tb-abajo"><div class="tb-equipo" id="tb-equipo" aria-label="Tu equipo"></div><div class="tb-carta tb-jugar" id="tb-jugar"></div></div>
-    <span class="tb-hud tb-credito">Creado por David Martínez Palacios · Versión 2.5.0</span>
+    <span class="tb-hud tb-credito">Creado por David Martínez Palacios · Versión 2.6.0</span>
   </div>
 
   <footer>
@@ -2495,7 +2496,9 @@ function nombreRonda(r, ultima, conRepesca, partidos) {
     : juegan === 8 ? 'Cuartos de final' : juegan === 16 ? 'Octavos de final' : r === 0 ? 'Primera ronda' : `Ronda ${r + 1}`;
 }
 // a qué hueco va cada bola: en grupos, «Grupo B · 2» (la bola k va al grupo k / 3); si no, la posición del cuadro
-const etiquetaHueco = (t, h) => (t && t.formato === 'grupos' ? `Grupo ${'ABCD'[Math.floor(h / 3)]} · ${h % 3 + 1}` : `Posición ${h + 1}`);
+const etiquetaHueco = (t, h) => (t && t.formato === 'grupos' ? `Grupo ${'ABCD'[Math.floor(h / 3)]} · ${h % 3 + 1}`
+  : t && t.formato === 'nueve' ? (h < 7 ? `Cuarto ${Math.floor(h / 2) + 1} · ${h % 2 + 1}` : `Previa · ${h - 6}`)
+  : `Posición ${h + 1}`);
 // lo que se enseña en un hueco que aún no tiene jugador
 function hueco(t, p, k) {
   const f = p.fuentes[k];
@@ -2510,6 +2513,7 @@ function hueco(t, p, k) {
   }
   if (f.pierde) return 'Perdedor de la 1.ª ronda';
   const q = t.partidos.find((x) => x.id === f.gana);
+  if (q && q.fase === 'previa') return 'Quien gane la previa';
   return q && q.fase === 'repesca' && p.fase === 'principal' ? 'Ganador de la repesca' : 'Por decidir';
 }
 // el último partido de la repesca: su ganador sube a jugar contra el que no tuvo rival
@@ -2520,7 +2524,7 @@ function subeA(t, p) {
 function ficha(t, p, admin, yo) {
   const completo = p.ab[0] && p.ab[1];
   // quien pierde aquí queda fuera, salvo que baje a otro combate (repesca, segunda oportunidad, 3.er puesto) o sea la final
-  const eliminaA = (p.fase === 'principal' || p.fase === 'repesca') && p.id !== t.final
+  const eliminaA = (p.fase === 'principal' || p.fase === 'repesca' || p.fase === 'previa') && p.id !== t.final
     && !t.partidos.some((x) => x.fuentes.some((f) => f && f.pierde === p.id));
   const fila = (k) => {
     const n = p.ab[k];
@@ -2541,6 +2545,7 @@ function ficha(t, p, admin, yo) {
     ${p.fase === 'grupo' ? `<span class="tn-etiqueta">Combate ${p.ronda + 1} · al mejor de 3</span>` : ''}
     ${p.fase === 'desempate' ? `<span class="tn-etiqueta">Desempate ${p.ronda + 1} · al mejor de 1</span>` : ''}
     ${p.plaza ? '<span class="tn-etiqueta">Sin rival en la 1.ª ronda</span>' : ''}
+    ${p.fase === 'previa' ? '<span class="tn-etiqueta">Previa · al mejor de 3</span>' : ''}
     ${subeA(t, p) ? `<span class="tn-nota">Quien gana sube a jugar contra ${esc(subeA(t, p))}</span>` : ''}
     <div class="tn-filas">${fila(0)}${fila(1)}<span class="tn-sello" aria-hidden="true">VS</span></div>
     ${admin && completo ? `<div class="tn-admin">
@@ -2582,25 +2587,27 @@ function campeon(t) {
 // la fase final del torneo de grupos por partes: cuartos (en el orden del cuadro), semis, final y 3.er puesto
 function fasesFinal(t) {
   const sitio = ordenCuadro(t), ps = t.partidos.filter((p) => p.fase === 'principal').sort((a, b) => sitio(a) - sitio(b));
-  return {cu: ps.filter((p) => p.ronda === 0), se: ps.filter((p) => p.ronda === 1 && !p.tercero), fi: ps.find((p) => p.id === t.final), te: ps.find((p) => p.tercero)};
+  return {cu: ps.filter((p) => p.ronda === 0), se: ps.filter((p) => p.ronda === 1 && !p.tercero), fi: ps.find((p) => p.id === t.final), te: ps.find((p) => p.tercero),
+    pr: t.partidos.find((p) => p.fase === 'previa')};
 }
 // sin pizarra (2.2.0): de abajo arriba, cuartos, semis, final y la copa en lo alto
 function piramide(t, admin, yo, copa) {
-  const {cu, se, fi, te} = fasesFinal(t), f = (p) => (p ? ficha(t, p, admin, yo) : '');
+  const {cu, se, fi, te, pr} = fasesFinal(t), f = (p) => (p ? ficha(t, p, admin, yo) : '');
   const sitio = (col, html) => `<div class="tn-sitio" style="grid-column:${col}">${html}</div>`;
   return `<div class="tn-scroll"><div class="tn-lienzo vertical"><svg class="tn-lineas" aria-hidden="true"></svg>
     <div class="tn-piso">${sitio('2/4', copa)}</div>
     <div class="tn-piso">${sitio('2/4', f(fi))}${te ? sitio('4/5', f(te)) : ''}</div>
     <div class="tn-piso">${sitio('1/3', f(se[0]))}${sitio('3/5', f(se[1]))}</div>
-    <div class="tn-piso">${cu.map((p) => sitio('auto', f(p))).join('')}</div></div></div>`;
+    <div class="tn-piso">${cu.map((p) => sitio('auto', f(p))).join('')}</div>
+    ${pr ? `<div class="tn-piso">${sitio('4/5', f(pr))}</div>` : ''}</div></div>`;
 }
 // con pizarra (2.2.0): el cuadro en espejo, las dos mitades se encuentran en la final, en el centro
 function espejo(t, admin, yo, copa) {
-  const {cu, se, fi, te} = fasesFinal(t), f = (p) => (p ? ficha(t, p, admin, yo) : '');
+  const {cu, se, fi, te, pr} = fasesFinal(t), f = (p) => (p ? ficha(t, p, admin, yo) : '');
   const col = (titulo, cosas, clase = '') => `<div class="tn-col ${clase}"><div class="tn-col-t">${titulo}</div><div class="tn-col-cuerpo">${cosas.join('')}</div></div>`;
   return `<div class="tn-scroll"><div class="tn-lienzo"><svg class="tn-lineas" aria-hidden="true"></svg><div class="tn-cuadro espejo">
     ${col('Cuartos', [f(cu[0]), f(cu[1])])}${col('Semifinal 1', [f(se[0])])}${col('Final', [copa, f(fi), f(te)], 'final')}
-    ${col('Semifinal 2', [f(se[1])])}${col('Cuartos', [f(cu[2]), f(cu[3])])}</div></div></div>`;
+    ${col('Semifinal 2', [f(se[1])])}${col('Cuartos', [f(cu[2]), f(cu[3])])}${pr ? col('Previa', [`<div class="tn-ficha tn-hueco-previa" aria-hidden="true"></div>`, f(pr)]) : ''}</div></div></div>`;
 }
 const TROFEO = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h28v14a14 14 0 0 1-28 0Z" fill="#FFCB05" stroke="#7A5A00" stroke-width="2.5"/><path d="M18 10H8v4a10 10 0 0 0 10 10M46 10h10v4a10 10 0 0 1-10 10" fill="none" stroke="#7A5A00" stroke-width="2.5"/><path d="M28 34h8v10h-8z" fill="#E5B800" stroke="#7A5A00" stroke-width="2.5"/><path d="M18 44h28v8H18zM14 52h36v6H14z" fill="#9B6B2C" stroke="#5A3A10" stroke-width="2.5"/></svg>';
 
@@ -2657,11 +2664,14 @@ function pintarTorneo() {
     html += `<section class="tarjeta tn-crear"><h2>Crear torneo</h2>
       <div class="tn-formato" role="radiogroup" aria-label="Formato del torneo">
         <label><input type="radio" name="tn-formato" value="grupos" ${torneo.formato === 'grupos' ? 'checked' : ''}> Grupos (12 jugadores)</label>
-        <label><input type="radio" name="tn-formato" value="eliminatoria" ${torneo.formato !== 'grupos' ? 'checked' : ''}> Eliminatoria</label></div>
+        <label><input type="radio" name="tn-formato" value="nueve" ${torneo.formato === 'nueve' ? 'checked' : ''}> 9 jugadores</label>
+        <label><input type="radio" name="tn-formato" value="eliminatoria" ${!['grupos', 'nueve'].includes(torneo.formato) ? 'checked' : ''}> Eliminatoria</label></div>
       <label class="tn-interruptor"><input type="checkbox" role="switch" id="tn-pizarra" ${torneo.pizarra ? 'checked' : ''}><span class="tn-pista" aria-hidden="true"></span>
         <span><b>Modo pizarra</b><small>Encendido, el cuadro se ve como una pizarra de vestuario escrita con tiza, en espejo. Apagado, en pirámide: los grupos de base y la copa arriba.</small></span></label>
       <p class="suave">${torneo.formato === 'grupos'
         ? `Elige a 12 jugadores (llevas ${torneo.marcados.size}). La máquina de bolas los reparte en 4 grupos de 3, todos contra todos al mejor de 3. Pasan los dos primeros de cada grupo: en cuartos, 1.º contra 1.º y 2.º contra 2.º, de grupos distintos. Con 1-1-1 va delante quien más combates ha ganado, y si aún hay empate, combate al mejor de 1. Semifinales, 3.er puesto y final al mejor de 3.`
+        : torneo.formato === 'nueve'
+        ? `Elige a 9 jugadores (llevas ${torneo.marcados.size}). La máquina de bolas los reparte: 7 entran directos en cuartos y 2 juegan una previa; quien la gana ocupa la plaza que falta en el cuarto 4. Después, semifinales y final. Los que pierden en semifinales se juegan el 3.er puesto. Todo al mejor de 3, y nunca se repite un enfrentamiento.`
         : 'Elige quién juega (las cuentas del servidor). El cuadro sale vacío: los nombres salen uno a uno de la máquina de bolas con «Sortear». Nadie pasa de ronda sin combatir: si en una ronda sobra uno, juega al mejor de 3 contra el perdedor de un combate de esa ronda. Los que pierden en semifinales se juegan el 3.er puesto al mejor de 1.'}</p>
       <div class="lista">${d.usuarios.map((n) => `<label class="j"><input type="checkbox" name="tn-j" value="${esc(n)}" ${torneo.marcados.has(n) ? 'checked' : ''}>${avatar(n)} ${esc(n)}</label>`).join('')}</div>
       <div class="rejilla" style="max-width:640px"><label class="campo">Nombre<input id="tn-nombre" value="${esc(torneo.nombre)}" style="font:600 15px Nunito,sans-serif;border:1px solid var(--linea-fuerte);border-radius:10px;padding:8px 10px;min-height:42px"></label>
@@ -2675,7 +2685,12 @@ function pintarTorneo() {
   if (d && !t && !torneo.creando) {
     html += `<div class="vacio"><h1>Aún no hay torneo</h1><p class="suave" style="font-size:17px">${admin ? 'Créalo con «+ Crear torneo»: eliges a los jugadores y a los organizadores, y el cuadro se rellena con la máquina de bolas.' : 'Cuando el administrador lo cree, aparecerá aquí.'}</p></div>`;
   }
-  if (t && t.formato === 'grupos') {
+  if (t && t.formato === 'nueve') {
+    const camp = campeon(t);
+    const copa = camp ? `<div class="tn-copa">${avatar(camp)}<strong>${esc(camp)}</strong><span class="tn-copa-t">Campeón del torneo</span></div>`
+      : `<div class="tn-copa pendiente">${TROFEO}<strong>Por decidir</strong></div>`;
+    html += `<section class="tn-fase"><h2 class="tn-fase-t">Previa, cuartos, semifinales y final</h2>${(t.pizarra ? espejo : piramide)(t, puede, d.yo, copa)}</section>`;
+  } else if (t && t.formato === 'grupos') {
     const camp = campeon(t);
     const copa = camp ? `<div class="tn-copa">${avatar(camp)}<strong>${esc(camp)}</strong><span class="tn-copa-t">Campeón del torneo</span></div>`
       : `<div class="tn-copa pendiente">${TROFEO}<strong>Por decidir</strong></div>`;
@@ -2771,7 +2786,7 @@ function pintarSorteo(t, puede) {
   $('so-cuenta').textContent = `${sorteo.revelados} de ${s.total} bolas`;
   const grupos = t.formato === 'grupos';
   $('so-siguiente').innerHTML = sorteo.revelados >= s.total ? `¡${grupos ? 'Grupos completos' : 'Cuadro completo'}! Ya se pueden jugar los combates.`
-    : grupos ? `Bola para el <b>${etiquetaHueco(t, sorteo.revelados)}</b>` : `Bola para la <b>posición ${sorteo.revelados + 1}</b> del cuadro`;
+    : grupos || t.formato === 'nueve' ? `Bola para el <b>${etiquetaHueco(t, sorteo.revelados)}</b>` : `Bola para la <b>posición ${sorteo.revelados + 1}</b> del cuadro`;
   $('so-botones').classList.toggle('oculto', !puede || quedan === 0);
   $('so-cerrar').classList.toggle('oculto', !puede);
   $('so-sacar').disabled = $('so-remover').disabled = sorteo.animando || sorteo.cola.length > 0 || sorteo.ocupado;
@@ -3062,6 +3077,7 @@ document.addEventListener('click', (ev) => {
     const jugadores = [...torneo.marcados];
     if (jugadores.length < 2) return alert('Elige al menos 2 jugadores');
     if (torneo.formato === 'grupos' && jugadores.length !== 12) return alert(`El formato de grupos es para 12 jugadores (has elegido ${jugadores.length})`);
+    if (torneo.formato === 'nueve' && jugadores.length !== 9) return alert(`El formato de 9 es para 9 jugadores (has elegido ${jugadores.length})`);
     torneo.creando = false;
     return editarTorneo('crear', {jugadores, gestores: torneo.gestores, formato: torneo.formato, pizarra: torneo.pizarra, nombre: $('tn-nombre').value, tope: Number($('tn-nivel').value) || null});
   }
@@ -3075,7 +3091,7 @@ document.addEventListener('click', (ev) => {
 document.addEventListener('change', (ev) => {
   if (torneo.creando && ev.target.name === 'tn-j') {
     ev.target.checked ? torneo.marcados.add(ev.target.value) : torneo.marcados.delete(ev.target.value);
-    if (torneo.formato === 'grupos') { torneo.nombre = $('tn-nombre').value; torneo.tope = $('tn-nivel').value; pintarTorneo(); }   // «llevas N»
+    if (torneo.formato === 'grupos' || torneo.formato === 'nueve') { torneo.nombre = $('tn-nombre').value; torneo.tope = $('tn-nivel').value; pintarTorneo(); }   // «llevas N»
   }
   if (torneo.creando && ev.target.id === 'tn-pizarra') torneo.pizarra = ev.target.checked;
   if (torneo.creando && ev.target.name === 'tn-formato') {

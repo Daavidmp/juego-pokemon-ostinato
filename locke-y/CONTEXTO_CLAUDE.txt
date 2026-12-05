@@ -779,3 +779,15 @@ Hechas con Gemini Nano Banana 2 editando SIEMPRE la misma base (no generando de 
   intercambios. Azahar sigue rellenando el puerto de la Sala 1 (cada uno lo cambia en el diálogo). Pruebas en test_app.py.
   NO probado con Citra de verdad: el anfitrión tiene que instalar la versión nueva y abrir los puertos 24873-24875 a mano
   si no tira de UPnP.
+
+== 2.6.0 (2026-12-05): torneo de 9 jugadores, con previa ==
+- David: con 9 en el torneo final, que no se repita ningún enfrentamiento y que la final sea de dos. Lo decidió con un
+  dibujo: eliminatoria con una PREVIA. Formato 'nueve' (online._nueve_vacio): 'p1' (fase 'previa', huecos 7-8) y su
+  ganador ocupa la plaza que falta en el cuarto 4 ('c4'); c1-c4 con los huecos 0-6; s1, s2, final 'f' y 't3' (3.er
+  puesto, los que pierden en semifinales). Todo al mejor de 3. Sin segundas oportunidades: nada se repite nunca.
+- Antes se probó (y se descartó, sin llegar a publicarse) un grupo de 3 en cuartos con desempates por combates,
+  debilitados y vidas; la copia está en el scratchpad de la sesión e5bdc853 (torneo9/version_grupo3).
+- app.html: botón «9 jugadores» al crear; pirámide con la previa debajo del cuarto 4 y pizarra con una columna
+  «Previa» a la derecha. Normas, cláusula séptima. Pruebas: app/test_nueve.py (300 torneos al azar). Visto en capturas
+  de Edge sin abrir la app; falta que el anfitrión instale la versión para que el servidor lo tenga.
+
