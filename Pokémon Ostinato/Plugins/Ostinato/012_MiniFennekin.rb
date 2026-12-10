@@ -49,18 +49,21 @@ module OstinatoMiniFennekin
   end
 
   #-----------------------------------------------------------------------------
-  # Este mkxp da el raton en una cuadricula de 640x480 aunque la pantalla
-  # este a 1920x1080 (medido: la esquina de abajo a la derecha da 639,479).
-  # Sin pasarlo a la pantalla real, el martillo no salia del tercio de arriba
-  # a la izquierda.
-  RATON_BASE = [640, 480]
+  # El raton llega en coordenadas de la pantalla del motor (Graphics.width x
+  # Graphics.height; medido el 2026-12-10: 960,540 en el centro con la
+  # pantalla a 1920x1080). Con el motor viejo iba en 640x480 y se escalaba
+  # con RATON_BASE fijo; con el nuevo eso sacaba el martillo de la pantalla.
+  def self.raton_base
+    return [Graphics.width, Graphics.height]
+  end
 
   def self.raton
     begin
       x = Input.mouse_x
       y = Input.mouse_y
       if x && y
-        return [x * OstMini::ANCHO / RATON_BASE[0], y * OstMini::ALTO / RATON_BASE[1]]
+        b = raton_base
+        return [x * OstMini::ANCHO / b[0], y * OstMini::ALTO / b[1]]
       end
     rescue
     end

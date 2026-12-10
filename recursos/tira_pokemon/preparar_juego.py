@@ -27,7 +27,10 @@ def limpiar(im,agua=0.0):
     cuerpo=lab==max(tam,key=tam.get)
     rgb=a[...,:3].astype(float)
     palido=(rgb.min(2)>120)&(rgb[...,2]>rgb[...,0]+15)
-    fx=(~cuerpo)&m | (cuerpo&palido&(np.arange(m.shape[0])[:,None]>m.shape[0]*0.80))
+    # (2026-12-10) antes tambien se teñia lo palido del 20 % de abajo del cuerpo, y eso se
+    # comia la barriga clara y la punta de la cola de Mudkip (salian beige). Solo en el agua.
+    fx=(~cuerpo)&m
+    if agua>0: fx|=cuerpo&palido&(np.arange(m.shape[0])[:,None]>m.shape[0]*0.80)
     if agua>0:   # en el agua: lo azul de abajo son las ondas, no Mudkip
         abajo=np.arange(m.shape[0])[:,None]>m.shape[0]*agua
         azul=(rgb[...,2]>rgb[...,0]+30)|(rgb.min(2)>150)

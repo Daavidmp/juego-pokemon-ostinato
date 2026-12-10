@@ -46,6 +46,7 @@ module OstDlg
   RET_ZOOM  = 1.07
   RET_MARGEN = 14        # el dibujo nunca se corta por la izquierda: su primer pixel queda aqui
   FLECHA_XY = [1860, 1036]
+  OPC_X     = 1560       # las opciones de una pregunta, a la derecha de la banda
 
   class << self
     alias ostviejo_run run
@@ -193,6 +194,25 @@ module OstDlg
         end
       end
       return b
+    end
+
+    # el triangulito blanco que apunta a la opcion elegida
+    def cursor_bitmap
+      b = Bitmap.new(20, 26)
+      13.times do |i|
+        b.fill_rect(i + 1, 1 + i, 1, 24 - i * 2, Color.new(255, 255, 255))
+      end
+      return b
+    end
+
+    # Pregunta con la banda: el codigo de la frase en el guion maestro y los de
+    # las opciones (su texto, lo de detras de "Opcion:"). lado "cap" = sin nombre.
+    def preguntar(codigo, opciones, lado = "cap", artes = {})
+      t = textos[codigo]
+      ops = opciones.map { |c| (textos[c] || ["", c])[1] }
+      frase = t ? t[1] : codigo
+      paso = [:frase, codigo, lado, nil, pantallas(frase)[0] || [frase], t ? t[0] : nil]
+      return Banda.new(artes).preguntar(paso, ops)
     end
 
     def flecha_bitmap
@@ -463,7 +483,7 @@ module OstDlg
       end
     end
 
-    def frase(paso, fuente)
+    def frase(paso, fuente, pregunta = false)
       lado = paso[2]
       espera = paso[3]
       # quien habla: su retrato (si la escena lo trae) y su nombre
@@ -527,12 +547,80 @@ module OstDlg
         end
         return
       end
+      return if pregunta      # la respuesta la recoge preguntar
       @flecha_meta = 1.0
       loop do
         tick
         break if Input.trigger?(Input::C)
       end
       @flecha_meta = 0.0
+    end
+
+    # Una frase con opciones a la derecha de la banda (2026-12-10). Se elige con
+    # arriba/abajo y C; X (atras) elige la ULTIMA opcion (el "No"). Devuelve el indice.
+    def preguntar(paso, opciones)
+      OstDlg.hd_subir(@estado)
+      crear
+      fuente = OstDlg.texto_bitmap(paso[4])
+      @texto.color = Color.new(0, 0, 0, 0)
+      filas = []
+      cursor = nil
+      sel = 0
+      begin
+        frase(paso, fuente, true)
+        x0 = OstDlg::OPC_X
+        y0 = OstDlg::TXT_Y + (opciones.length == 1 ? OstDlg::LINEA / 2 : 0)
+        opciones.each_with_index do |o, i|
+          s = Sprite.new(@vp)
+          s.bitmap = OstDlg.texto_bitmap([o])
+          s.zoom_x = s.zoom_y = @e
+          s.x = (x0 * @e).round
+          s.y = ((y0 + i * OstDlg::LINEA) * @e).round
+          s.z = 32
+          s.opacity = 0
+          filas.push(s)
+        end
+        cursor = Sprite.new(@vp)
+        cursor.bitmap = OstDlg.cursor_bitmap
+        cursor.zoom_x = cursor.zoom_y = @e
+        cursor.z = 32
+        cursor.opacity = 0
+        t = 0
+        loop do
+          t += 1
+          tick
+          k = [t / 10.0, 1.0].min
+          filas.each_with_index { |s, i| s.opacity = ((i == sel ? 255 : 120) * k).round }
+          vaiven = (1 - Math.cos(t * 2 * Math::PI / 54.0)) * 3.0
+          cursor.x = ((x0 - 40 + vaiven) * @e).round
+          cursor.y = ((y0 + sel * OstDlg::LINEA + 14) * @e).round
+          cursor.opacity = (255 * k).round
+          if Input.trigger?(Input::UP)
+            sel = (sel - 1) % opciones.length
+            pbPlayCursorSE rescue nil
+          elsif Input.trigger?(Input::DOWN)
+            sel = (sel + 1) % opciones.length
+            pbPlayCursorSE rescue nil
+          elsif Input.trigger?(Input::C)
+            pbPlayDecisionSE rescue nil
+            break
+          elsif Input.trigger?(Input::B)
+            sel = opciones.length - 1
+            pbPlayCancelSE rescue nil
+            break
+          end
+        end
+        filas.each { |s| s.opacity = 0 }
+        cursor.opacity = 0
+        cerrar
+      ensure
+        filas.each { |s| OstDlg.soltar(s) }
+        OstDlg.soltar(cursor) if cursor
+        fuente.dispose if fuente && !fuente.disposed?
+        soltar
+        OstDlg.hd_bajar(@estado)
+      end
+      return sel
     end
 
     # una frase de la tele: su PNG a pantalla entera, como antes

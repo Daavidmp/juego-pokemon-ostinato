@@ -1,1 +1,9 @@
 ﻿# See the documentation on the wiki to learn how to edit this file.
+#-------------------------------
+[009] # ruta1
+Land,21
+    25,BIDOOF,2,4
+    25,FLETCHLING,2,4
+    20,TANDEMAUS,2,4
+    15,MACHOP,3,4
+    15,TIMBURR,3,4

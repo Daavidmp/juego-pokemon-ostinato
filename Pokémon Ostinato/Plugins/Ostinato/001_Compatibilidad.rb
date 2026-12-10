@@ -8,13 +8,18 @@
 #-------------------------------------------------------------------------------
 # Pantalla. En BES el juego iba a 682x384 (16:9, cambiado a mano en Settings) y
 # a pantalla completa (mkxp.json). La v21 viene a 512x384 y en ventana.
+# Ahora (2026-12-10) arranca en ventana Extra Grande: 682x384 x2 = 1364x768.
 # Y en debug BES iba directo al menu, sin el video de marca.
 #-------------------------------------------------------------------------------
 module Settings
   remove_const(:SCREEN_WIDTH)
   SCREEN_WIDTH = 682
   remove_const(:SCREEN_SCALE)
-  SCREEN_SCALE = 2.5                      # indice 4 de "Tamano de pantalla" = pantalla completa
+  SCREEN_SCALE = 2.0                      # indice 3 de "Tamano de pantalla" = Extra Grande (ventana x2)
+  # Desde el 2026-12-10 arranca SIEMPRE en ventana Extra Grande (David no quiere
+  # que empiece en pantalla completa); en Opciones se puede cambiar durante la partida.
+  remove_const(:FORCE_SCREEN_SCALE_ON_BOOT)
+  FORCE_SCREEN_SCALE_ON_BOOT = true
   remove_const(:SHOW_TITLE_SCREEN_ON_DEBUG)
   SHOW_TITLE_SCREEN_ON_DEBUG = false
 end

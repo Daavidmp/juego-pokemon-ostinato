@@ -1,0 +1,7 @@
+Retratos de Arce del juego sacados de Descargas/PROFESORA.kra (capa layer4), 2026-12-10.
+ret3.py (el bueno: ampliado tal cual + enfoque suave; ret2.py afilaba la linea y quedaba dentada) <dir_de_kra.py> salida.png ESCALA ANCHO ALTO X_OJOS Y_OJOS ESPEJO
+  EscArceRet.png  : 1.85 739 623 403 154 1  (presentacion, espejada)
+  DlgProfesora.png: 1.49 636 615 308 124 0  (prologo)
+Amplia color y linea por separado y afila la linea (curva en S) para que no quede borrosa.
+ajuste.py / ajuste2.py buscan escala y sitio comparando la silueta con el retrato anterior.
+Copias de los anteriores en %LOCALAPPDATA%\rmxp_motor\copias\*_antes_profesora_nueva_20261210.png

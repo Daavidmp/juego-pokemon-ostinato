@@ -11,7 +11,7 @@
     // una franja de 1440x1080 con bandas negras a los lados. El juego ya es
     // 16:9, asi que llenar la pantalla no deforma nada.
     "fixedAspectRatio": false,
-    "fullscreen": true,
+    "fullscreen": false,
 
     //==========================================================================
     // Calidad de imagen de Pokemon Ostinato (pensado para pantalla completa).

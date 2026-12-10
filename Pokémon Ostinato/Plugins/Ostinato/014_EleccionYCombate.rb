@@ -205,7 +205,49 @@ module OstinatoEleccion
     # Arce los recibe, Lira protesta por que elija Kaia primero, y Arce le
     # pregunta a Kaia quien sera su companero
     OstDlg.run(texto("EleTxt", 0, 7, ["izq", "izq", "izq", "izq2", "izq", "izq2", "izq", "izq"]), artes)
-    i = OstDlg.elegir(["EleOpc00", "EleOpc01", "EleOpc02"])
+    # Desde el 2026-12-10 ya no sale el recuadro con la lista: Kaia se mueve
+    # libre, va hasta uno de los tres y le habla; la banda pregunta si lo
+    # quiere (EleTxt20-22, Si/No). Lo recoge comprobar -> preguntar.
+  end
+
+  # Kaia ya puede elegir: los tres en el suelo y nadie se ha llevado ninguno.
+  # (Sale de los interruptores, asi que sobrevive a guardar y cargar.)
+  def self.eligiendo?
+    return false if !$game_switches || $game_switches[SW_ELEGIDO] || @corriendo
+    return false if SW_SIGUE.any? { |s| $game_switches[s] }
+    return false if SW_LLEVADO.any? { |s| $game_switches[s] }
+    return SW_DEVUELTO.all? { |s| $game_switches[s] }
+  end
+
+  # mientras elige no puede bajar de esta fila (ni irse del laboratorio)
+  LIMITE_Y = 12
+
+  # el inicial que Kaia tiene justo delante (0, 1, 2) o nil
+  def self.inicial_delante
+    return nil if !$game_map || $game_map.map_id != MAPA || !$game_player
+    d = $game_player.direction
+    x = $game_player.x + (d == 6 ? 1 : d == 4 ? -1 : 0)
+    y = $game_player.y + (d == 2 ? 1 : d == 8 ? -1 : 0)
+    NOMBRES.each_with_index do |n, i|
+      ev = OstMapa.evento(n + " lab") rescue nil
+      next if !ev || ev.x != x || ev.y != y
+      next if ev.character_name.to_s == ""
+      return i
+    end
+    return nil
+  end
+
+  def self.pedir(i)
+    @pedido = i
+  end
+
+  def self.preguntar(i)
+    r = OstDlg.preguntar(sprintf("EleTxt%02d", 20 + i), ["EleOpc03", "EleOpc04"])
+    elegido(i) if r == 0
+  end
+
+  def self.elegido(i)
+    artes = OstinatoLaboratorio::ARTES
     $game_variables[VAR_INICIAL] = i + 1
     $game_switches[SW_LLEVADO[i]] = true
     refrescar
@@ -215,6 +257,14 @@ module OstinatoEleccion
       pbAddPokemonSilent(ESPECIES[i], NIVEL) rescue nil
     end
     OstDlg.run(texto("EleTxt", 8, 8, "izq"), artes)      # Muy buena eleccion.
+    # y Arce le da 15 Poke Balls y 5 Pociones (2026-12-10)
+    OstDlg.run(texto("EleTxt", 23, 23, "izq"), artes)
+    begin
+      $bag.add(:POKEBALL, 15)
+      $bag.add(:POTION, 5)
+    rescue
+    end
+    OstDlg.run([["EleTxt24", "cap"]], {})
     # Lira coge el de la derecha del de Kaia
     j = (i + 1) % 3
     $game_variables[VAR_LIRA] = j + 1
@@ -290,7 +340,20 @@ module OstinatoEleccion
     OstMapa.quitar(l)
   end
 
+  # Musica de cuando Lira para a Kaia (2026-12-10, Suno "Sneak Peek"): suena
+  # desde que Lira se acerca hasta el combate y, como en los juegos clasicos,
+  # vuelve al acabar mientras hablan y se va. Luego, la del laboratorio.
+  MUSICA_LIRA = "Lira te para"
+  MUSICA_VOL  = 80
+
   def self.combate
+    antes = nil
+    begin
+      antes = $game_system.getPlayingBGM
+      antes = antes.clone if antes
+      pbBGMPlay(MUSICA_LIRA, MUSICA_VOL)
+    rescue
+    end
     acercarse
     OstDlg.esperar(0.3)
     OstDlg.run(texto("RivTxt", 0, 6, ["izq", "der", "izq", "der", "izq", "izq", "izq"]), ARTES_COMBATE)
@@ -305,6 +368,14 @@ module OstinatoEleccion
     irse
     $game_switches[SW_COMBATE] = true
     refrescar
+    begin
+      if antes
+        pbBGMPlay(antes)
+      else
+        $game_map.autoplay
+      end
+    rescue
+    end
   end
 
   #-----------------------------------------------------------------------------
@@ -314,7 +385,16 @@ module OstinatoEleccion
     return if !$game_player || $game_player.moving?
     return if $game_temp && ($game_temp.message_window_showing ||
                              $game_temp.player_transferring || $game_temp.in_battle)
-    if toca_elegir?
+    if @pedido
+      i = @pedido
+      @pedido = nil
+      @corriendo = true
+      begin
+        preguntar(i)
+      ensure
+        @corriendo = false
+      end
+    elsif toca_elegir?
       @corriendo = true
       begin
         elegir
@@ -329,6 +409,31 @@ module OstinatoEleccion
         @corriendo = false
       end
     end
+  end
+end
+
+# Mientras elige: hablarle a uno de los tres pregunta (en vez de su acotacion
+# EleTxt12), y no se puede bajar de LIMITE_Y.
+class Game_Player
+  alias ostinato_eleccion_there check_event_trigger_there
+  def check_event_trigger_there(triggers)
+    if triggers.include?(0) && OstinatoEleccion.eligiendo? &&
+       !$game_system.map_interpreter.running?
+      i = OstinatoEleccion.inicial_delante
+      if i
+        OstinatoEleccion.pedir(i)
+        return true
+      end
+    end
+    return ostinato_eleccion_there(triggers)
+  end
+
+  alias ostinato_eleccion_passable passable?
+  def passable?(x, y, dir, strict = false)
+    if dir == 2 && y + 1 > OstinatoEleccion::LIMITE_Y && OstinatoEleccion.eligiendo?
+      return false
+    end
+    return ostinato_eleccion_passable(x, y, dir, strict)
   end
 end
 

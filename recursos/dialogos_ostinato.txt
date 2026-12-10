@@ -211,6 +211,10 @@ VecTxt15  Vecino/a: Sé que tenía que salir a hacer algo, pero ya no me acuerdo
 VecTxt16  Vecino/a: Debería apuntar cada cosa que voy a hacer.
 VecTxt17  Vecino/a: Yo de aquí no me he movido nunca.
 VecTxt18  Vecino/a: Y no me preguntes si me arrepiento, que según el día te contesto una cosa.
+      // La anciana de la puerta (VecTxt05-06), cuando Kaia ya lleva Pokémon: se los cura (049)
+VecTxt19  Vecino/a: Anda, si ya llevas Pokémon. A ver, déjamelos un momento.
+VecTxt20  Narrador: Tus Pokémon se han recuperado del todo.
+VecTxt21  Vecino/a: Listos. Si los ves cansados, ya sabes dónde estoy. Aquí, como siempre.
 
 
 ==============================================================================
@@ -317,6 +321,13 @@ EleTxt16  Kaia: ¿Un estuche? ¿De un familiar mío?
 EleTxt17  Arce: Sí. Dejaré que descubras por ti misma de quién fue. Eso sí, consérvalo como si fuera oro.
 EleTxt18  Arce: Y para ti, Lira, un estuche para las medallas de gimnasio.
 EleTxt19  Lira: Gracias, profesora.
+      // Kaia elige andando hasta uno de los tres y hablándole (014): la pregunta va en la banda
+EleTxt20  Narrador: ¿Quieres a Mudkip como compañero?
+EleTxt21  Narrador: ¿Quieres a Fennekin como compañero?
+EleTxt22  Narrador: ¿Quieres a Sprigatito como compañero?
+      // Justo después de EleTxt08 (Muy buena elección): Arce le da Poké Balls y Pociones (014)
+EleTxt23  Arce: Toma, Kaia, esto también es para ti. Te hará falta por el camino.
+EleTxt24  Narrador: Kaia ha recibido 15 Poké Balls y 5 Pociones.
 
 
 ==============================================================================
@@ -326,6 +337,8 @@ EleTxt19  Lira: Gracias, profesora.
 EleOpc00  Opción: Mudkip
 EleOpc01  Opción: Fennekin
 EleOpc02  Opción: Sprigatito
+EleOpc03  Opción: Sí
+EleOpc04  Opción: No
 
 
 ==============================================================================

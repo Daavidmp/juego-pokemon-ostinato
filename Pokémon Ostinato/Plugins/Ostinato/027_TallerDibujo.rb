@@ -42,8 +42,8 @@ module OstTaller
   HERR_PASO = 158
   GROSORES = [1, 3, 6]               # radio en pixeles de pintura
   BLANCO = [252, 250, 246]
-  # el raton de este mkxp va en 640x480 aunque la pantalla este a 1920x1080
-  RATON_BASE = [640, 480]
+  # el raton llega en coordenadas de la pantalla del motor (Graphics.width x
+  # Graphics.height); con el motor viejo iba en 640x480 (2026-12-10)
 
   def self.carpeta
     base = "."
@@ -60,7 +60,7 @@ module OstTaller
   def self.raton
     begin
       x = Input.mouse_x; y = Input.mouse_y
-      return [x * 1920 / RATON_BASE[0], y * 1080 / RATON_BASE[1]] if x && y
+      return [x * 1920 / Graphics.width, y * 1080 / Graphics.height] if x && y
     rescue
     end
     return nil

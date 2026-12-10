@@ -298,8 +298,43 @@ module OstMini
     end
   end
 
-  # El pergamino neutro con una frase de instrucciones (un PNG de textos.ps1)
+  # Las instrucciones del minijuego. Desde el 2026-12-10 van en la BANDA negra
+  # de los dialogos (046_DialogoBanda), la de la gente sin dibujo (entera, con
+  # el texto a la izquierda), pero ARRIBA: nombre en dorado y texto en blanco,
+  # sacados del guion maestro ("MiniFenTxt00  Instrucciones: ..."). Si el
+  # codigo no esta en el guion, el pergamino de antes con su PNG.
+  # Devuelve los sprites: el minijuego los funde y los suelta.
   def self.cartel(vp, texto_png, y = 24)
+    t = nil
+    begin
+      t = OstDlg.textos[texto_png] if defined?(OstDlg) && OstDlg::BANDA_NUEVA
+    rescue
+      t = nil
+    end
+    return cartel_pergamino(vp, texto_png, y) if !t
+    lineas = OstDlg.pantallas(t[1])[0] || [t[1]]
+    txt_y = OstDlg::TXT_Y - OstDlg::BANDA_Y         # 64: donde va el texto dentro de la banda
+    nom_y = OstDlg::NOM_Y - OstDlg::BANDA_Y         # 16: y el nombre
+    alto = txt_y + lineas.length * OstDlg::LINEA + 34
+    banda = Sprite.new(vp)
+    banda.z = 650     # por debajo de las bolitas de progreso (700), que quedan a la derecha
+    banda.bitmap = Bitmap.new(ANCHO, alto)
+    banda.bitmap.fill_rect(0, 0, ANCHO, alto, OstDlg::BANDA_COL)
+    nombre = Sprite.new(vp)
+    nombre.z = 651
+    nombre.bitmap = OstDlg.nombre_bitmap(t[0])
+    nombre.x = OstDlg::TXT_X_SIN
+    nombre.y = nom_y
+    txt = Sprite.new(vp)
+    txt.z = 651
+    txt.bitmap = OstDlg.texto_bitmap(lineas)
+    txt.x = OstDlg::TXT_X_SIN
+    txt.y = txt_y
+    return [banda, nombre, txt]
+  end
+
+  # El pergamino neutro con una frase de instrucciones (un PNG de textos.ps1)
+  def self.cartel_pergamino(vp, texto_png, y = 24)
     caja = Sprite.new(vp)
     caja.z = 800
     caja.bitmap = bmp("Graphics/Titles/DlgCuadroN.png")
