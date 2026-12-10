@@ -697,3 +697,14 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   fase distinta (pattern inicial) para no bailar sincronizados; el camarero va y viene por x 2, filas 9-14. Libres: el
   pasillo de Kaia (x 14-16), el reservado del medio (Kaia y Lira en el guion de Sonaja) y el paso a la barra.
 - Video sin abrir el juego: video_gente.py <juego> <salida.mp4> [s] (luces de video_plugin.py + gente + Kaia entrando).
+
+31. PERSONAJES DE SONAJA PARA LA LLEGADA (2026-12-10, recursos/personajes_sonaja)
+- Guion de la llegada (Lira en la escalera, Bombo, Maraca, los Timbales, Guiro en el PARQUE, la cola, el DJ):
+  Documents/Pokemon-Ostinato/OSTINATO-v5-GUION-SONAJA-LLEGADA.md (fuera del repo). Kaia NO cuenta (David no lo quiere):
+  baila sin que se le note nada, y en el silencio del DJ levanta la cabeza (globo «!»).
+- 17 charsets Graphics/Characters/sonaja_*.png de Firefly (prompts en prompts_personajes_sonaja.md, originales en firefly/),
+  pasados con personajes_discoteca/hoja_firefly.py --factor 0.104 --sin-ojos. Los Timbales: una hoja con la cinta
+  recoloreada (mayor roja, mediano azul, pequeno verde); amiga2 = amiga1 con pelo turquesa y sudadera rosa. Filas de lado
+  arregladas en espejo donde Firefly mezcla direcciones (guiro, senor_banco, amiga, senora_altavoz, chico_bola).
+- Lira andando: aparcado (su dibujo actual es Marnie de Espada/Escudo; no se hace una hoja calcada). El DJ: pendiente.
+- Decorar el mapa 44 (terrazas, vallas, guirnaldas, flores): probado dos veces y DESCARTADO por David; el mapa sigue igual.
