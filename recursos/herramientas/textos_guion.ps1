@@ -1,4 +1,4 @@
-# Genera los PNG de texto de los dialogos a partir del GUION MAESTRO
+﻿# Genera los PNG de texto de los dialogos a partir del GUION MAESTRO
 # (recursos/dialogos_ostinato.txt), frase a frase por su codigo:
 #
 #   EscTxt05  Arce: Se llama Mudkip...
@@ -26,7 +26,8 @@ $PNJ = @("VecTxt", "EntTxt", "CasaTxt", "CienTxt", "AdiosPoke", "GenteTxt", "Bam
 function Estilo($pre) {
   # la obra del teatro (025): subtitulo abajo, centrado, con el nombre en dorado y sombra
   if ($pre -eq "ObraTxt" -or $pre -eq "ObraPub") { return @{ ancho = 1560; alto = 132; tam = 46; inter = 58; y0 = 8; filasMax = 2; centrar = $false; centrarX = $true; nombre = $true; tinta = [Drawing.Color]::FromArgb(255, 250, 242, 222); oro = [Drawing.Color]::FromArgb(255, 240, 196, 92) } }
-  if ($pre -eq "EscTxt") { return @{ ancho = 692; alto = 105; tam = 34; inter = 39; y0 = 0; filasMax = 2; centrar = $false; tinta = [Drawing.Color]::FromArgb(255, 34, 26, 20) } }
+  # EscTxt usa desde el 2026-12-07 el estilo de escena (mismo cuadro que las demas). Antes:
+  # if ($pre -eq "EscTxt") { return @{ ancho = 692; alto = 105; tam = 34; inter = 39; y0 = 0; filasMax = 2; centrar = $false; tinta = [Drawing.Color]::FromArgb(255, 34, 26, 20) } }
   if ($PNJ -contains $pre) { return @{ ancho = 684; alto = 140; tam = 42; inter = 46; y0 = -1; filasMax = 3; centrar = $true; tinta = [Drawing.Color]::FromArgb(255, 59, 50, 38) } }
   return @{ ancho = 704; alto = 108; tam = 38; inter = 46; y0 = 13; filasMax = 2; centrar = $false; tinta = [Drawing.Color]::FromArgb(255, 59, 50, 38) }
 }
@@ -98,7 +99,21 @@ function Partir($texto, $letra, $est) {
     elseif ($texto[$k] -eq ' ') { $cortes += ,@($k, 2) }
   }
   $orden = @($cortes | Sort-Object { $_[1] }, { [math]::Abs($_[0] - $mitad) })
-  # primero, un corte que deje solo dos pantallas
+  # primero, un corte que deje solo dos pantallas y sin una palabra suelta al
+  # final de ninguna (la ultima linea de cada pantalla, como poco un tercio)
+  foreach ($c in $orden) {
+    $a = $texto.Substring(0, $c[0]).Trim()
+    $b = $texto.Substring($c[0]).Trim()
+    if ($a -eq '' -or $b -eq '') { continue }
+    $la = Reparte $a $letra $est.ancho
+    $lb = Reparte $b $letra $est.ancho
+    if ($la.Count -gt $est.filasMax -or $lb.Count -gt $est.filasMax) { continue }
+    $ua = $gm.MeasureString($la[$la.Count - 1], $letra, 10000, $formato).Width
+    $ub = $gm.MeasureString($lb[$lb.Count - 1], $letra, 10000, $formato).Width
+    $suelta = (($la.Count -gt 1) -and ($ua -lt $est.ancho / 3)) -or (($lb.Count -gt 1) -and ($ub -lt $est.ancho / 3))
+    if (($c[1] -eq 2) -and $suelta) { continue }
+    $dos = @(); $dos += ,$la; $dos += ,$lb; return ,$dos
+  }
   foreach ($c in $orden) {
     $a = $texto.Substring(0, $c[0]).Trim()
     $b = $texto.Substring($c[0]).Trim()

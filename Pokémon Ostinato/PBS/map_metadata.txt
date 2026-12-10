@@ -123,3 +123,7 @@ Name = Ciudad Sonaja
 Outdoor = true
 ShowArea = true
 SnapEdges = true
+#-------------------------------
+[045]
+Name = Escalera metro Sonaja
+SnapEdges = true

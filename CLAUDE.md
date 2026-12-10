@@ -15,5 +15,24 @@ Los cuatro mapas son una imagen troceada: un tile por casilla, todo en la capa 0
   - Nunca se pone prioridad a una casilla que mezcla suelo y objeto: taparía a Kaia con el suelo también. Esas se bloquean (o habría que separar capas).
 - **Paso**: bloqueado lo que era el dibujo de un objeto en una casilla pisable: el poste de la acera y los bidones del canal del 16 (y el agua de (7, 31-33)), el techo del autobús y los postes de abajo del puente del 17, los pies de las tuberías y el techo del vagón del 18.
 
-## PENDIENTE
-- **La escalera de salida del mapa 18** (x 36-39, arriba) todavía no lleva a ningún sitio. Saldrá a una ciudad que aún no está construida.
+## Escalera del metro de Sonaja (mapa 45, tileset 59) (hecho el 2026-12-07)
+- Túnel (18, escalera 36-39 arriba) → mapa 45 «Escalera metro Sonaja» (25x14, en Z: tramo 1 sube a la izquierda, rellano, tramo 2 sube a la derecha y sale por arriba, fila 0) → Sonaja (44): Kaia aparece dentro de la boca del metro (48-51, 53) y baja sola un paso a la acera (ruta de movimiento en los eventos «SalirASonaja»). Desde Sonaja (48-51, 53) se llega a (16-19, 1) mirando abajo.
+- Se probaron una U y una L con salida por abajo: Firefly no sabe dibujar una escalera que «sube» hacia abajo de la pantalla y a David no le gustaron. Descartadas.
+- Imagen: el resultado en Z de Firefly a resolución completa (800x448; a píxel 2 se veía pixelada) con los escalones redibujados con código. `recursos/escalera_metro/`: `pixelar.py` → `base_z_800.png` = `escalera_800x448.png`, `trocear.py`, `montar.rb`, `en_z.rb`.
+- Efecto de subir escalones (más despacio y un saltito por escalón): `Plugins/Ostinato/047_EscaleraMetro.rb`, busca el mapa por nombre.
+- Música: la del túnel («Tunel ruta 4», 80) también en la escalera (David: «aún es túnel»); la de Sonaja entra al salir a la ciudad (mapa 44).
+- Sin fundido a negro en ningún paso (túnel ↔ escalera ↔ Sonaja): David no lo quiere. Ojo: el tono a negro de los eventos se quedaba a medias (-153) al llegar a Sonaja y el cartel salía sobre la ciudad a oscuras.
+
+## Cartel de Ciudad Sonaja (2026-12-07)
+- La primera vez que Kaia sale del metro a Sonaja (evento «SalirASonaja» del mapa 45 → `OstCartelSonaja.mostrar`, después del paso a la acera) sale el cartel que David hizo en Krita (`Descargas/taller/letras_sonaja/cartel_sonaja.kra`): cae la guirnalda con rebote, las banderas se balancean, las letras aparecen de izquierda a derecha, y a los 4,5 s todo va marcha atrás. Solo una vez (interruptor local `[44, 0, "Cartel"]`).
+- `Plugins/Ostinato/048_CartelSonaja.rb` (por fotogramas, 40 fps); piezas en `Graphics/Titles/CartelSonaja2/` sacadas con `recursos/cartel_sonaja/piezas.py` (del PNG exportado) + `piezas_juego.py`; `animar3.py` es el vídeo de muestra aprobado. Las banderas giran sobre su punto de cuelgue (en el vídeo era una cizalla).
+- El cartel viejo (pandereta rodando) quedó en `Graphics/Titles/CartelSonaja/` y en la copia `048_CartelSonaja_viejo_*.rb`.
+
+## Presentacion de Arce (005_Laboratorio) (2026-12-07)
+- Habla con la BANDA negra de las demas escenas (046_DialogoBanda); Arce es retrato (`EscArceRet.png`, de `CREDITOS/caras/arce_normal.png`, a tamano real). Kaia y Lira van detras de la banda.
+- Fondo `EscFondo.png` = `Descargas/taller/fondo_arce/resultado1.png` de Firefly ampliado tal cual (David pidio la calidad original, no el pixelado por rejilla).
+- Tira de Pokemon: `Descargas/taller/tira_pokemon/` (6 tramos de Firefly + 5 objetos delante tapando las juntas, scripts en `recursos/tira_pokemon/`). En el juego `EscTira0..5.png` + `EscTira.txt`; pasa a 5 px por fotograma (40 fps) mientras Arce dice EscTxt02, EscMun00-02, EscTxt03, EscMun03-04 SIN pulsar (cada frase acaba al llegar la tira a su parte).
+- Rio con Mudkip: `EscRio.png` + `EscMud/*.png` (frames de dos hojas de Firefly) + `EscMud/ruta.txt` (frame y sitio por fotograma a 40 fps; ATERRIZA y BUCLE). Nada dos vueltas a la derecha de la piedra, salta y se queda respirando en bucle durante EscTxt04-06; luego vuelve al laboratorio.
+- Todo va por fotogramas, no por reloj: por reloj daba tirones.
+- Fondo de combate `Battlebacks/laboratorio_bg.png` nuevo. Pendiente: alejar la camara con Expandir de Firefly.
+- Copias en `%LOCALAPPDATA%\rmxp_motor\copias\`.

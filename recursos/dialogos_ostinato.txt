@@ -14,6 +14,15 @@ EscTxt00  Arce: ¡Bienvenida al mundo de los Pokémon!
 EscTxt01  Arce: Me llamo Arce. Aquí me llaman profesora, aunque lo único que hago es investigar todo sobre unas pequeñas criaturas.
 EscTxt02  Arce: Criaturas a las que llamamos Pokémon.
 EscTxt03  Arce: Llevan con nosotros desde antes de que apareciera la especie humana.
+      // La tira de Pokemon pasa por detras desde EscTxt02 hasta EscMun04 (orden: 02, Mun00-02, 03, Mun03-04)
+      // En el rio, mientras Mudkip nada (sin pulsar); luego EscTxt04 cuando ya esta en la piedra
+EscRio00  Arce: Fíjate en el río. ¿Ves eso que se mueve?
+EscRio01  Arce: Lleva toda la tarde dando vueltas por ahí. No se cansa nunca.
+EscMun00  Arce: Los hay en todas partes. En el mar, en la hierba alta, en lo alto de las montañas...
+EscMun01  Arce: Algunos viven en las ciudades, entre la gente, como un vecino más.
+EscMun02  Arce: Otros no se dejan ver nunca. Y está bien que sea así.
+EscMun03  Arce: Hay quien vive con ellos, quien trabaja con ellos y quien combate a su lado.
+EscMun04  Arce: Yo todavía no conozco ni la mitad. Y eso que es mi trabajo.
 EscTxt04  Arce: Mira. Este es uno de ellos.
 EscTxt05  Arce: Se llama Mudkip. Nació en el río que pasa por detrás de tu pueblo.
 EscTxt06  Arce: Cada Pokémon cuenta con su propia forma de ser.

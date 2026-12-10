@@ -53,13 +53,14 @@ module OstTunel
       :entrada  => [480, 330]
     },
     # parte 4, la ultima: la estacion, la sala del techo hundido y la escalera
-    # de salida, por donde entra la luz de la calle (va como :entrada)
+    # de salida; la escalera ya no da a la calle (sube a la escalera del metro, mapa nuevo)
     18 => {
       :agua     => [802, 646],
       :lamparas => [[145, 48, :calida], [752, 48, :parpadea], [80, 370, :calida], [400, 368, :calida],
                     [558, 302, :calida], [815, 240, :calida], [1103, 145, :calida], [880, 592, :fria]],
       :charcos  => [[240, 655], [1232, 640], [1195, 340], [1255, 300]],
-      :entrada  => [1215, 230]
+      # la escalera ya no da a la calle: sube a otro tramo de escalera (mapa nuevo), sin luz de fuera
+      :entrada  => nil
     }
   }
 

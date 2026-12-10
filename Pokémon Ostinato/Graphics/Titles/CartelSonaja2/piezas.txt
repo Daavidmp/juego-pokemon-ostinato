@@ -1,0 +1,20 @@
+cuerda 0 0
+letras 583 222
+bandera_00 1013 30 43 23
+bandera_01 837 31 42 22
+bandera_02 743 83 42 21
+bandera_03 1109 83 42 21
+bandera_04 646 130 44 18
+bandera_05 1205 130 43 19
+bandera_06 546 171 45 16
+bandera_07 1301 171 44 16
+bandera_08 447 207 44 14
+bandera_09 1401 207 44 14
+bandera_10 344 237 46 12
+bandera_11 1500 238 47 11
+bandera_12 241 263 46 9
+bandera_13 1603 263 46 9
+bandera_14 136 282 46 7
+bandera_15 1708 282 46 7
+bandera_16 29 296 48 4
+bandera_17 1812 296 47 4
