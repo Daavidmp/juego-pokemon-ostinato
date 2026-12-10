@@ -1,5 +1,5 @@
 #===============================================================================
-# Pokemon Ostinato - El tunel de la ruta 4 (mapas 15 a 18), vivo
+# Pokemon Ostinato - El tunel de la ruta 4 (mapas 15 a 18) y la escalera del metro (45), vivos
 #
 #   Encima del mapa, en el mismo viewport (como las farolas de 007):
 #   - el agua se mueve (ondula) y le corren reflejos de luz por encima;
@@ -60,6 +60,15 @@ module OstTunel
                     [558, 302, :calida], [815, 240, :calida], [1103, 145, :calida], [880, 592, :fria]],
       :charcos  => [[240, 655], [1232, 640], [1195, 340], [1255, 300]],
       # la escalera ya no da a la calle: sube a otro tramo de escalera (mapa nuevo), sin luz de fuera
+      :entrada  => nil
+    },
+    # la escalera del metro de Sonaja (mapa 45, "aun es tunel"): sin agua; los tres apliques del rellano (el del
+    # medio falla de vez en cuando) y la luz de la calle ya pintada en oscuro_45 (recursos/escalera_metro/ambiente45.py);
+    # gotas solo en el suelo roto de abajo a la izquierda
+    45 => {
+      :agua     => nil,
+      :lamparas => [[145, 145, :calida], [305, 145, :parpadea], [463, 145, :calida]],
+      :charcos  => [[150, 430], [195, 418]],
       :entrada  => nil
     }
   }
