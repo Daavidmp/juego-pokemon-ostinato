@@ -1,0 +1,170 @@
+#===============================================================================
+# Pokemon Ostinato - El tren del metro de Sonaja (mapa "Metro Sonaja")
+#-------------------------------------------------------------------------------
+# Un tren de 3 vagones (Graphics/Pictures/Metro/tren_0.png, 914x96) que entra por la
+# boca del tunel de la izquierda, frena en el anden, espera y sale por la derecha;
+# luego pasa un rato y vuelve a llegar. Va sobre la via (filas 11-13 del mapa, y = 352),
+# con las luces SIEMPRE iguales (sin parpadeo) y una vibracion de 1 px al moverse.
+# LA LUZ DE ENTRADA: con el tren parado aparece, SOLO sobre el suelo del anden pegado a la
+# via, un charco de luz calida que late suave (tren_luz.png) para indicar por donde entra
+# Kaia: ella baja desde el anden, no por detras del tren. Las puertas no se abren.
+# Hay una luz por cada puerta del tren (6: dos por vagon), cada una en el centro de la
+# puerta del tren: enfrente de ella, algo a la derecha (casillas 7, 12, 17, 22, 26 y 31). OstTren.luz_visible? y
+# OstTren.entradas_tiles dicen cuando y donde estan las luces: el
+# teleport al interior del tren se engancha ahi (aun por hacer).
+# Solo se ve entre las dos paredes laterales (x 128 a 1150 del mapa): fuera de ahi "esta
+# dentro del tunel". El mapa se busca por nombre (MapInfos).
+#===============================================================================
+module OstTren
+  MAPA     = "Metro Sonaja"
+  DIR      = "Graphics/Pictures/Metro/"
+  Y        = 330     # px del mapa donde empieza a dibujarse el tren: 22 px por encima de la via, tapando el borde gris del anden y la franja amarilla lisa (pegado al anden)
+  ALTO     = 96      # 3 casillas
+  PEGAR    = 4       # filas de arriba del dibujo que no se pintan (el borde del techo)
+  X_IZQ    = 128     # donde acaba la pared de la izquierda
+  X_DER    = 1150    # donde empieza la pared de la derecha
+  X_PARADA = 180     # donde queda parado el borde izquierdo del tren
+  PRIMERO  = 160     # fotogramas (40 por segundo) hasta el primer tren al entrar al mapa
+  ENTRE    = 800     # fotogramas entre un tren y el siguiente
+  LLEGADA  = 300     # frenando
+  PARADO   = 280     # parado en el anden
+  SALIDA   = 260     # arrancando
+  Z_TREN   = 800     # por ENCIMA de los personajes (Kaia): su z es el de su y en pantalla, menos de 800; por debajo de la oscuridad (1500) y de las ventanas
+  CADA     = 5       # fotogramas por cada medio ciclo de la vibracion mientras se mueve
+  SONIDO   = nil     # nombre de un SE para cuando llega (de momento sin sonido)
+  LUZ_DX   = [71, 229, 370, 528, 667, 827]   # centro de cada luz de entrada, desde el borde izquierdo del tren (px): las 6 puertas: justo enfrente de cada una (en el anden, perpendicular al tren) y 12 px a la derecha del centro de la puerta
+  LUZ_Y    = 296     # y (px del mapa) del sprite de la luz (96x48): un charco de luz SOLO sobre el suelo del anden, entre la fila 9 y la linea amarilla; no toca el tren
+  LUZ_ENTRA = 24     # fotogramas que tarda en encenderse la luz al parar el tren
+
+  @luz = false
+
+  def self.activo?(map_id)
+    return (pbGetMapNameFromId(map_id) rescue "") == MAPA
+  end
+
+  # donde entra Kaia: las casillas del anden pegadas a la via, justo encima de cada luz
+  def self.entradas_tiles
+    return LUZ_DX.map { |dx| [((X_PARADA + dx) / 32).floor, 10] }
+  end
+
+  def self.luz_visible?; return @luz; end
+  def self.luz_visible=(v); @luz = v; end
+end
+
+class OstTrenMetro
+  def initialize(viewport, map)
+    @vp = viewport
+    @map = map
+    @sub = Game_Map::X_SUBPIXELS
+    @suby = Game_Map::Y_SUBPIXELS
+    @disposed = false
+    @bmp = (Bitmap.new(OstTren::DIR + "tren_0.png") rescue nil)
+    @bmp_luz = (Bitmap.new(OstTren::DIR + "tren_luz.png") rescue nil)
+    return if !@bmp
+    @ancho = @bmp.width
+    @x_ini = OstTren::X_IZQ - @ancho
+    @x = @x_ini
+    @spr = Sprite.new(@vp)
+    @spr.z = OstTren::Z_TREN
+    @spr.bitmap = @bmp
+    @spr.visible = false
+    @luces = []
+    if @bmp_luz
+      OstTren::LUZ_DX.each do |dx|
+        l = Sprite.new(@vp)
+        l.z = 6
+        l.bitmap = @bmp_luz
+        l.blend_type = 1
+        l.opacity = 0
+        @luces.push(l)
+      end
+    end
+    @t = 0
+    @tf = 0
+    @fase = :espera
+    @primero = true
+    OstTren.luz_visible = false
+  end
+
+  def disposed?; return @disposed; end
+
+  def dispose
+    return if @disposed
+    ([@spr] + (@luces || [])).each { |s| s.dispose if s && !s.disposed? }
+    [@bmp, @bmp_luz].each { |b| b.dispose if b && !b.disposed? }
+    OstTren.luz_visible = false
+    @disposed = true
+  end
+
+  def cambiar(fase)
+    @fase = fase
+    @tf = 0
+    @primero = false
+    pbSEPlay(OstTren::SONIDO) if fase == :llega && OstTren::SONIDO
+  end
+
+  def update
+    return if @disposed || !@bmp
+    @t += 1
+    @tf += 1
+    case @fase
+    when :espera
+      cambiar(:llega) if @tf >= (@primero ? OstTren::PRIMERO : OstTren::ENTRE)
+    when :llega
+      k = [@tf.to_f / OstTren::LLEGADA, 1.0].min
+      @x = @x_ini + (OstTren::X_PARADA - @x_ini) * (1 - (1 - k) ** 3)
+      cambiar(:parado) if @tf >= OstTren::LLEGADA
+    when :parado
+      @x = OstTren::X_PARADA
+      cambiar(:sale) if @tf >= OstTren::PARADO
+    when :sale
+      k = [@tf.to_f / OstTren::SALIDA, 1.0].min
+      @x = OstTren::X_PARADA + (OstTren::X_DER - OstTren::X_PARADA) * (k ** 3)
+      cambiar(:espera) if @tf >= OstTren::SALIDA
+    end
+    OstTren.luz_visible = (@fase == :parado && @tf >= OstTren::LUZ_ENTRA)
+    pintar
+    pintar_luz
+  end
+
+  def pintar
+    moviendo = (@fase == :llega || @fase == :sale)
+    izq = @x.round
+    der = izq + @ancho
+    v_izq = [izq, OstTren::X_IZQ].max
+    v_der = [der, OstTren::X_DER].min
+    if v_der <= v_izq
+      @spr.visible = false
+      return
+    end
+    @spr.visible = true
+    @spr.src_rect = Rect.new(v_izq - izq, OstTren::PEGAR, v_der - v_izq, OstTren::ALTO - OstTren::PEGAR)
+    @spr.x = v_izq - @map.display_x / @sub
+    @spr.y = OstTren::Y - @map.display_y / @suby
+    @spr.y += 1 if moviendo && (@t / OstTren::CADA) % 2 == 1
+  end
+
+  # la luz de entrada: se enciende al parar el tren, late suave y se apaga al arrancar
+  def pintar_luz
+    return if !@luces || @luces.empty?
+    if @fase != :parado
+      @luces.each { |l| l.opacity = 0 }
+      return
+    end
+    encendido = [@tf.to_f / OstTren::LUZ_ENTRA, 1.0].min
+    pulso = 200 + 55 * Math.sin(@t / 14.0)
+    @luces.each_with_index do |l, i|
+      l.opacity = (pulso * encendido).round
+      l.x = (OstTren::X_PARADA + OstTren::LUZ_DX[i] - @bmp_luz.width / 2) - @map.display_x / @sub
+      l.y = OstTren::LUZ_Y - @map.display_y / @suby
+    end
+  end
+end
+
+EventHandlers.add(:on_new_spriteset_map, :ostinato_tren_metro,
+  proc { |spriteset, viewport|
+    mapa = spriteset.map
+    next if !OstTren.activo?(mapa.map_id)
+    spriteset.addUserSprite(OstTrenMetro.new(viewport, mapa))
+  }
+)

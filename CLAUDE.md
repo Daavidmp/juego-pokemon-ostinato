@@ -23,6 +23,10 @@ Los cuatro mapas son una imagen troceada: un tile por casilla, todo en la capa 0
 - Música: la del túnel («Tunel ruta 4», 80) también en la escalera (David: «aún es túnel»); la de Sonaja entra al salir a la ciudad (mapa 44).
 - Sin fundido a negro en ningún paso (túnel ↔ escalera ↔ Sonaja): David no lo quiere. Ojo: el tono a negro de los eventos se quedaba a medias (-153) al llegar a Sonaja y el cartel salía sobre la ciudad a oscuras.
 
+**Actualizacion (2026-12-16):** el mapa 45 es ahora de 33x14 con una imagen nueva de Firefly (`recursos/escalera_metro/montar_nueva.py`): la escalera de salida a Sonaja pasa a x 15-18 (fila 0; los BajarAlMetro del mapa 44 llegan a 15-18, fila 1), la de la izquierda sigue en x 3-6, y hay una escalera nueva a la derecha (x 28-31, filas 9-13) bloqueada y sin destino hasta que exista el mapa del metro.
+
+**Metro de Sonaja (2026-12-16):** la escalera nueva del mapa 45 (x 28-31, filas 9-13) ya baja al mapa 46 «Metro Sonaja» (40x14, tileset 60, `recursos/metro_sonaja/montar_metro.py`): llegas a (19-22, 3) y la unica salida es subir por esa escalera de vuelta al 45 (28-31, 12). La via (filas 11-13) queda libre y sin paso para el tren animado (pendiente).
+
 ## Cartel de Ciudad Sonaja (2026-12-07)
 - La primera vez que Kaia sale del metro a Sonaja (evento «SalirASonaja» del mapa 45 → `OstCartelSonaja.mostrar`, después del paso a la acera) sale el cartel que David hizo en Krita (`Descargas/taller/letras_sonaja/cartel_sonaja.kra`): cae la guirnalda con rebote, las banderas se balancean, las letras aparecen de izquierda a derecha, y a los 4,5 s todo va marcha atrás. Solo una vez (interruptor local `[44, 0, "Cartel"]`).
 - `Plugins/Ostinato/048_CartelSonaja.rb` (por fotogramas, 40 fps); piezas en `Graphics/Titles/CartelSonaja2/` sacadas con `recursos/cartel_sonaja/piezas.py` (del PNG exportado) + `piezas_juego.py`; `animar3.py` es el vídeo de muestra aprobado. Las banderas giran sobre su punto de cuelgue (en el vídeo era una cizalla).

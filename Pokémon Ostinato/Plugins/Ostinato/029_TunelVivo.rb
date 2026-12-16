@@ -67,7 +67,7 @@ module OstTunel
     # gotas solo en el suelo roto de abajo a la izquierda
     45 => {
       :agua     => nil,
-      :lamparas => [[145, 145, :calida], [305, 145, :parpadea], [463, 145, :calida]],
+      :lamparas => [[54, 94, :calida], [239, 94, :parpadea], [429, 94, :calida], [668, 94, :calida], [861, 94, :calida]],
       :charcos  => [[150, 430], [195, 418]],
       :entrada  => nil
     }

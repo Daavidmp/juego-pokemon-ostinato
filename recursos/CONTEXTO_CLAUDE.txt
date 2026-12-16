@@ -696,6 +696,18 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
 - poblar_mapa20.py: 75 eventos «Gente:» (los nuevos + vecinos y la tiquera), sin texto; los animados con step_anime y una
   fase distinta (pattern inicial) para no bailar sincronizados; el camarero va y viene por x 2, filas 9-14. Libres: el
   pasillo de Kaia (x 14-16), el reservado del medio (Kaia y Lira en el guion de Sonaja) y el paso a la barra.
+- 2026-12-16, GENTE IRREGULAR + TORNEO (David: «rellena con personas puestas de manera irregular para que quede natural, y cuando
+  empiece el torneo la gente se acerca y se abre un circulo en medio»). poblar_mapa20.py se REHIZO: 24 a mano (camarero, barra,
+  reservados, guardarropa, los que miran la tarima) + el resto GENERADO con semilla (--semilla N): casillas al azar con mas densidad
+  en la pista, parejas que charlan mirandose, bailarines animados con fase propia; nadie en la tarima ni la escalera. Quedan
+  libres carriles de 1 casilla con curvas (puerta -> escalera, barra, reservados, guardarropa) y la columna x=15. 137 personas.
+  TORNEO: interruptor 96 «Sonaja: torneo (corro en la pista)» en ON -> 72 personas se ACERCAN andando 1-4 casillas al centro
+  (rutas de pasos relativos con «saltar si no se puede», cada una sale en un momento distinto) sin entrar en el CIRCULO central
+  (centro 15,15, radio 2,6); los que estaban dentro desaparecen y su gemelo aparece en el borde; hueco libre al sur (x 14-16, filas
+  17-22) para que Kaia entre. Interruptor 97 «Sonaja: el corro se deshace»: con 96 y 97 en ON vuelven andando; luego se apagan los
+  dos. La escena 10 (aun por hacer) enciende y apaga esos interruptores. Sin probar en el juego.
+  Previa sin tocar el juego: poblar_mapa20.py <juego> --previa <carpeta>; fotos CON la oscuridad y las luces de 039_Discoteca:
+  fotos_gente.py <juego o previa> <prefijo> -> <prefijo>_normal.png y <prefijo>_torneo.png.
 - Video sin abrir el juego: video_gente.py <juego> <salida.mp4> [s] (luces de video_plugin.py + gente + Kaia entrando).
 
 31. PERSONAJES DE SONAJA PARA LA LLEGADA (2026-12-10, recursos/personajes_sonaja)
@@ -708,3 +720,55 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   arregladas en espejo donde Firefly mezcla direcciones (guiro, senor_banco, amiga, senora_altavoz, chico_bola).
 - Lira andando: aparcado (su dibujo actual es Marnie de Espada/Escudo; no se hace una hoja calcada). El DJ: pendiente.
 - Decorar el mapa 44 (terrazas, vallas, guirnaldas, flores): probado dos veces y DESCARTADO por David; el mapa sigue igual.
+
+32. ESCALERA DEL METRO DE SONAJA (MAPA 45) REHECHA, 33x14 (2026-12-16, recursos/escalera_metro/montar_nueva.py)
+- David: el mapa sigue igual pero con un sitio nuevo a la derecha del todo que lleva a un mapa subterraneo con un metro (ESE MAPA, de momento, no) y los
+  planos de pared mejorados. OJO: es el mapa 45 (donde esta Lira), NO el 18. Imagen nueva de Firefly (plano + estilo, un prompt): escalera_nueva_firefly_1584x672.png
+  (48 px por casilla), reducida con LANCZOS directo a 32 px (escalera_nueva_1056x448.png). Mapa 45 pasa de 25x14 a 33x14 (tileset 59, 462 tiles, un tile por
+  casilla, EscaleraMetro.png 256x1856).
+- Paso: rellano entero (x 0-32, filas 5-8), escalera de salida a Sonaja x 15-18 filas 0-4 (antes 16-19), escalera de la izquierda x 3-6 filas 9-13 (llegada del
+  tunel, igual). La escalera NUEVA que baja al metro (x 28-31, filas 9-13) esta BLOQUEADA y sin evento hasta que exista el mapa del metro.
+- Cambios por el movimiento: SalirASonaja (15-18, fila 0; el destino en Sonaja, 48-51,53, igual); BajarAlMetro del mapa 44 llegan a 15-18 (fila 1);
+  047_EscaleraMetro.rb tramos [3,9,6,12] y [15,1,18,4]; 029_TunelVivo.rb apliques del 45 = 5 (54,94 / 239,94 parpadea / 429 / 668 / 861) y oscuro_45.png nuevo
+  (ambiente45_nuevo.py: apliques, neon, cartel naranja, luz de la calle). Plugins compilados con bolas/compilar.py. Copias en recursos/escalera_metro/copias.
+- Los planos de pared (esquema del metro) son ahora dos, mas grandes, con lineas de colores; el cartel naranja del metro esta encima de la escalera nueva.
+- Calidad: el tile del motor es de 32 px, asi que la imagen de 48 px por casilla se ve a 2/3 de su tamano. Para una reduccion exacta a la mitad habria que pedir a
+  Firefly 64 px por casilla (2112x896). Sin probar en el juego.
+
+33. MAPA DEL METRO DE SONAJA (2026-12-16, recursos/metro_sonaja/preparar_firefly.py) - SOLO EL PLANO Y LOS PROMPTS, FALTA LA IMAGEN
+- David: el mapa donde estara el metro, SIN el tren (se animara encima, por plugin): un par de columnas, bancos, una via de tren y un cartel.
+  Se llega por la escalera nueva que baja del mapa 45 (x 28-31, filas 9-13, hoy bloqueada y sin destino).
+- ELEGIDA la forma A (anden lateral) entre tres maquetas de Claude Design (https://claude.ai/artifact/UvobyQQ4qtF5MoY64m15x8; B vestibulo+anden y C anden con nicho, descartadas). El plano y los prompts de abajo son los de la A.
+- Plano de 35x15 casillas (7:3 = 21:9; a 48 px por casilla 1680x720): pared norte filas 0-2 con 5 lamparas, dos planos del metro (4-6 y 23-25) y el CARTEL
+  de la estacion (15-19, filas 0-1, sin letras); anden filas 3-7 con 3 bancos (fila 3: 5-6, 16-17, 23-24) y 2 columnas (x 11 y 22, filas 5-6); linea amarilla fila 8;
+  VIA VACIA filas 9-11 con bocas de tunel en 0-1 y 33-34; pared del otro lado filas 12-13; escalera que baja arriba a la derecha (28-31, filas 0-3).
+- SIN SALIDAS (David): este mapa solo tiene la entrada/salida por la escalera que lo une al 45; ni puertas ni otras escaleras ni nada que lo parezca. Las bocas de tunel de la via son solo por donde viene el tren (oscuras, cerradas, sin paso).
+- El tren NO se dibuja: la via queda vacia y sin paso. Pendiente cuando llegue la imagen: tileset nuevo, mapa nuevo, paso, prioridades (parte alta de las columnas a 2),
+  conectar la escalera del 45, oscuridad y lamparas en 029, y el tramo de via libre para el tren animado.
+
+34. MAPA 46 «METRO SONAJA» MONTADO (2026-12-16, recursos/metro_sonaja/montar_metro.py; ver tambien la 33)
+- Imagen de Firefly tras varios intentos (intento1..8 en recursos/metro_sonaja; plano y prompts en PROMPTS_FIREFLY*.md): anden con pared de ladrillo, 2 columnas, 3 bancos,
+  maquinas de billetes y de bebidas, papelera, planos del metro, cartel naranja en blanco, escalera de entrada arriba al centro, paredes laterales con bocas de tunel y la VIA
+  en el suelo. David quiso: SIN pared de abajo, el mapa CORTA justo despues de la via (intento8, 1584x555). Reducida con LANCZOS directo a 1280x448 (40x14 casillas, escala
+  uniforme 0,808); un tile por casilla (MetroSonaja.png 256x2240, tileset 60).
+- Paso (paso_metro.txt): anden filas 6-9 (x 4-35) menos columnas (10-11 y 29-30, filas 6-8), bancos (7-9, 13-14 y 26-28, fila 6), maquinas (16-17 y 24-25, fila 6) y papelera (31, fila 6);
+  escalera de entrada x 19-22 filas 2-5; linea amarilla (fila 10) y VIA (filas 11-13) SIN paso: la via es para el tren que se animara encima (por plugin, aun por hacer).
+- SIN SALIDAS: solo los 4 eventos SubirALaEscalera (19-22, fila 2) -> mapa 45 (28-31, 12) mirando arriba. En el 45, la escalera nueva (28-31, filas 9-13) YA NO esta bloqueada y
+  tiene 4 eventos BajarAlMetro (28-31, fila 13) -> mapa 46 (19-22, 3) mirando abajo. 047_EscaleraMetro.rb: tramos [28,10,31,12] del 45 y [19,2,22,5] del 46. MapInfos (bajo Sonaja,
+  orden 24), map_metadata.dat y PBS/map_metadata.txt con SnapEdges. Plugins compilados. Copias en recursos/metro_sonaja/copias.
+- TREN (2026-12-16): hoja de Firefly (4 filas, el mismo tren de 3 vagones; prompt y guia en PROMPT_TREN.md) -> recursos/metro_sonaja/cortar_tren.py (quita el verde, alinea por el borde
+  izquierdo y la base, reduce a alto = 96 px) -> recursos/metro_sonaja/tren/tren_nativo_0..3.png y tren_juego_0..3.png (914x96, 28,6 casillas) -> Graphics/Pictures/Metro/tren_0..3.png.
+  Plugin 050_TrenMetro.rb (se busca el mapa por nombre «Metro Sonaja», como 047): el tren entra por la boca de la izquierda frenando (7,5 s), espera 7 s, sale por la derecha y
+  vuelve a pasar a los 20 s (el primero a los 4 s de entrar); se alterna entre los 4 cuadros (vibra y parpadean las luces) mientras se mueve; solo se ve entre las paredes laterales
+  (x 128-1150); z = 5 (debajo de los personajes, encima del mapa). Constantes arriba del fichero (tiempos, X_PARADA, SONIDO = nil: SIN SONIDO aun). SIN PROBAR EN EL JUEGO (sin Ruby
+  para comprobar la sintaxis: ojo con el primer arranque).
+- LUZ DE ENTRADA AL TREN (David, tras ver el video: «las luces parpadean al moverse; Kaia entra por el lado del anden, no por detras del tren; las puertas no hace falta que se abran,
+  solo una luz que indique por donde entrar»; el teleport al interior se hara despues): se QUITARON la puerta animada (puerta_tren.py y tren_puerta_* ya no se usan, se quedan en
+  recursos/metro_sonaja/tren) y el parpadeo (el tren usa SIEMPRE tren_0.png, con 1 px de vibracion al moverse). En 050_TrenMetro.rb, con el tren PARADO se enciende (24 fotogramas) y late suave una
+  luz calida aditiva (Graphics/Pictures/Metro/tren_luz.png, 96x48) SOLO sobre el suelo del anden (y 296, no toca el tren), UNA POR CADA PUERTA DEL TREN (6, dos por vagon) en el centro de las casillas 7, 12, 17, 21, 26 y 31 (LUZ_DX [52,220,380,508,668,828]; la 17 queda 22 px a la derecha de su puerta, a peticion de David), y se apagan al arrancar. El tren va a y=330 (pegado al
+  anden, tapando el borde gris y la franja amarilla lisa; PEGAR=4 filas de arriba sin pintar) y con z 800 (POR ENCIMA de Kaia). Kaia entra desde el anden, pisando la
+  linea amarilla (fila 10) justo encima: OstTren.entradas_tiles (las 6 casillas [x, 10]) y OstTren.luz_visible? son los ganchos del teleport (la via y la banda del tren siguen sin paso). Sin probar en el juego.
+- Video SIN abrir el juego del recorrido (Kaia baja la escalera del 45, aparece en el 46, espera, el tren llega y frena, se enciende la luz, Kaia entra desde el anden y el tren se va; 29 s): recursos/metro_sonaja/video_entrada.py <juego> <salida.mp4>
+  (pantalla 682x384 con camara, corte seco entre mapas, oscuridad de 029 en el 45, y la MISMA logica de tiempos que 050_TrenMetro.rb). Meterse en el tren es un invento del video.
+- PENDIENTE: la pasada nitida de PixelLab (a su tamano nativo, como el teatro; el saldo de PixelLab era de 1 generacion + bonus diario), la oscuridad y lamparas en 029_TunelVivo, la
+  musica del mapa (ahora hereda la del 45), el tren animado y su sonido, y probarlo en el juego (sin probar).

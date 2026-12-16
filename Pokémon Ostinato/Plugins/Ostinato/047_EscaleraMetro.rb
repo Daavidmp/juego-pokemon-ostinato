@@ -10,7 +10,8 @@
 module OstEscalera
   # nombre del mapa => tramos de escalera [x0, y0, x1, y1] en casillas (incluidas)
   MAPAS = {
-    "Escalera metro Sonaja" => [[3, 9, 6, 12], [16, 1, 19, 5]]
+    "Escalera metro Sonaja" => [[3, 9, 6, 12], [15, 1, 18, 4], [28, 10, 31, 12]],
+    "Metro Sonaja" => [[19, 2, 22, 5]]
   }
   LENTO  = 1.5   # el paso en la escalera tarda esto veces mas
   SALTO  = 3     # px que sube el sprite en cada escalon

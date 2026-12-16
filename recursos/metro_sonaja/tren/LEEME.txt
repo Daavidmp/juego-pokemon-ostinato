@@ -1,0 +1,4 @@
+Tren del metro de Sonaja (mapa 46)
+  cortar_tren.py   hoja de Firefly (4 filas sobre verde) -> tren_nativo_0..3 y tren_juego_0..3 (914x96)
+  puerta_tren.py   dibuja la puerta abriendose (3 pasos) sobre el fotograma 0 -> tren_puerta_1..3
+  Plugin: Pokémon Ostinato/Plugins/Ostinato/050_TrenMetro.rb

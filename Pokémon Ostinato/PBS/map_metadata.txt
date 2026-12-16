@@ -127,3 +127,7 @@ SnapEdges = true
 [045]
 Name = Escalera metro Sonaja
 SnapEdges = true
+#-------------------------------
+[046]
+Name = Metro Sonaja
+SnapEdges = true
