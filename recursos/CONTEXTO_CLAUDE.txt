@@ -772,3 +772,13 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   (pantalla 682x384 con camara, corte seco entre mapas, oscuridad de 029 en el 45, y la MISMA logica de tiempos que 050_TrenMetro.rb). Meterse en el tren es un invento del video.
 - PENDIENTE: la pasada nitida de PixelLab (a su tamano nativo, como el teatro; el saldo de PixelLab era de 1 generacion + bonus diario), la oscuridad y lamparas en 029_TunelVivo, la
   musica del mapa (ahora hereda la del 45), el tren animado y su sonido, y probarlo en el juego (sin probar).
+- LLAMAR AL TREN (David, 2026-12-16: «un cartel o un algo para que el jugador llame al tren: al pulsar enter pregunta si quiere esperar al metro, si o no»): el tren YA NO viene solo.
+  La maquina de billetes del anden (casillas 16-17, fila 6; se activa mirandola desde la fila 7 con la tecla de accion) tiene 2 eventos «LlamarMetro» (anadir_llamada.py) que hacen
+  pbConfirmMessage("¿Quieres esperar al metro?"): Si -> OstTren.llamar (devuelve false si ya viene o esta en el anden) y «Esperas al metro...» / «El metro ya viene.»; No -> nada. Con la
+  llamada el tren empieza a llegar a los 40 fotogramas (RETRASO) y espera 15 s (PARADO 600) con las 6 luces. 050_TrenMetro.rb: OstTren.fase (:espera/:llega/:parado/:sale), llamar,
+  llamado?. Sin cartel dibujado: usa la maquina que ya estaba en la imagen (si se quiere un panel propio, hay que dibujarlo). Sin probar en el juego.
+- COMO SABE EL JUGADOR QUE LA MAQUINA SE PULSA (David: opciones 1 y 2; la 3, aviso de la primera vez, NO): en 050_TrenMetro.rb, (1) un pulso de luz cian sobre la pantalla de la maquina
+  (maquina_luz.png 56x40, aditiva, en 525,184) mientras no hay tren llamado ni presente, y (2) un icono de accion (icono_llamar.png 24x30: burbuja naranja con «!») que flota sobre el
+  aplique de encima de la maquina (x 533, y 76, subiendo y bajando 3 px) cuando Kaia esta en las filas 6-9 a 2,5 casillas de la maquina (casilla 16,5) y NO hay un mensaje abierto; aparece y
+  se esconde con un fundido corto. Los dos se apagan al llamar al tren. Constantes MAQ_* arriba del fichero. Sin probar en el juego.
+- Video de la EXPERIENCIA completa SIN abrir el juego (llegar, luz e icono de la maquina, pregunta Si/No con la banda de mensajes, «Esperas al metro...», el tren llega, luces, entrar, el tren se va): recursos/metro_sonaja/video_experiencia.py <juego> <salida.mp4>. En el video el tren espera 7 s (en el juego 15) para que dure menos.

@@ -1,9 +1,11 @@
 #===============================================================================
 # Pokemon Ostinato - El tren del metro de Sonaja (mapa "Metro Sonaja")
 #-------------------------------------------------------------------------------
-# Un tren de 3 vagones (Graphics/Pictures/Metro/tren_0.png, 914x96) que entra por la
-# boca del tunel de la izquierda, frena en el anden, espera y sale por la derecha;
-# luego pasa un rato y vuelve a llegar. Va sobre la via (filas 11-13 del mapa, y = 352),
+# Un tren de 3 vagones (Graphics/Pictures/Metro/tren_0.png, 914x96) que NO viene solo: el
+# jugador lo LLAMA desde la maquina de billetes del anden (evento del mapa: "Quieres
+# esperar al metro?", si/no; si dice que si, OstTren.llamar). Entonces entra por la boca
+# del tunel de la izquierda, frena en el anden, espera y sale por la derecha; hasta que
+# no se vuelva a llamar la via esta vacia. Va sobre la via (filas 11-13 del mapa, y = 352),
 # con las luces SIEMPRE iguales (sin parpadeo) y una vibracion de 1 px al moverse.
 # LA LUZ DE ENTRADA: con el tren parado aparece, SOLO sobre el suelo del anden pegado a la
 # via, un charco de luz calida que late suave (tren_luz.png) para indicar por donde entra
@@ -24,10 +26,9 @@ module OstTren
   X_IZQ    = 128     # donde acaba la pared de la izquierda
   X_DER    = 1150    # donde empieza la pared de la derecha
   X_PARADA = 180     # donde queda parado el borde izquierdo del tren
-  PRIMERO  = 160     # fotogramas (40 por segundo) hasta el primer tren al entrar al mapa
-  ENTRE    = 800     # fotogramas entre un tren y el siguiente
+  RETRASO  = 40      # fotogramas (40 por segundo) desde que se llama al tren hasta que empieza a llegar
   LLEGADA  = 300     # frenando
-  PARADO   = 280     # parado en el anden
+  PARADO   = 600     # parado en el anden (15 s): tiempo para llegar a una puerta y entrar
   SALIDA   = 260     # arrancando
   Z_TREN   = 800     # por ENCIMA de los personajes (Kaia): su z es el de su y en pantalla, menos de 800; por debajo de la oscuridad (1500) y de las ventanas
   CADA     = 5       # fotogramas por cada medio ciclo de la vibracion mientras se mueve
@@ -35,8 +36,19 @@ module OstTren
   LUZ_DX   = [71, 229, 370, 528, 667, 827]   # centro de cada luz de entrada, desde el borde izquierdo del tren (px): las 6 puertas: justo enfrente de cada una (en el anden, perpendicular al tren) y 12 px a la derecha del centro de la puerta
   LUZ_Y    = 296     # y (px del mapa) del sprite de la luz (96x48): un charco de luz SOLO sobre el suelo del anden, entre la fila 9 y la linea amarilla; no toca el tren
   LUZ_ENTRA = 24     # fotogramas que tarda en encenderse la luz al parar el tren
+  # LA MAQUINA DE LLAMAR (la de billetes, casillas 16-17, fila 6) se nota: un pulso de luz en
+  # su pantalla mientras no hay tren, y un icono de accion (burbuja con "!") que flota encima
+  # cuando el jugador esta cerca. Los dos se apagan al llamar al tren.
+  MAQ_LUZ_X   = 525  # centro de la pantalla de la maquina (px del mapa)
+  MAQ_LUZ_Y   = 184
+  MAQ_ICONO_X = 533  # centro de la maquina; el borde de arriba del icono va en MAQ_ICONO_Y
+  MAQ_ICONO_Y = 76   # justo encima del aplique de la pared que hay sobre la maquina (no lo tapa)
+  MAQ_X       = 16.5 # casilla (x) de la maquina
+  MAQ_RADIO   = 2.5  # el icono sale a esta distancia (casillas), con el jugador en las filas 6 a 9
 
   @luz = false
+  @fase = :espera
+  @llamado = false
 
   def self.activo?(map_id)
     return (pbGetMapNameFromId(map_id) rescue "") == MAPA
@@ -45,6 +57,33 @@ module OstTren
   # donde entra Kaia: las casillas del anden pegadas a la via, justo encima de cada luz
   def self.entradas_tiles
     return LUZ_DX.map { |dx| [((X_PARADA + dx) / 32).floor, 10] }
+  end
+
+  def self.fase=(f); @fase = f; end
+  def self.fase; return @fase; end
+  def self.llamado?; return @llamado; end
+  def self.limpiar_llamada; @llamado = false; end
+
+  # el jugador llama al tren (maquina de billetes del anden). Devuelve false si ya viene o
+  # esta en el anden: el evento dice entonces "el metro ya viene".
+  def self.llamar
+    return false if @fase != :espera || @llamado
+    @llamado = true
+    return true
+  end
+
+  # los mensajes de la maquina, en la banda negra de los dialogos (046_DialogoBanda)
+  def self.decir(texto)
+    OstDlg::Banda.new({}).run([[:frase, texto, "cap", nil, [texto], nil]])
+  end
+
+  def self.pregunta_y_llamada
+    return if OstDlg.preguntar("Quieres esperar al metro?", ["Si", "No"]) != 0
+    if llamar
+      decir("Esperas al metro...")
+    else
+      decir("El metro ya viene.")
+    end
   end
 
   def self.luz_visible?; return @luz; end
@@ -79,10 +118,28 @@ class OstTrenMetro
         @luces.push(l)
       end
     end
+    @bmp_mluz = (Bitmap.new(OstTren::DIR + "maquina_luz.png") rescue nil)
+    @bmp_icono = (Bitmap.new(OstTren::DIR + "icono_llamar.png") rescue nil)
+    if @bmp_mluz
+      @mluz = Sprite.new(@vp)
+      @mluz.z = 6
+      @mluz.bitmap = @bmp_mluz
+      @mluz.blend_type = 1
+      @mluz.opacity = 0
+    end
+    if @bmp_icono
+      @icono = Sprite.new(@vp)
+      @icono.z = 900
+      @icono.bitmap = @bmp_icono
+      @icono.opacity = 0
+    end
+    @icono_op = 0
     @t = 0
     @tf = 0
     @fase = :espera
-    @primero = true
+    @esp = 0
+    OstTren.fase = :espera
+    OstTren.limpiar_llamada
     OstTren.luz_visible = false
   end
 
@@ -90,16 +147,18 @@ class OstTrenMetro
 
   def dispose
     return if @disposed
-    ([@spr] + (@luces || [])).each { |s| s.dispose if s && !s.disposed? }
-    [@bmp, @bmp_luz].each { |b| b.dispose if b && !b.disposed? }
+    ([@spr, @mluz, @icono] + (@luces || [])).each { |s| s.dispose if s && !s.disposed? }
+    [@bmp, @bmp_luz, @bmp_mluz, @bmp_icono].each { |b| b.dispose if b && !b.disposed? }
     OstTren.luz_visible = false
+    OstTren.fase = :espera
+    OstTren.limpiar_llamada
     @disposed = true
   end
 
   def cambiar(fase)
     @fase = fase
     @tf = 0
-    @primero = false
+    OstTren.fase = fase
     pbSEPlay(OstTren::SONIDO) if fase == :llega && OstTren::SONIDO
   end
 
@@ -109,7 +168,16 @@ class OstTrenMetro
     @tf += 1
     case @fase
     when :espera
-      cambiar(:llega) if @tf >= (@primero ? OstTren::PRIMERO : OstTren::ENTRE)
+      if OstTren.llamado?
+        @esp += 1
+        if @esp >= OstTren::RETRASO
+          OstTren.limpiar_llamada
+          @esp = 0
+          cambiar(:llega)
+        end
+      else
+        @esp = 0
+      end
     when :llega
       k = [@tf.to_f / OstTren::LLEGADA, 1.0].min
       @x = @x_ini + (OstTren::X_PARADA - @x_ini) * (1 - (1 - k) ** 3)
@@ -125,6 +193,7 @@ class OstTrenMetro
     OstTren.luz_visible = (@fase == :parado && @tf >= OstTren::LUZ_ENTRA)
     pintar
     pintar_luz
+    pintar_maquina
   end
 
   def pintar
@@ -142,6 +211,31 @@ class OstTrenMetro
     @spr.x = v_izq - @map.display_x / @sub
     @spr.y = OstTren::Y - @map.display_y / @suby
     @spr.y += 1 if moviendo && (@t / OstTren::CADA) % 2 == 1
+  end
+
+  def cerca_de_la_maquina?
+    return false if !$game_player
+    return ($game_player.x - OstTren::MAQ_X).abs <= OstTren::MAQ_RADIO &&
+           $game_player.y >= 6 && $game_player.y <= 9
+  end
+
+  # la maquina de llamar al tren: pulso de luz y, si estas cerca, el icono de accion
+  def pintar_maquina
+    libre = (@fase == :espera && !OstTren.llamado?)
+    if @mluz
+      @mluz.opacity = libre ? (150 + 70 * Math.sin(@t / 20.0)).round : 0
+      @mluz.x = (OstTren::MAQ_LUZ_X - @bmp_mluz.width / 2) - @map.display_x / @sub
+      @mluz.y = (OstTren::MAQ_LUZ_Y - @bmp_mluz.height / 2) - @map.display_y / @suby
+    end
+    if @icono
+      hablando = (($game_temp.message_window_showing) rescue false)
+      quiere = libre && !hablando && cerca_de_la_maquina?
+      @icono_op += quiere ? 36 : -36
+      @icono_op = [[@icono_op, 0].max, 255].min
+      @icono.opacity = @icono_op
+      @icono.x = (OstTren::MAQ_ICONO_X - @bmp_icono.width / 2) - @map.display_x / @sub
+      @icono.y = (OstTren::MAQ_ICONO_Y + (3 * Math.sin(@t / 8.0)).round) - @map.display_y / @suby
+    end
   end
 
   # la luz de entrada: se enciende al parar el tren, late suave y se apaga al arrancar
