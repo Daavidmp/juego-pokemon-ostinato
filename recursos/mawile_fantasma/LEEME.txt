@@ -27,3 +27,22 @@ HABILIDADES (a programar)
 - Presa Espectro (mega): el rival no puede huir ni cambiarse ni curarse y pierde el 4 % de sus PS por turno. Aviso de habilidad = AbilitySplashBar de 016; animacion a pantalla completa (mandibulas por los lados).
 
 ESTADO: la especie NO esta dada de alta en el juego. Disenos en Downloads de David (base v2 70x47, mega con dos jaulas apiladas + halo/velo/farolillos). Sin commit de los PNG intermedios.
+
+CONTENIDO DE LAS CARPETAS DE IMAGENES (subidas 2026-12-17)
+disenos/
+  base_v2_nativo_70x47.png            forma base APROBADA, pixel art nativo (rejilla recuperada, 20 colores)
+  base_v2_referencia_firefly_16x9.png la misma ampliada a su rejilla sobre blanco 16:9 (referencia de estructura para Firefly)
+  base_v2_espaldas_firefly.png        la base de espaldas (salida de Firefly, pixel de 14 px; 70x47 nativo)
+  mega_diseno_aprobado.png            MEGA aprobada: dos jaulas apiladas mirando a la izquierda + dama con halo, velo largo y dos farolillos
+  mega_dos_jaulas_colores_corregidos.png / mega_dos_jaulas_primer_intento.png   pasos previos de la mega (el primer intento copiaba el naranja/granate del Mawile original)
+  mega_ilustracion_original.png       ilustracion de la que sale el concepto (novia con dos jaulas): DESCARTADA por extravagante, solo referencia
+  mega_novia_pixel_descartada.png     version pixel de esa ilustracion (descartada)
+hojas_firefly/   (salidas de Firefly sin tocar)
+  base_frente_poses_1.png (4 poses de la boca: la hoja buena), base_frente_poses_2.png (pasos intermedios; casi copia de la 1), base_frente_8_frames.png y base_espaldas_8_frames.png
+  (8 cuadros copiando la animacion del Mawile original), mega_frente_4_frames.png (la hoja 2x2 de la mega con la dama ya pegada a las jaulas; pixel de 4,6 px, mas ruidosa que el diseno suelto)
+tiras/   (montadas en el formato del juego; cuadros cuadrados)
+  mega_frente_tira_614x16.png / _307x16.png   tira de la mega con los cuadros de la hoja TAL CUAL (calidad de la hoja); la de 307 es la reduccion exacta 2:1
+  mega_frente_tira_144x16_rejilla.png         la misma pasando por la rejilla de 4,6 px (mas ruido; peor)
+  base_frente_tira_96x16.png + base_frente_fijo_192.png   base de frente con las poses de base_frente_poses_1/2 (cuadro de 96)
+  base_*_anim_por_codigo_70x60.png            animacion de la base hecha moviendo pixeles (descartada en favor de las hojas de Firefly)
+FALTAN: tira de espaldas de la base a partir de base_espaldas_8_frames.png; mega de espaldas; icono 128x64; animacion de la habilidad.
