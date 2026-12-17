@@ -1,0 +1,29 @@
+MAWILE FANTASMA (Acero/Fantasma) - flujo de trabajo y scripts   (2026-12-17)
+
+REGLA: los DISENOS se hacen en Adobe Firefly (David) con un prompt que pasa Claude; Claude no dibuja ni compone disenos por codigo. Claude procesa lo que salga.
+
+QUE FUNCIONA CON FIREFLY (pixel grueso, como los Pokemon del juego):
+- Imagen 16:9 (1376x768) con el Pokemon grande: el pixel sale de 11-14 px y la rejilla se recupera exacta. Una imagen por pose es lo mas limpio.
+- Hojas de 4 u 8 cuadros funcionan si la referencia de animacion es la hoja del Pokemon ORIGINAL del juego (referencia_animacion_*) y la de estructura es el diseno nuevo; pero la figura queda pequena
+  en cada celda, el pixel baja a 3-7 px y a veces la dama sale despegada de la jaula.
+- Para mega / formas nuevas: usar el diseno aprobado como referencia al 90-95 %; no meter la imagen del Pokemon original con fuerza alta (copia su color: naranja/granate).
+
+SCRIPTS
+- rejilla.py <img> <P> <salida> [--fiel] [--mediana] [--colores N]: recupera el pixel art nativo de una imagen de Firefly en pixel grueso. P = tamano del pixel (se mide con la FFT de los bordes);
+  busca el desfase de la rejilla, muestrea el centro de cada casilla, quita el fondo blanco exterior (--fiel: sin tocar nada mas).
+- hoja_a_frames.py: hojas sobre verde #00FF00 (--rejilla CxR, --nativo, --ancla pies, --efecto, --orden).
+- tira_juego.py: monta la TIRA EN EL FORMATO DEL JUEGO (cuadros CUADRADOS en fila: 033_PokemonAnimados trocea por la altura; ej. MAWILE_1.png = 1536x96, 16 cuadros).
+- tira_original.py: tira con los cuadros de la hoja TAL CUAL (sin rejilla ni paleta), la calidad de la hoja; --mitad = reduccion exacta 2:1.
+- animar_v2.py: anima un sprite nativo sin remuestrear (cizallado de la mandibula, colmillos, flotacion). unir_*.py: utilidades de la hoja de la mega.
+- sim_hd.py / sim_combate.py: simulan un combate de Ostinato (1920x1080, medidas de 016_CombateHD) sin abrir el juego, para ver tamano y animaciones.
+
+DATOS DEL JUEGO (medidos)
+- Tiras animadas (Graphics/Pokemon/Animados): cuadros CUADRADOS, 80-96 px, 16-155 cuadros; ~14 colores por cuadro. Fijo de frente 192x192, de espaldas 160x160, icono 128x64.
+- En combate el bitmap va x2 (033) y luego x3 (tuyo) / x2 (rival) (016): una figura de 130 px de ancho saldria de ~800 px; hace falta una escala propia por especie en 033/016.
+- Megas (96 pares): ancho y alto x1,2 de mediana respecto a la base; Mega Mawile: 79x78 frente a 71x47, con DOS jaulas apiladas mirando al mismo lado.
+
+HABILIDADES (a programar)
+- Presa Fantasma (Mawile normal): como Sombra Trampa, pero el rival solo puede cambiar por Pokemon tipo Fantasma.
+- Presa Espectro (mega): el rival no puede huir ni cambiarse ni curarse y pierde el 4 % de sus PS por turno. Aviso de habilidad = AbilitySplashBar de 016; animacion a pantalla completa (mandibulas por los lados).
+
+ESTADO: la especie NO esta dada de alta en el juego. Disenos en Downloads de David (base v2 70x47, mega con dos jaulas apiladas + halo/velo/farolillos). Sin commit de los PNG intermedios.

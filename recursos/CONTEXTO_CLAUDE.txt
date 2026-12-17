@@ -800,3 +800,6 @@ de abajo arriba en motas de polvo de su color (una copia quieta del dibujo recor
   - Puertas de El Local = 3 eventos «PuertaElLocal» en (49-51, 23) (el hueco es intransitable: se dispara al chocar). Sin el 100: Bombo dice «Cerrado» y Kaia da un paso atras. Con el 100: TP a Gimnasio Discoteca (mapa 20) (14-16, 21) mirando arriba.
   - Mapa 20: las tres «Puerta» de dentro ya dan a Sonaja (44) en (49-51, 25) mirando abajo (antes a Ciudad Gimnasio, mapa 19). La «Puerta» (19,12) del mapa 19 sigue como estaba (ciudad vieja).
   Sin probar en el juego; plugin sin comprobar su sintaxis (no hay Ruby). La banda mezcla retratos (Lira/Kaia) y Bombo sin retrato con OstDlg.pnj_preparar: es lo que mas puede dar guerra.
+- MAWILE FANTASMA (nueva forma Acero/Fantasma, 2026-12-17): flujo, scripts y datos del juego en recursos/mawile_fantasma/LEEME.txt. Los disenos los hace David en Firefly con un prompt de Claude (Claude no los compone por codigo);
+  Claude procesa lo que salga (rejilla.py recupera el pixel nativo; tira_juego.py/tira_original.py montan la tira en el formato del juego, cuadros cuadrados). Pendiente: dar de alta la especie (PBS), escala propia en 033/016
+  (los sprites son mas grandes que los Anil), vista de espaldas y animacion de la habilidad Presa Espectro, y programar Presa Fantasma / Presa Espectro.
