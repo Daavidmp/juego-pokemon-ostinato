@@ -37,6 +37,11 @@ def mapa(mid):
 
 M45, M46 = mapa(45), mapa(46)
 OSC45 = carga("Graphics/Pictures/Tunel/oscuro_45.png")
+OSC46 = carga("Graphics/Pictures/Tunel/oscuro_46.png")
+LAMP = carga("Graphics/Pictures/Tunel/luz.png")
+LAMP_F = carga("Graphics/Pictures/Tunel/luz_fria.png")
+LAMP_K = LAMP.resize((192, 192), Image.LANCZOS)
+APLIQUES = [(180, 118, "calida"), (527, 118, "parpadea"), (803, 118, "calida")]
 KAIA = carga("Graphics/Characters/kaia.png")
 KW = KAIA.width // 4
 TREN = [carga("Graphics/Pictures/Metro/tren_0.png")]
@@ -83,17 +88,17 @@ from PIL import ImageDraw, ImageFont  # noqa: E402
 
 F_JUEGO = 40.0
 RETRASO, LLEGADA, PARADO_V, SAL_F = 40, 300, 280, 260        # PARADO_V: en el video el tren espera 7 s (en el juego 15) para que dure menos
-X_INI, X_PARADA, X_DER, X_IZQ = 128 - TREN[0].width, 180, 1150, 128
-LUZ_DX, LUZ_Y, LUZ_ENTRA, PEGAR, Y_TREN = [71, 229, 370, 528, 667, 827], 296, 24, 4, 330
+X_INI, X_PARADA, X_DER, X_IZQ = 128 - TREN[0].width, 68, 1150, 128
+LUZ_DX, LUZ_Y, LUZ_ENTRA, PEGAR, Y_TREN = [86, 283, 460, 657, 831, 1031], 290, 24, 4, 326
 escalon46 = lambda x, y: 19 <= x <= 22 and 2 <= y <= 5  # noqa: E731
-trB1, tB, xB, yB = ruta(20, 3, [("abajo", 4), ("izq", 3)], escalon46)         # baja la escalera y va a (17, 7), debajo de la maquina de billetes
+trB1, tB, xB, yB = ruta(20, 3, [("abajo", 4), ("izq", 4)], escalon46)         # baja la escalera y va a (17, 7), debajo de la maquina de billetes
 T_ARR = tB                                                                      # llega frente a la maquina (mira hacia arriba)
 T_PREG0 = T_ARR + 0.9                                                           # pulsa la tecla de accion: sale la pregunta
 T_SI = T_PREG0 + 2.4                                                            # elige Si: se llama al tren
 T_MSG1 = T_SI + 1.5                                                             # se cierra «Esperas al metro...»
 T_LLEGA = T_SI + RETRASO / F_JUEGO                                              # el tren empieza a llegar
 T_PARADO = T_LLEGA + LLEGADA / F_JUEGO                                          # el tren para y se encienden las luces
-trB2, tB2, xB2, yB2 = ruta(17, 7, [("abajo", 2)], tiempo0=T_LLEGA + 4.0)        # mientras frena baja al borde del anden (17, 9)
+trB2, tB2, xB2, yB2 = ruta(xB, yB, [("abajo", 2)], tiempo0=T_LLEGA + 4.0)        # mientras frena baja al borde del anden (17, 9)
 trB3, tB3, xB3, yB3 = ruta(xB2, yB2, [("abajo", 1)], tiempo0=T_PARADO + 1.0)    # un paso a la linea amarilla (fila 10), encima de la luz de la puerta
 T_ENTRA = tB3 + 0.25
 T_DENTRO = T_ENTRA + 0.45
@@ -122,7 +127,7 @@ def kaia_B(t):
         return estado(trB1, t, (xB, yB), "abajo") + (1.0,)
     if t < T_LLEGA + 4.0:
         mira = "arriba" if t < T_MSG1 + 0.4 else "abajo"
-        return 17, 7, mira, 0, 0, 1.0
+        return xB, yB, mira, 0, 0, 1.0
     if t < T_PARADO + 1.0:
         return estado(trB2, t, (xB2, yB2), "abajo") + (1.0,)
     if t < T_DENTRO:
@@ -228,7 +233,22 @@ def fotograma(t):
         vi, vd = max(izq, X_IZQ), min(der, X_DER)
         if vd > vi:
             vib = 1 if (modo == "mueve" and int(f40 / 5) % 2 == 1) else 0
-            pega(im, TREN[0].crop((vi - izq, PEGAR, vd - izq, 96)), vi - cx, Y_TREN - cy + vib)
+            pega(im, TREN[0].crop((vi - izq, PEGAR, vd - izq, TREN[0].height)), vi - cx, Y_TREN - cy + vib)
+    # la iluminacion del tunel (029_TunelVivo): oscuridad con huecos de luz por ENCIMA de todo, los apliques (el del medio falla de vez en cuando) y la luz de Kaia
+    im.alpha_composite(OSC46.crop((cx, cy, cx + VW, cy + VH)))
+    for lx, ly, tipo in APLIQUES:
+        op = 150 + 14 * math.sin(f40 / 20.0 + lx) + 8 * math.sin(f40 / 7.0 + lx)
+        if tipo == "parpadea":
+            ciclo = tt % 6.0
+            if 5.0 < ciclo < 5.7:
+                op = 25 if int(f40 / 3) % 2 == 0 else op * 0.6
+            lz = LAMP_F
+            op *= 0.9
+        else:
+            lz = LAMP
+        suma_luz(im, lz, lx - lz.width // 2 - cx, ly - lz.height // 2 - cy, op / 255.0)
+    if alfa > 0:
+        suma_luz(im, LAMP_K, int(x * 32 + 16) - LAMP_K.width // 2 - cx, int(y * 32 + 32 - 20 - 20) - LAMP_K.height // 2 - cy, (62 + 6 * math.sin(f40 / 13.0)) / 255.0)
     if dlg:
         pinta_dialogo(im, dlg)
     return im

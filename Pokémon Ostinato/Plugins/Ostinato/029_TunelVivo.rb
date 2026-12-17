@@ -70,6 +70,14 @@ module OstTunel
       :lamparas => [[54, 94, :calida], [239, 94, :parpadea], [429, 94, :calida], [668, 94, :calida], [861, 94, :calida]],
       :charcos  => [[150, 430], [195, 418]],
       :entrada  => nil
+    },
+    # el Metro Sonaja (mapa 46): la misma luz del tunel; los tres apliques de la pared (el del medio falla de vez en cuando) y la oscuridad ya
+    # pintada en oscuro_46 (recursos/metro_sonaja/ambiente46.py); gotas en los dos charcos del anden
+    46 => {
+      :agua     => nil,
+      :lamparas => [[180, 118, :calida], [527, 118, :parpadea], [803, 118, :calida]],
+      :charcos  => [[245, 292], [530, 268]],
+      :entrada  => nil
     }
   }
 

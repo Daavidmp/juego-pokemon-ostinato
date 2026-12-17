@@ -1,7 +1,7 @@
 #===============================================================================
 # Pokemon Ostinato - El tren del metro de Sonaja (mapa "Metro Sonaja")
 #-------------------------------------------------------------------------------
-# Un tren de 3 vagones (Graphics/Pictures/Metro/tren_0.png, 914x96) que NO viene solo: el
+# Un tren de 3 vagones (Graphics/Pictures/Metro/tren_0.png, 1142x120) que NO viene solo: el
 # jugador lo LLAMA desde la maquina de billetes del anden (evento del mapa: "Quieres
 # esperar al metro?", si/no; si dice que si, OstTren.llamar). Entonces entra por la boca
 # del tunel de la izquierda, frena en el anden, espera y sale por la derecha; hasta que
@@ -20,12 +20,12 @@
 module OstTren
   MAPA     = "Metro Sonaja"
   DIR      = "Graphics/Pictures/Metro/"
-  Y        = 330     # px del mapa donde empieza a dibujarse el tren: 22 px por encima de la via, tapando el borde gris del anden y la franja amarilla lisa (pegado al anden)
-  ALTO     = 96      # 3 casillas
+  Y        = 326     # px del mapa donde empieza a dibujarse el tren: 22 px por encima de la via, tapando el borde gris del anden y la franja amarilla lisa (pegado al anden)
+  ALTO     = 120     # 3,75 casillas (el tren de antes, 1142x120, a 1,25: ahora 1142x120, mas ancho que el anden: lo cortan las paredes de los tuneles)
   PEGAR    = 4       # filas de arriba del dibujo que no se pintan (el borde del techo)
   X_IZQ    = 128     # donde acaba la pared de la izquierda
   X_DER    = 1150    # donde empieza la pared de la derecha
-  X_PARADA = 180     # donde queda parado el borde izquierdo del tren
+  X_PARADA = 68      # donde queda parado el borde izquierdo del tren
   RETRASO  = 40      # fotogramas (40 por segundo) desde que se llama al tren hasta que empieza a llegar
   LLEGADA  = 300     # frenando
   PARADO   = 600     # parado en el anden (15 s): tiempo para llegar a una puerta y entrar
@@ -33,8 +33,8 @@ module OstTren
   Z_TREN   = 800     # por ENCIMA de los personajes (Kaia): su z es el de su y en pantalla, menos de 800; por debajo de la oscuridad (1500) y de las ventanas
   CADA     = 5       # fotogramas por cada medio ciclo de la vibracion mientras se mueve
   SONIDO   = nil     # nombre de un SE para cuando llega (de momento sin sonido)
-  LUZ_DX   = [71, 229, 370, 528, 667, 827]   # centro de cada luz de entrada, desde el borde izquierdo del tren (px): las 6 puertas: justo enfrente de cada una (en el anden, perpendicular al tren) y 12 px a la derecha del centro de la puerta
-  LUZ_Y    = 296     # y (px del mapa) del sprite de la luz (96x48): un charco de luz SOLO sobre el suelo del anden, entre la fila 9 y la linea amarilla; no toca el tren
+  LUZ_DX   = [86, 283, 460, 657, 831, 1031]   # centro de cada luz de entrada, desde el borde izquierdo del tren (px): las 6 puertas: justo enfrente de cada una (en el anden, perpendicular al tren) y 12 px a la derecha del centro de la puerta
+  LUZ_Y    = 290     # y (px del mapa) del sprite de la luz (120x60): un charco de luz SOLO sobre el suelo del anden, entre la fila 9 y la linea amarilla; no toca el tren
   LUZ_ENTRA = 24     # fotogramas que tarda en encenderse la luz al parar el tren
   # LA MAQUINA DE LLAMAR (la de billetes, casillas 16-17, fila 6) se nota: un pulso de luz en
   # su pantalla mientras no hay tren, y un icono de accion (burbuja con "!") que flota encima
