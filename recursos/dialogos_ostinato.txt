@@ -594,3 +594,83 @@ RUTA 4 · El campo de futbol, despues   (CamTxt)   bocadillo con pico
 CamTxt02  OkarPalace: Mañana revancha, ¿eh? Que no se te olvide.
 CamTxt03  Damian: Yo voy a entrenar. Bueno, después de merendar.
 
+==============================================================================
+      // SONAJA · Lira espera en la escalera del metro (mapa 45) y el combate   (SonLir)
+==============================================================================
+      // izq = Lira, der = Kaia. Guion: OSTINATO-v5-GUION-SONAJA-LLEGADA.md, escena 1
+      // 00-11 antes del combate
+SonLir00  Lira: ¡Por fin! ¡Kaia!
+SonLir01  Lira: Llevo aquí sentada un montón. Me he comido todo lo que llevaba para el viaje.
+SonLir02  Lira: He venido en el metro del este, que andando me daba miedo. ¿Había Pokémon salvajes por el camino?
+SonLir03  Kaia: Unos cuantos.
+SonLir04  Lira: No me lo digas, qué miedo.
+SonLir05  Kaia: Mi equipo.
+SonLir06  Lira: ¡Menos mal!
+SonLir07  Lira: Bueno. Arriba está Sonaja. El primer gimnasio.
+SonLir08  Lira: Me he pasado todo el viaje pensando. No pienso subir sin saber si estoy a tu altura.
+SonLir09  Lira: En el laboratorio me ganaste porque me temblaban las manos. Hoy me siento más preparada.
+SonLir10  Lira: …Casi no me tiemblan.
+SonLir11  Lira: Así que… ¡combate! ¡Prepárate!
+      // 12-13 si gana Kaia
+SonLir12  Lira: Vale. Todavía no estoy a tu altura. De momento, sigo detrás de ti.
+SonLir13  Lira: Pero este ha estado más reñido, ¿eh?
+      // 14-18 si gana Lira
+SonLir14  Lira: ¡¿He ganado?! ¡He ganado!
+SonLir15  Lira: Perdona. Perdona. Es que no me lo esperaba ni yo.
+SonLir16  Lira: ¡Lo hemos hecho! Pero no te pongas triste, ¿eh? Que es solo un combate.
+SonLir17  Kaia: No estoy triste.
+SonLir18  Lira: Ya. Nunca lo estás. Pues entonces me pongo contenta yo por las dos.
+      // 19-20 en los dos casos
+SonLir19  Lira: Venga, subimos juntas.
+SonLir20  Lira: Es que si subo yo sola me da vergüenza llegar.
+      // 21 si Kaia se da la vuelta y baja otra vez al túnel
+SonLir21  Lira: ¡Por ahí no!
+
+==============================================================================
+      // SONAJA · La salida a la ciudad (mapa 44, tras el cartel)   (SonLle)
+==============================================================================
+SonLle00  Lira: ¡Uaaala!
+SonLle01  Lira: Es la primera vez que vengo, ¿sabes? Mi madre me decía que Sonaja era muy ruidosa.
+SonLle02  Lira: Pero no me dijo que tanto.
+SonLle03  Lira: ¡Mira, ese señor está bailando con la bolsa de la compra!
+SonLle04  Lira: ¡Que se le rompen los huevos!
+SonLle05  Lira: …No se le rompen.
+SonLle06  Kaia: El gimnasio.
+SonLle07  Lira: ¡Ay, sí! Con tanto ruido se me había olvidado. Seguro que es el edificio más grande. Los gimnasios siempre son el edificio más grande.
+
+==============================================================================
+      // SONAJA · La puerta de El Local: Bombo, el segurata   (SonBom)
+==============================================================================
+      // izq = Lira, der = Kaia, Bombo habla sin retrato (la banda llena y el puntero sobre él)
+SonBom00  Lira: ¿Es aquí? Parece una discoteca.
+SonBom01  Bombo: Es una discoteca.
+SonBom02  Lira: ¿El gimnasio es una discoteca?
+SonBom03  Bombo: El gimnasio es una discoteca.
+SonBom04  Kaia: Vengo a por la medalla.
+SonBom05  Bombo: Cerrado.
+SonBom06  Lira: ¿Hasta cuándo?
+SonBom07  Bombo: Hasta las doce.
+SonBom08  Lira: ¡Si es la una del mediodía!
+SonBom09  Bombo: Las doce de la noche.
+SonBom10  Lira: …
+SonBom11  Lira: ¿Y el líder? ¿Podemos verlo un momento? Solo para saludar.
+SonBom12  Bombo: Está. Siempre está.
+SonBom13  Bombo: Nadie le ha visto la cara.
+SonBom14  Lira: ¿Cómo que nadie?
+SonBom15  Bombo: Nadie.
+SonBom16  Lira: ¿Ni tú?
+SonBom17  Bombo: Ni yo.
+SonBom18  Lira: Qué miedo. Qué guay. Qué miedo.
+SonBom19  Lira: ¿Y qué hacemos once horas?
+SonBom20  Bombo: ¿Sabéis bailar?
+SonBom21  Kaia: No.
+SonBom22  Lira: ¡Yo sí! Un poco. Bueno, en mi cuarto. Con la puerta cerrada.
+SonBom23  Bombo: Ahí dentro, la medalla se gana bailando. Quien no sabe moverse no pasa de la pista.
+SonBom24  Lira: ¿Bailando? ¿No es con combates?
+SonBom25  Bombo: Es bailando.
+SonBom26  Lira: Vale, estamos muertas.
+SonBom27  Bombo: Id a la plaza. Preguntad por Maraca.
+SonBom28  Bombo: Ella ya os dirá.
+SonBom29  Lira: Cómo le gusta decir «cerrado».
+      // 30 si se vuelve a hablar con él o se intenta entrar (antes de acabar con los tres)
+SonBom30  Bombo: Cerrado. Maraca, en la plaza.

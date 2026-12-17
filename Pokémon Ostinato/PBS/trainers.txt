@@ -132,6 +132,22 @@ Pokemon = FENNEKIN,5
 LoseText = ...
 Pokemon = SPRIGATITO,5
 #-------------------------------
+# Lira en la escalera del metro de Sonaja (mapa 45, 051_SonajaLlegada): su inicial a nivel 13 y MUNCHLAX (el que lleva dormido encima), uno por inicial
+[LIRA,Lira,3]
+LoseText = ...
+Pokemon = MUDKIP,13
+Pokemon = MUNCHLAX,12
+#-------------------------------
+[LIRA,Lira,4]
+LoseText = ...
+Pokemon = FENNEKIN,13
+Pokemon = MUNCHLAX,12
+#-------------------------------
+[LIRA,Lira,5]
+LoseText = ...
+Pokemon = SPRIGATITO,13
+Pokemon = MUNCHLAX,12
+#-------------------------------
 # Rutas 1 a 3 (Acto 0, tabla maestra de entrenadores). Equipos ampliados a 2-3.
 [CHAVAL,Tallo]
 LoseText = Pues nada. Al sur.

@@ -40,3 +40,6 @@ Los cuatro mapas son una imagen troceada: un tile por casilla, todo en la capa 0
 - Todo va por fotogramas, no por reloj: por reloj daba tirones.
 - Fondo de combate `Battlebacks/laboratorio_bg.png` nuevo. Pendiente: alejar la camara con Expandir de Firefly.
 - Copias en `%LOCALAPPDATA%\rmxp_motor\copias\`.
+
+## Llegada a Sonaja (2026-12-17)
+Lira en la escalera (mapa 45) + combate, la salida a la ciudad, Bombo en la puerta de El Local y los TP del gimnasio: `Plugins/Ostinato/051_SonajaLlegada.rb`, `recursos/sonaja_llegada/montar.py`, frases SonLir/SonLle/SonBom en `recursos/dialogos_ostinato.txt` (y Data/). Interruptores 98 (Lira acompana), 99 (llegada vista) y **100 (El Local abierto; sin el, la puerta del gimnasio solo da «Cerrado»)**. Detalle en CONTEXTO.
