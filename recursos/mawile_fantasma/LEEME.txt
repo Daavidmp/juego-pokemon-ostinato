@@ -45,4 +45,15 @@ tiras/   (montadas en el formato del juego; cuadros cuadrados)
   mega_frente_tira_144x16_rejilla.png         la misma pasando por la rejilla de 4,6 px (mas ruido; peor)
   base_frente_tira_96x16.png + base_frente_fijo_192.png   base de frente con las poses de base_frente_poses_1/2 (cuadro de 96)
   base_*_anim_por_codigo_70x60.png            animacion de la base hecha moviendo pixeles (descartada en favor de las hojas de Firefly)
-FALTAN: tira de espaldas de la base a partir de base_espaldas_8_frames.png; mega de espaldas; icono 128x64; animacion de la habilidad.
+FALTAN: hoja de poses de la mega (frente a medias, espaldas sin hacer); icono 128x64; variocolor; animacion de la habilidad; escala propia de la mega en 033/016.
+
+TIRAS NUEVAS (2026-12-17, tarde)   tiras/nuevas/   48 cuadros cuadrados en fila + fijo. Son las buenas; las de tiras/ quedan como historico.
+  base_frente_tira_96x48.png, base_espaldas_tira_96x48.png     base; todas las poses salen de una sola (mismos dientes), sin subir y bajar, cabeza y cuerpo respiran pegados
+  mega_frente_tira_128x48.png, mega_espaldas_tira_96x48.png    mega animada por capas moviendo los pixeles del diseno (bocas, farolillos, halo, velo)
+disenos/mega_frente_referencia_firefly_16x9.png y mega_espaldas_referencia_firefly_16x9.png   mega limpia sobre blanco: referencia de estructura para Firefly
+hojas_firefly/
+  mega_espaldas_firefly.png (descartada), mega_espaldas_firefly_2.png (ELEGIDA; mezcla dos rejillas: 10,24 px arriba y 12,8 px abajo, dosrej2.mjs las unifica)
+  mega_frente_4_frames_2.png   hoja 2x2 nueva. Por rehacer: abajo a la izquierda (funde las dos jaulas en una boca) y arriba a la derecha (sin los tres cuernos). Aun sin montar
+scripts_node/   (Node, sin dependencias; las rutas apuntan a Downloads\Mawile fantasma, ejecutar desde su carpeta)
+  montar.mjs = tiras de la base; mega_montar.mjs = tiras de la mega (lee mega_frente.png y mega_espaldas.png nativos); dosrej2.mjs = nativo de la mega de espaldas
+  vista.mjs = genera ver_en_combate.html, simulacion del combate en el navegador. Ojo: dosrej2 importa mega2, que reescribe mega_frente.png
