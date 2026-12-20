@@ -864,3 +864,7 @@ Hechas con Gemini Nano Banana 2 editando SIEMPRE la misma base (no generando de 
   assets/espada-lider-<nombre>.png (recortes de espada/assets/lideres). Nombres: Yarda=Postwick, Par=Wedgehurst,
   Pistón=Motostoke, Hoyuelo=Turffield, Amura=Hulbury, Artejo=Hammerlocke, Ladera=Stow-on-Side, Plié=Ballonlea,
   Auriga=Circhester, Crampón=Spikemuth, Puntera=Wyndon.
+- 2026-12-20 (c): ya es Pokémon ESPADA (v0, sin actualización): C:\Users\ASUS\Juegos\Switch\Pokemon Sword\Pokemon Sword.xci
+  (del PkSw.zip de David, pasado por Defender: limpio). game_dirs = esa carpeta y autoload_dirs vacío en los DOS Ryujinx
+  (tools/ryujinx/publish/portable y el instalado en %LOCALAPPDATA%\Pokelocke, al que se le copiaron claves y firmware
+  23.5.0); copias en Config.json.antes-espada. espada.rom apuntado en datos/biblioteca.json del instalado.
