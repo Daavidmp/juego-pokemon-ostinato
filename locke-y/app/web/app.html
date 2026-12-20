@@ -439,6 +439,22 @@
   .elegir-tarjeta b { font-size: 24px; font-weight: 900; }
   .elegir-tarjeta small { font-size: 15px; font-weight: 700; color: rgba(255,255,255,.8); margin-bottom: 26px; }
   .elegir-tarjeta .marca-ultima { position: absolute; top: 14px; right: 14px; padding: 2px 12px; border-radius: 999px; background: var(--oro); color: var(--tinta); font-size: 13px; font-weight: 900; }
+  /* Pokelocke Sword: al entrar sale el mapa de Galar (assets/espada-tablero.jpg, 1584x672, de Firefly), entero y pegado abajo */
+  .es-mapa { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: linear-gradient(#B5DFF2, #C4E5F4); user-select: none; -webkit-user-select: none; }
+  .es-escena { position: absolute; left: 50%; bottom: 0; width: min(100vw, 235.7vh); aspect-ratio: 1584 / 672; transform: translateX(-50%); container-type: inline-size; }
+  .es-escena img.es-mapa-isla { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
+  .es-escena .tb-casilla .es-cara { position: absolute; left: 50%; bottom: 55%; width: 2.6cqw; height: 2.6cqw; transform: translateX(-50%); border-radius: 50%; border: .18cqw solid #fff; background: #26304F; box-shadow: 0 .3cqw .4cqw rgba(27,32,48,.4); overflow: hidden; animation: flota-cara 3s ease-in-out infinite; }
+  .es-escena .tb-casilla .es-cara img { width: 100%; height: 100%; object-fit: cover; }
+  .es-escena .pendiente .es-cara { filter: grayscale(.85) brightness(.9); animation: none; }
+  @keyframes flota-cara { 50% { transform: translateX(-50%) translateY(-.3cqw); } }
+  .es-escena .es-nombre { position: absolute; left: 50%; top: 115%; transform: translateX(-50%); white-space: nowrap; padding: .15cqw .6cqw; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--tinta); font-size: max(11px, .8cqw); font-weight: 900; box-shadow: 0 .15cqw .4cqw rgba(27,32,48,.3); pointer-events: none; opacity: 0; transition: opacity .15s; }
+  .es-escena .gran .es-nombre, .es-escena .actual .es-nombre { opacity: 1; }
+  .es-escena .tb-casilla:hover .es-nombre { opacity: 1; z-index: 2; }
+  .es-escena .es-nombre small { font-weight: 700; color: var(--suave); }
+  .es-mapa-logo { position: absolute; left: 24px; top: 16px; width: min(300px, 24vw); -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+  .es-mapa-botones { position: absolute; right: 24px; top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .es-mapa-credito { position: absolute; right: 18px; bottom: 10px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
   /* panel de Pokelocke Sword: el layout y lo que se lleva a mano */
   .espada-cuerpo { flex-grow: 1; display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 24px; padding: 24px 40px 32px; align-items: start; }
   @media (max-width: 1100px) { .espada-cuerpo { grid-template-columns: 1fr; } }
@@ -1136,9 +1152,24 @@
 
 <!-- ============ POKELOCKE SWORD ============ -->
 <section class="vista" id="v-espada">
+  <div class="es-mapa" id="es-mapa">
+    <div class="es-escena" id="es-escena">
+      <img class="es-mapa-isla" src="/assets/espada-tablero.jpg" alt="Mapa de Galar">
+      <svg class="tb-camino" viewBox="0 0 1584 672" preserveAspectRatio="none" aria-hidden="true"><polyline class="resto" id="es-resto"/><polyline class="base" id="es-hecho"/><polyline class="brillo" id="es-brillo"/></svg>
+      <div id="es-casillas"></div>
+    </div>
+    <img class="es-mapa-logo" src="/assets/espada-logo.png" alt="Pokelocke Sword">
+    <div class="es-mapa-botones">
+      <button class="btn btn-neutro" type="button" id="es-ir-panel">Panel del locke</button>
+      <button class="btn btn-neutro" type="button" data-cambiar-juego>Cambiar de juego</button>
+      <button class="btn btn-rojo" type="button" id="es-mapa-jugar">Jugar</button>
+    </div>
+    <span class="es-mapa-credito">Creado por David Martínez Palacios · Versión 3.0.0</span>
+  </div>
   <header>
     <div class="marca"><img src="/assets/espada-logo.png" alt="Pokelocke Sword"><div class="separador"></div><span class="titulo">Pokelocke Sword</span></div>
     <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-neutro" type="button" id="es-ver-mapa">Mapa</button>
       <button class="btn btn-neutro" type="button" id="es-portada">Portada</button>
       <button class="btn btn-neutro" type="button" data-cambiar-juego>Cambiar de juego</button>
     </div>
@@ -1969,8 +2000,100 @@ $('es-claves').onclick = () => api('/api/espada/claves');
 $('es-ryujinx').onclick = () => api('/api/espada/jugar', {juego: false});
 $('es-rom').onclick = () => api('/api/espada/rom');
 $('es-jugar').onclick = () => api('/api/espada/jugar', {juego: true});
+$('es-mapa-jugar').onclick = () => $('es-jugar').click();
+$('es-ir-panel').onclick = () => $('es-mapa').classList.add('oculto');
+$('es-ver-mapa').onclick = () => $('es-mapa').classList.remove('oculto');
+// ---------- tablero de Galar (Pokelocke Sword) ----------
+// casillas del mapa de Galar (assets/espada-tablero.jpg, px de 1584×672), en el orden de la historia de Espada.
+// Las que tienen pos van en su sitio del mapa; las rutas (chica) se reparten por la curva entre la de antes y la de después.
+// c: el combate importante de espada.COMBATES que es esa casilla. Sin leer el juego, el progreso sale del «siguiente
+// combate importante» del panel: todo lo de antes de ese combate está hecho y la ficha está en él.
+const GALAR = [
+  {n: 'Pueblo Yarda', det: 'Empieza tu aventura', ico: 'casa', pos: [352, 486]},
+  {n: 'Bosque Oniria', det: 'Un bosque envuelto en niebla', ico: 'bosque', chica: true},
+  {n: 'Ruta 1', chica: true},
+  {n: 'Pueblo Par', det: 'El laboratorio de la profesora Magnolia', ico: 'ciudad', pos: [458, 532]},
+  {n: 'Ruta 2', chica: true},
+  {n: 'Área Silvestre', det: 'Pokémon salvajes por todas partes', ico: 'captura', pos: [600, 488]},
+  {n: 'Ciudad Pistón', det: 'Ceremonia de apertura de la Copa de Campeones', ico: 'fabrica', pos: [905, 452]},
+  {n: 'Ruta 3', chica: true}, {n: 'Mina de Galar', det: 'Atraviésala hasta la Ruta 4', ico: 'monte', chica: true}, {n: 'Ruta 4', chica: true},
+  {n: 'Pueblo Hoyuelo', det: 'El pueblo de la figura en la colina', ico: 'casa', pos: [540, 282]},
+  {n: 'Milo', det: 'Gimnasio · tipo Planta', lider: 'milo', c: 0, pos: [470, 346]},
+  {n: 'Ruta 5', chica: true},
+  {n: 'Pueblo Amura', det: 'El puerto del faro', ico: 'casa', pos: [1112, 448]},
+  {n: 'Nessa', det: 'Gimnasio · tipo Agua', lider: 'nessa', c: 1, pos: [1200, 425]},
+  {n: 'Mina de Galar n.º 2', det: 'De vuelta a Ciudad Pistón', ico: 'monte', chica: true},
+  {n: 'Kabu', det: 'Gimnasio · tipo Fuego', lider: 'kabu', c: 2, pos: [1020, 430]},
+  {n: 'Área Silvestre norte', chica: true, ico: 'captura'},
+  {n: 'Ciudad Artejo', det: 'La ciudad del castillo', ico: 'ciudad', pos: [760, 338]},
+  {n: 'Ruta 6', chica: true},
+  {n: 'Pueblo Ladera', det: 'El mural del cañón', ico: 'casa', pos: [945, 222]},
+  {n: 'Bea', det: 'Gimnasio · tipo Lucha', lider: 'bea', c: 3, pos: [1030, 236]},
+  {n: 'Bosque Lumirinto', det: 'Setas que brillan en la oscuridad', ico: 'bosque', chica: true},
+  {n: 'Opal', det: 'Gimnasio · tipo Hada', lider: 'opal', c: 4, pos: [1118, 340]},
+  {n: 'Ruta 7', chica: true}, {n: 'Ruta 8', chica: true},
+  {n: 'Pueblo Auriga', det: 'Nieve y aguas termales', ico: 'casa', pos: [1112, 176]},
+  {n: 'Gordie', det: 'Gimnasio · tipo Roca', lider: 'gordie', c: 5, pos: [1196, 150]},
+  {n: 'Ruta 9', chica: true},
+  {n: 'Piers', det: 'Gimnasio · tipo Siniestro', lider: 'piers', c: 6, pos: [1300, 262]},
+  {n: 'Raihan', det: 'Gimnasio · tipo Dragón, en Ciudad Artejo', lider: 'raihan', c: 7, pos: [815, 292]},
+  {n: 'Ruta 10', chica: true},
+  {n: 'Ciudad Puntera', det: 'Semifinales de la Copa de Campeones', ico: 'ciudad', pos: [1340, 178]},
+  {n: 'Torre Rose', det: 'La crisis de la Noche Oscura', ico: 'rayo', pos: [1318, 92]},
+  {n: 'Leon', det: 'Campeón de Galar', ico: 'corona', c: 8, pos: [1428, 152]},
+];
+const GALAR_GRANDES = GALAR.filter((h) => h.pos).map((h) => h.pos);
+const GALAR_TRAMOS = GALAR_GRANDES.slice(0, -1).map((_, i) => {
+  const P = GALAR_GRANDES, [p0, p1, p2, p3] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(P.length - 1, i + 2)]];
+  const curva = [];
+  for (let k = 0; k <= 40; k++) {
+    const t = k / 40, t2 = t * t, t3 = t2 * t;
+    curva.push([0, 1].map((c) => .5 * (2 * p1[c] + (p2[c] - p0[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t3)));
+  }
+  return curva;
+});
+// cada casilla con su sitio: seg (tramo en el que está) y k (hasta qué punto de ese tramo llega el camino de oro)
+const GALAR_CASILLAS = (() => {
+  const out = [];
+  let seg = -1, chicas = [];
+  for (const h of GALAR) {
+    if (!h.pos) { chicas.push(h); continue; }
+    chicas.forEach((m, n) => { const {p, k} = puntoEn(GALAR_TRAMOS[seg], (n + 1) / (chicas.length + 1)); out.push({...m, pos: p, seg, k}); });
+    chicas = [];
+    seg++;
+    out.push({...h, seg, k: 0});
+  }
+  return out;
+})();
+let galarPintado = '';
+function pintarGalar(s) {
+  const actual = Math.max(0, GALAR_CASILLAS.findIndex((h) => h.c === s.combate.indice));
+  const casillas = GALAR_CASILLAS.map((h, i) => {
+    const [x, y] = h.pos;
+    const est = i < actual ? 'hecho' : i === actual ? 'actual' : 'pendiente';
+    const cara = h.lider ? `<span class="es-cara"><img src="/assets/espada-lider-${h.lider}.png" alt=""></span>` : '';
+    const icono = !cara && ICONOS[h.ico] && i !== actual ? `<span class="tb-icono">${ICONOS[h.ico]}</span>` : '';
+    const cap = h.c !== undefined ? ` <small>· Nv. ${s.combates[h.c].cap}</small>` : '';
+    return `<div class="tb-casilla ${est}${h.chica ? ' chica' : ''}${h.c !== undefined ? ' gran' : ''}" style="left: ${x / 15.84}%; top: ${y / 6.72}%; z-index: ${Math.round(y)};" title="${esc(h.n + (h.det ? ' · ' + h.det : ''))}">
+      <span class="moneda"></span>${cara}${icono}
+      ${i === actual && !cara ? `<span class="tb-ficha">${FICHA}</span>` : ''}
+      ${h.chica && i !== actual ? '' : `<span class="es-nombre">${i === actual ? 'Siguiente: ' : ''}${esc(h.n)}${cap}</span>`}</div>`;
+  }).join('');
+  const fin = GALAR_CASILLAS[actual];
+  const linea = (qs) => qs.map((q) => q.map(Math.round).join(',')).join(' ');
+  const hechos = linea([...GALAR_TRAMOS.slice(0, fin.seg).flat(), ...(GALAR_TRAMOS[fin.seg] || []).slice(0, fin.k + 1)]);
+  const firma = casillas + hechos;
+  if (firma === galarPintado) return;
+  galarPintado = firma;
+  $('es-casillas').innerHTML = casillas;
+  $('es-resto').setAttribute('points', linea(GALAR_TRAMOS.flat()));
+  $('es-hecho').setAttribute('points', hechos);
+  $('es-brillo').setAttribute('points', hechos);
+}
+
 function pintarEspada(e) {
   const s = e.espada;
+  pintarGalar(s);
   pintarRyujinx(e);
   if (!$('es-iframe').getAttribute('src')) { $('es-iframe').setAttribute('src', '/overlay'); $('es-url').textContent = location.origin + '/overlay'; }
   escalarVistaEspada();
