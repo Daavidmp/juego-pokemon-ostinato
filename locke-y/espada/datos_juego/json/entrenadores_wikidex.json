@@ -1,0 +1,6389 @@
+[
+ {
+  "nombre": "Percy",
+  "nombre_ingles": "Milo",
+  "quien": "Gimnasio de Pueblo Hoyuelo (Planta)",
+  "combates": [
+   {
+    "combate": "Combate de gimnasio",
+    "detalle": "En el combate su Eldegoss será dinamaxizado en la primera oportunidad. Al vencer te entregará la Medalla Planta y la MT Hoja mágica y podrás capturar a los pokémon de nivel 25 e inferior.",
+    "equipo": [
+     {
+      "pokemon": "Gossifleur",
+      "nivel": 19,
+      "movimientos": [
+       "Canon",
+       "Hoja Mágica",
+       "Giro Rápido"
+      ],
+      "habilidad": "Regeneración",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Eldegoss",
+      "nivel": 20,
+      "movimientos": [
+       "Hoja Mágica",
+       "Follaje",
+       "Canon"
+      ],
+      "habilidad": "Regeneración",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Compañero en",
+    "detalle": "Incursión Dinamax ( Estadio de Hoyuelo ) Él será tu compañero junto con Paul y Nerio para enfrentar a una Tsareena dinamaxizada .",
+    "equipo": [
+     {
+      "pokemon": "Flapple",
+      "nivel": 62,
+      "movimientos": [
+       "Fuerza G",
+       "Pulso Dragón",
+       "Danza Dragón",
+       "Bomba Germen"
+      ],
+      "habilidad": "Maduración",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Appletun",
+      "nivel": 62,
+      "movimientos": [
+       "Ácido Málico",
+       "Pulso Dragón",
+       "Defensa Férrea",
+       "Canon"
+      ],
+      "habilidad": "Maduración",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo de campeones",
+    "detalle": "Percy es uno de los participantes que están en la revancha del torneo de campeones. Flapple podrá gigamaxizar en Pokémon Espada o Appletun podrá gigamaxizar en Pokémon Escudo .",
+    "equipo": [
+     {
+      "pokemon": "Shiftry",
+      "nivel": 60,
+      "movimientos": [
+       "Hoja Aguda",
+       "Golpe Mordaza",
+       "Golpe Cuerpo",
+       "Sorpresa"
+      ],
+      "habilidad": "Madrugar",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Eldegoss",
+      "nivel": 60,
+      "movimientos": [
+       "Gigadrenado",
+       "Rizo Algodón",
+       "Protección",
+       "Vozarrón"
+      ],
+      "habilidad": "Regeneración",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Bellossom",
+      "nivel": 61,
+      "movimientos": [
+       "Día Soleado",
+       "Rayo Solar",
+       "Bomba Lodo",
+       "Fuerza Lunar"
+      ],
+      "habilidad": "Clorofila",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cherrim",
+      "nivel": 61,
+      "movimientos": [
+       "Día Soleado",
+       "Rayo Solar",
+       "Brillo Mágico",
+       "Meteorobola"
+      ],
+      "habilidad": "Don floral",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Flapple Gigamax",
+      "nivel": 62,
+      "movimientos": [
+       "Fuerza G",
+       "Carga Dragón",
+       "Danza Dragón",
+       "Acróbata"
+      ],
+      "habilidad": "Maduración",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Ludicolo",
+      "nivel": 60,
+      "movimientos": [
+       "Bomba Germen",
+       "Cascada",
+       "Golpe Cuerpo",
+       "Sorpresa"
+      ],
+      "habilidad": "Cura lluvia",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Eldegoss",
+      "nivel": 60,
+      "movimientos": [
+       "Gigadrenado",
+       "Rizo Algodón",
+       "Protección",
+       "Vozarrón"
+      ],
+      "habilidad": "Regeneración",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Bellossom",
+      "nivel": 61,
+      "movimientos": [
+       "Día Soleado",
+       "Rayo Solar",
+       "Bomba Lodo",
+       "Fuerza Lunar"
+      ],
+      "habilidad": "Clorofila",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cherrim",
+      "nivel": 61,
+      "movimientos": [
+       "Día Soleado",
+       "Rayo Solar",
+       "Brillo Mágico",
+       "Meteorobola"
+      ],
+      "habilidad": "Don floral",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Appletun Gigamax",
+      "nivel": 62,
+      "movimientos": [
+       "Ácido Málico",
+       "Pulso Dragón",
+       "Defensa Férrea",
+       "Recuperación"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo",
+    "detalle": "Estrellas de Galar Percy aparece como uno de los personajes en el Torneo Estrellas de Galar . Podrá aparecer como uno de tus compañeros al tener 1 victoria o como tu adversario.",
+    "equipo": [
+     {
+      "pokemon": "Shiftry",
+      "nivel": 72,
+      "movimientos": [
+       "Hoja Aguda",
+       "Golpe Mordaza",
+       "Golpe Cuerpo",
+       "Sorpresa"
+      ],
+      "habilidad": "Madrugar",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cherrim",
+      "nivel": 73,
+      "movimientos": [
+       "Día Soleado",
+       "Rayo Solar",
+       "Brillo Mágico",
+       "Meteorobola"
+      ],
+      "habilidad": "Don floral",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Flapple Gigamax",
+      "nivel": 74,
+      "movimientos": [
+       "Fuerza G",
+       "Carga Dragón",
+       "Danza Dragón",
+       "Acróbata"
+      ],
+      "habilidad": "Maduración",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Ludicolo",
+      "nivel": 72,
+      "movimientos": [
+       "Bomba Germen",
+       "Cascada",
+       "Golpe Cuerpo",
+       "Sorpresa"
+      ],
+      "habilidad": "Cura lluvia",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cherrim",
+      "nivel": 73,
+      "movimientos": [
+       "Día Soleado",
+       "Rayo Solar",
+       "Brillo Mágico",
+       "Meteorobola"
+      ],
+      "habilidad": "Don floral",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Appletun Gigamax",
+      "nivel": 74,
+      "movimientos": [
+       "Ácido Málico",
+       "Pulso Dragón",
+       "Defensa Férrea",
+       "Recuperación"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Cathy",
+  "nombre_ingles": "Nessa",
+  "quien": "Gimnasio de Pueblo Amura (Agua)",
+  "combates": [
+   {
+    "combate": "En la demo",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Goldeen",
+      "nivel": 50,
+      "movimientos": [
+       "Cornada",
+       "Cascada"
+      ],
+      "habilidad": "Desconocida",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Drednaw",
+      "nivel": 50,
+      "movimientos": [
+       "Hidroariete",
+       "Tumba Rocas"
+      ],
+      "habilidad": "Desconocida",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Combate de gimnasio",
+    "detalle": "Tiene lugar en el Estadio de Amura . Cathy dinamaxiza a su Drednaw.",
+    "equipo": [
+     {
+      "pokemon": "Goldeen",
+      "nivel": 22,
+      "movimientos": [
+       "Hidropulso",
+       "Remolino/Torbellino",
+       "Cornada",
+       "Agilidad"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Arrokuda",
+      "nivel": 23,
+      "movimientos": [
+       "Acua Jet",
+       "Mordisco",
+       "Remolino/Torbellino",
+       "Ataque Furia"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Drednaw",
+      "nivel": 24,
+      "movimientos": [
+       "Concha Filo",
+       "Golpe Cabeza",
+       "Mordisco",
+       "Pistola Agua"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo de finalistas",
+    "detalle": "Tiene lugar en el Estadio de Puntera .",
+    "equipo": [
+     {
+      "pokemon": "Golisopod",
+      "nivel": 51,
+      "movimientos": [
+       "Escaramuza",
+       "Danza Espada",
+       "Hidroariete",
+       "Garra Umbría"
+      ],
+      "habilidad": "Retirada",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pelipper",
+      "nivel": 51,
+      "movimientos": [
+       "Viento Afín",
+       "Respiro",
+       "Hidropulso",
+       "Tajo Aéreo"
+      ],
+      "habilidad": "Llovizna",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Seaking",
+      "nivel": 52,
+      "movimientos": [
+       "Megacuerno",
+       "Acua Aro",
+       "Cascada",
+       "Cuerno Certero"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Barraskewda",
+      "nivel": 52,
+      "movimientos": [
+       "Taladradora",
+       "Hidroariete",
+       "Colmillo Hielo",
+       "Golpe Mordaza"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Drednaw Gigamax",
+      "nivel": 53,
+      "movimientos": [
+       "Hidroariete",
+       "Tumba Rocas",
+       "Presa Maxilar",
+       "Triturar"
+      ],
+      "habilidad": "Caparazón",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Compañera en",
+    "detalle": "Incursión Dinamax Cathy actúa como compañera junto a Paul y Nerio en el enfrentamiento contra un Gyarados Dinamax en el Estadio de Amura .",
+    "equipo": [
+     {
+      "pokemon": "Drednaw",
+      "nivel": 62,
+      "movimientos": [
+       "Hidroariete",
+       "Tumba Rocas",
+       "Presa Maxilar",
+       "Golpe Cuerpo"
+      ],
+      "habilidad": "Caparazón",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Golisopod ♂ Nv. 60 o 72",
+    "detalle": "Movimientos Escaramuza Hidroariete Garra umbría Danza espada Habilidad Retirada Objeto Ninguno Pelipper ♂ Nv. 60 o 72 Movimientos Vendaval Viento afín Respiro Hidropulso Habilidad Llovizna Objeto Ninguno Toxapex ♂ Nv. 61 o 73 Movimientos Hi",
+    "equipo": [
+     {
+      "pokemon": "Golisopod",
+      "nivel": 72,
+      "movimientos": [
+       "Escaramuza",
+       "Hidroariete",
+       "Danza Espada",
+       "Garra Umbría"
+      ],
+      "habilidad": "Retirada",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Toxapex",
+      "nivel": 73,
+      "movimientos": [
+       "Búnker",
+       "Recuperación",
+       "Carga Tóxica",
+       "Hidroariete"
+      ],
+      "habilidad": "Ensañamiento",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Drednaw Gigamax",
+      "nivel": 74,
+      "movimientos": [
+       "Hidroariete",
+       "Presa Maxilar",
+       "Tumba Rocas",
+       "Triturar"
+      ],
+      "habilidad": "Caparazón",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Naboru",
+  "nombre_ingles": "Kabu",
+  "quien": "Gimnasio de Ciudad Pistón (Fuego)",
+  "combates": [
+   {
+    "combate": "Se le ha visto combatir en su gimnasio junto a un",
+    "detalle": "Centiskorch , al que es capaz de gigamaxizar . Al vencer te entregará la medalla fuego , la MT38 , Fuego Fatuo y podrás capturar Pokémon de nivel 35 e inferior.",
+    "equipo": [
+     {
+      "pokemon": "Ninetales",
+      "nivel": 25,
+      "movimientos": [
+       "Ataque Rápido",
+       "Giro Fuego",
+       "Fuego Fatuo",
+       "Ascuas"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Arcanine",
+      "nivel": 25,
+      "movimientos": [
+       "Mordisco",
+       "Rueda Fuego",
+       "Agilidad",
+       "Fuego Fatuo"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Centiskorch Gigamax",
+      "nivel": 27,
+      "movimientos": [
+       "Rueda Fuego",
+       "Enrosque",
+       "Picadura",
+       "Pantalla de Humo"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Compañero en",
+    "detalle": "Incursión Dinamax ( Estadio de Pistón ) Él será tu compañero junto con Paul y Nerio para enfrentar a un Torkoal dinamaxizado .",
+    "equipo": [
+     {
+      "pokemon": "Centiskorch",
+      "nivel": 62,
+      "movimientos": [
+       "Giro Fuego",
+       "Triturar",
+       "Tijera X"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo de campeones",
+    "detalle": "Naboru es uno de los participantes en el torneo de campeones. Su Centiskorch podrá gigamaxizar nuevamente.",
+    "equipo": [
+     {
+      "pokemon": "Torkoal",
+      "nivel": 60,
+      "movimientos": [
+       "Golpe Calor",
+       "Trampa Rocas",
+       "Plancha Corporal",
+       "Terremoto"
+      ],
+      "habilidad": "Sequía",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Ninetales",
+      "nivel": 60,
+      "movimientos": [
+       "Paranormal",
+       "Llamarada",
+       "Rayo Solar",
+       "Ataque Rápido"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Arcanine",
+      "nivel": 61,
+      "movimientos": [
+       "Velocidad",
+       "extrema",
+       "Envite Ígneo",
+       "Carantoña",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Salazzle",
+      "nivel": 61,
+      "movimientos": [
+       "Lanzallamas",
+       "Pulso Dragón",
+       "Onda Tóxica",
+       "Juego Sucio"
+      ],
+      "habilidad": "Corrosión",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Centiskorch",
+      "nivel": 62,
+      "movimientos": [
+       "Látigo Ígneo",
+       "Plancha",
+       "Triturar",
+       "Latigazo"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo",
+    "detalle": "Estrellas de Galar Naboru es uno de los personajes que participan en el Torneo Estrellas de Galar, lo podras escoger como compañero teniendo 3 victorias o puede ser uno de tus contrincantes. Centiskorch tiene el factor Gigamax .",
+    "equipo": [
+     {
+      "pokemon": "Torkoal",
+      "nivel": 72,
+      "movimientos": [
+       "Golpe Calor",
+       "Trampa Rocas",
+       "Plancha Corporal",
+       "Terremoto"
+      ],
+      "habilidad": "Sequía",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Arcanine",
+      "nivel": 73,
+      "movimientos": [
+       "Velocidad",
+       "extrema",
+       "Envite Ígneo",
+       "Carantoña",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Centiskorch Gigamax",
+      "nivel": 74,
+      "movimientos": [
+       "Látigo Ígneo",
+       "Plancha",
+       "Triturar",
+       "Latigazo"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Judith",
+  "nombre_ingles": "Bea",
+  "quien": "Gimnasio de Pueblo Ladera (Lucha, solo Espada)",
+  "combates": [
+   {
+    "combate": "Combate de gimnasio",
+    "detalle": "Tiene lugar en el Estadio de Ladera .",
+    "equipo": [
+     {
+      "pokemon": "Hitmontop",
+      "nivel": 34,
+      "movimientos": [
+       "Triple Patada",
+       "Ataque Rápido",
+       "Contraataque",
+       "Desquite"
+      ],
+      "habilidad": "Experto",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pangoro",
+      "nivel": 34,
+      "movimientos": [
+       "Puño Bala",
+       "Llave Giro",
+       "Tajo Umbrío",
+       "Avivar"
+      ],
+      "habilidad": "Rompemoldes",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Sirfetch’d",
+      "nivel": 35,
+      "movimientos": [
+       "Detección",
+       "Danza Espada",
+       "Giro Vil",
+       "Desquite"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Machamp Gigamax",
+      "nivel": 36,
+      "movimientos": [
+       "Cara Susto",
+       "Desquite",
+       "Desarme",
+       "Fuerza"
+      ],
+      "habilidad": "Agallas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "En el",
+    "detalle": "Torneo de finalistas Tiene lugar en el Estadio de Puntera .",
+    "equipo": [
+     {
+      "pokemon": "Hawlucha",
+      "nivel": 52,
+      "movimientos": [
+       "Plancha Voladora",
+       "Patada Salto",
+       "alta",
+       "Bote"
+      ],
+      "habilidad": "Flexibilidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Grapploct",
+      "nivel": 52,
+      "movimientos": [
+       "Octopresa",
+       "Sumisión",
+       "Atadura",
+       "Megapuño"
+      ],
+      "habilidad": "Flexibilidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Sirfetch’d",
+      "nivel": 53,
+      "movimientos": [
+       "Hoja Aguda",
+       "Atizar",
+       "Demolición",
+       "Giro Vil"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Falinks",
+      "nivel": 53,
+      "movimientos": [
+       "Bastión Final",
+       "Corpulencia",
+       "A Bocajarro",
+       "Tumba Rocas"
+      ],
+      "habilidad": "Armadura batalla",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Machamp Gigamax",
+      "nivel": 54,
+      "movimientos": [
+       "Tajo Cruzado",
+       "Desquite",
+       "Puño Fuego",
+       "Fuerza"
+      ],
+      "habilidad": "Agallas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo de campeones",
+    "detalle": "Judith es una de los participantes en el torneo de campeones. Su Machamp se gigamaxiza nuevamente.",
+    "equipo": [
+     {
+      "pokemon": "Hawlucha",
+      "nivel": 60,
+      "movimientos": [
+       "Plancha Voladora",
+       "Patada Salto",
+       "alta",
+       "Danza Espada",
+       "Puya Nociva"
+      ],
+      "habilidad": "Flexibilidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Grapploct",
+      "nivel": 60,
+      "movimientos": [
+       "Octopresa",
+       "Detección",
+       "Hidroariete",
+       "A Bocajarro"
+      ],
+      "habilidad": "Flexibilidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Sirfetch’d",
+      "nivel": 61,
+      "movimientos": [
+       "Hoja Aguda",
+       "Asalto Estelar",
+       "Desarme",
+       "Escaramuza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Falinks",
+      "nivel": 61,
+      "movimientos": [
+       "Bastión Final",
+       "Megacuerno",
+       "A Bocajarro",
+       "Golpe Mordaza"
+      ],
+      "habilidad": "Armadura batalla",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Machamp Gigamax",
+      "nivel": 62,
+      "movimientos": [
+       "Puño Fuego",
+       "Desarme",
+       "Tajo Cruzado",
+       "Puño Hielo"
+      ],
+      "habilidad": "Agallas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo",
+    "detalle": "Estrellas de Galar Judith es uno de los personajes que participan en el Torneo Estrellas de Galar en el Estadio de Puntera , de nuevo solo en Pokémon Espada. Se desbloquea para seleccionarla como compañera tras 3 victorias en el torneo.",
+    "equipo": [
+     {
+      "pokemon": "Hawlucha",
+      "nivel": 72,
+      "movimientos": [
+       "Plancha Voladora",
+       "Danza Espada",
+       "Patada Salto",
+       "alta",
+       "Puya Nociva"
+      ],
+      "habilidad": "Flexibilidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Falinks",
+      "nivel": 73,
+      "movimientos": [
+       "Bastión Final",
+       "Megacuerno",
+       "A Bocajarro",
+       "Golpe Mordaza"
+      ],
+      "habilidad": "Armadura batalla",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Machamp Gigamax",
+      "nivel": 74,
+      "movimientos": [
+       "Puño Fuego",
+       "Desarme",
+       "Tajo Cruzado",
+       "Puño Hielo"
+      ],
+      "habilidad": "Agallas",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Sally",
+  "nombre_ingles": "Opal",
+  "quien": "Gimnasio de Pueblo Plié (Hada)",
+  "combates": [
+   {
+    "combate": "Combate de gimnasio",
+    "detalle": "Tiene lugar en el Estadio de Plié",
+    "equipo": [
+     {
+      "pokemon": "Weezing de Galar",
+      "nivel": 36,
+      "movimientos": [
+       "Residuos",
+       "Viento Feérico",
+       "Placaje"
+      ],
+      "habilidad": "Levitación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Mawile",
+      "nivel": 36,
+      "movimientos": [
+       "Triturar",
+       "Beso Drenaje",
+       "Defensa Férrea",
+       "Impresionar"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Togekiss",
+      "nivel": 37,
+      "movimientos": [
+       "Tajo Aéreo",
+       "Beso Drenaje",
+       "Poder Pasado"
+      ],
+      "habilidad": "Entusiasmo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Alcremie Gigamax",
+      "nivel": 38,
+      "movimientos": [
+       "Beso Drenaje",
+       "Armadura Ácida",
+       "Beso Dulce"
+      ],
+      "habilidad": "Velo dulce",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo",
+    "detalle": "Estrellas de Galar Sally es uno de los personajes que participan en el Torneo Estrellas de Galar en el Estadio de Puntera .",
+    "equipo": [
+     {
+      "pokemon": "Weezing de Galar",
+      "nivel": 68,
+      "movimientos": [
+       "Carga Tóxica",
+       "Protección",
+       "Cautivapor",
+       "Tóxico"
+      ],
+      "habilidad": "Levitación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Togekiss",
+      "nivel": 69,
+      "movimientos": [
+       "Tajo Aéreo",
+       "Reflejo",
+       "Brillo Mágico",
+       "Llama Embrujada"
+      ],
+      "habilidad": "Entusiasmo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Alcremie Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Beso Drenaje",
+       "Armadura Ácida",
+       "Psíquico",
+       "Decoración"
+      ],
+      "habilidad": "Velo dulce",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Morris",
+  "nombre_ingles": "Gordie",
+  "quien": "Gimnasio de Pueblo Auriga (Roca, solo Espada)",
+  "combates": [
+   {
+    "combate": "Primer",
+    "detalle": "Combate Tiene lugar en el Estadio de Auriga . Su Coalossal posee factor Gigamax . Al vencer te entrega la Medalla Roca y la MT48 Tumba rocas .",
+    "equipo": [
+     {
+      "pokemon": "Barbaracle",
+      "nivel": 40,
+      "movimientos": [
+       "Rompecoraza",
+       "Tumba Rocas",
+       "Concha Filo"
+      ],
+      "habilidad": "Garra dura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Shuckle",
+      "nivel": 40,
+      "movimientos": [
+       "Tumba Rocas",
+       "Isofuerza",
+       "Roca Afilada",
+       "Estoicismo"
+      ],
+      "habilidad": "Respondón",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Stonjourner",
+      "nivel": 41,
+      "movimientos": [
+       "Tumba Rocas",
+       "Golpe Cuerpo",
+       "Trampa Rocas",
+       "Zona Extraña"
+      ],
+      "habilidad": "Fuente energía",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Coalossal Gigamax",
+      "nivel": 42,
+      "movimientos": [
+       "Tumba Rocas",
+       "Trampa Rocas",
+       "Golpe Calor",
+       "Alquitranazo"
+      ],
+      "habilidad": "Combustible",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Segundo",
+    "detalle": "Combate Junto a los demás líderes de gimnasio, Morris es uno de los posibles entrenadores que participan en el torneo de la Liga Pokémon tras completar la historia principal.",
+    "equipo": [
+     {
+      "pokemon": "Barbaracle",
+      "nivel": 60,
+      "movimientos": [
+       "Rompecoraza",
+       "Roca Afilada",
+       "Hidroariete",
+       "Terremoto"
+      ],
+      "habilidad": "Garra dura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Shuckle",
+      "nivel": 60,
+      "movimientos": [
+       "Tumba Rocas",
+       "Red Viscosa",
+       "Trampa Rocas",
+       "Bilis"
+      ],
+      "habilidad": "Respondón",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Stonjourner",
+      "nivel": 61,
+      "movimientos": [
+       "Tumba Rocas",
+       "Plancha Corporal",
+       "Trampa Rocas",
+       "Zona Extraña"
+      ],
+      "habilidad": "Fuente energía",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Tyranitar",
+      "nivel": 61,
+      "movimientos": [
+       "Roca Afilada",
+       "Triturar",
+       "Plancha Corporal",
+       "Puño Hielo"
+      ],
+      "habilidad": "Chorro arena",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Coalossal Gigamax",
+      "nivel": 62,
+      "movimientos": [
+       "Roca Afilada",
+       "Terremoto",
+       "Envite Ígneo",
+       "Alquitranazo"
+      ],
+      "habilidad": "Combustible",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo",
+    "detalle": "Estrellas de Galar Morris es uno de los personajes que participan en el Torneo Estrellas de Galar . Se puede escoger como compañero teniendo 4 victorias.",
+    "equipo": [
+     {
+      "pokemon": "Shuckle",
+      "nivel": 72,
+      "movimientos": [
+       "Red Viscosa",
+       "Trampa Rocas",
+       "Bilis",
+       "Tumba Rocas"
+      ],
+      "habilidad": "Respondón",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Tyranitar",
+      "nivel": 73,
+      "movimientos": [
+       "Triturar",
+       "Roca Afilada",
+       "Plancha Corporal",
+       "Puño Hielo"
+      ],
+      "habilidad": "Chorro Arena",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Coalossal Gigamax",
+      "nivel": 74,
+      "movimientos": [
+       "Alquitranazo",
+       "Terremoto",
+       "Envite Ígneo",
+       "Roca Afilada"
+      ],
+      "habilidad": "Combustible",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Nerio",
+  "nombre_ingles": "Piers",
+  "quien": "Gimnasio de Pueblo Crampón (Siniestro)",
+  "combates": [
+   {
+    "combate": "Combate de gimnasio",
+    "detalle": "Tiene lugar en el Gimnasio de Pueblo Crampón . Durante la batalla irá cantando algunas características de sus Pokémon, tales como sus ataques o habilidades. Su equipo es:",
+    "equipo": [
+     {
+      "pokemon": "Scrafty",
+      "nivel": 44,
+      "movimientos": [
+       "Sorpresa",
+       "Ataque Arena",
+       "Demolición",
+       "Vendetta"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Malamar",
+      "nivel": 45,
+      "movimientos": [
+       "Vendetta",
+       "Tajo Umbrío",
+       "Juego Sucio",
+       "Psicocorte"
+      ],
+      "habilidad": "Respondón",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Skuntank",
+      "nivel": 45,
+      "movimientos": [
+       "Golpe Bajo",
+       "Chirrido",
+       "Tóxico",
+       "Alarido"
+      ],
+      "habilidad": "Detonación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Obstagoon",
+      "nivel": 46,
+      "movimientos": [
+       "Obstrucción",
+       "Golpe Mordaza",
+       "Contraataque",
+       "Garra Umbría"
+      ],
+      "habilidad": "Audaz",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Como compañero de incursiones",
+    "detalle": "Dinamax Nerio actúa como compañero en Incursiones Dinamax en los estadios de Hoyuelo , Amura y Pistón . Usa únicamente a su Obstagoon.",
+    "equipo": [
+     {
+      "pokemon": "Obstagoon",
+      "nivel": 62,
+      "movimientos": [
+       "Alarido",
+       "Golpe Mordaza",
+       "Tajo Cruzado",
+       "Garra Umbría"
+      ],
+      "habilidad": "Audaz",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo de campeones",
+    "detalle": "Nerio es uno de los participantes del torneo de campeones y, a diferencia del resto, no usa la energía Dinamax ni Gigamax en ningún combate. Su equipo se conforma de:",
+    "equipo": [
+     {
+      "pokemon": "Scrafty",
+      "nivel": 60,
+      "movimientos": [
+       "Vendetta",
+       "Demolición",
+       "Ataque Arena",
+       "Sorpresa"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Malamar",
+      "nivel": 60,
+      "movimientos": [
+       "Juego Sucio",
+       "Tajo Umbrío",
+       "Vendetta",
+       "Psicocorte"
+      ],
+      "habilidad": "Respondón",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Skuntank",
+      "nivel": 61,
+      "movimientos": [
+       "Golpe Bajo",
+       "Tóxico",
+       "Chirrido",
+       "Alarido"
+      ],
+      "habilidad": "Detonación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Toxtricity",
+      "nivel": 61,
+      "movimientos": [
+       "Amplificador",
+       "Mofa",
+       "Bomba Lodo",
+       "Trampa Venenosa"
+      ],
+      "habilidad": "Punk rock",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Obstagoon",
+      "nivel": 62,
+      "movimientos": [
+       "Golpe Mordaza",
+       "Obstrucción",
+       "Contraataque",
+       "Garra Umbría"
+      ],
+      "habilidad": "Audaz",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo",
+    "detalle": "Estrellas de Galar Nerio es uno de los personajes que participan en el Torneo Estrellas de Galar , lo podrás escoger como compañero luego de acumular algunas victorias o también puede ser uno de tus contrincantes compitiendo junto a Percy ,",
+    "equipo": [
+     {
+      "pokemon": "Skuntank",
+      "nivel": 73,
+      "movimientos": [
+       "Golpe Bajo",
+       "Chirrido",
+       "Tóxico",
+       "Alarido"
+      ],
+      "habilidad": "Detonación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Toxtricity",
+      "nivel": 72,
+      "movimientos": [
+       "Amplificador",
+       "Bomba Lodo",
+       "Mofa",
+       "Trampa Venenosa"
+      ],
+      "habilidad": "Punk rock",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Obstagoon",
+      "nivel": 74,
+      "movimientos": [
+       "Obstrucción",
+       "Golpe Mordaza",
+       "Contraataque",
+       "Garra Umbría"
+      ],
+      "habilidad": "Audaz",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Roy",
+  "nombre_ingles": "Raihan",
+  "quien": "Gimnasio de Ciudad Artejo (Dragón)",
+  "combates": [
+   {
+    "combate": "Combate de gimnasio",
+    "detalle": "Tiene lugar en el Estadio de Artejo . Este combate se realiza en la modalidad de combate doble . Su Duraludon posee factor Gigamax y lo activará en combate.",
+    "equipo": [
+     {
+      "pokemon": "Gigalith",
+      "nivel": 46,
+      "movimientos": [
+       "Trampa Rocas",
+       "Pedrada",
+       "Bucle Arena",
+       "Plancha Corporal"
+      ],
+      "habilidad": "Chorro arena",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Flygon",
+      "nivel": 47,
+      "movimientos": [
+       "Puño Trueno",
+       "Ala de Acero",
+       "Triturar",
+       "Vasto Impacto"
+      ],
+      "habilidad": "Levitación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Sandaconda",
+      "nivel": 46,
+      "movimientos": [
+       "Colmillo Ígneo",
+       "Protección",
+       "Tierra Viva",
+       "Deslumbrar"
+      ],
+      "habilidad": "Expulsarena",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Duraludon Gigamax",
+      "nivel": 48,
+      "movimientos": [
+       "Roca Afilada",
+       "Cabeza de Hierro",
+       "Vasto Impacto",
+       "Plancha Corporal"
+      ],
+      "habilidad": "Metal pesado",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "En el",
+    "detalle": "Torneo de finalistas Tiene lugar en el Estadio de Puntera . Su Duraludon posee factor Gigamax y lo activará en combate.",
+    "equipo": [
+     {
+      "pokemon": "Torkoal",
+      "nivel": 53,
+      "movimientos": [
+       "Bostezo",
+       "Rayo Solar",
+       "Humareda",
+       "Plancha Corporal"
+      ],
+      "habilidad": "Sequía",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Goodra",
+      "nivel": 54,
+      "movimientos": [
+       "Danza Lluvia",
+       "Agua Lodosa",
+       "Surf",
+       "Trueno"
+      ],
+      "habilidad": "Herbívoro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Turtonator",
+      "nivel": 54,
+      "movimientos": [
+       "Día Soleado",
+       "Coraza Trampa",
+       "Pulso Dragón",
+       "Llamarada"
+      ],
+      "habilidad": "Caparazón",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Flygon",
+      "nivel": 54,
+      "movimientos": [
+       "Terremoto",
+       "Triturar",
+       "Garra Dragón",
+       "Tormenta",
+       "de",
+       "arena"
+      ],
+      "habilidad": "Levitación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Duraludon Gigamax",
+      "nivel": 55,
+      "movimientos": [
+       "Plancha Corporal",
+       "Garra Dragón",
+       "Roca Afilada",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Metal liviano",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torkoal ♂ Nv. 60/74",
+    "detalle": "Movimientos Giro bola Rayo solar Humareda Plancha corporal Habilidad Sequía Objeto Ninguno Goodra ♀ Nv. 60/74 Movimientos Danza lluvia Hidrobomba Bomba lodo Trueno Habilidad Herbívoro Objeto Ninguno Turtonator ♂ Nv. 61/75 Movimientos Día so",
+    "equipo": [
+     {
+      "pokemon": "Flygon",
+      "nivel": 75,
+      "movimientos": [
+       "Tormenta Arena",
+       "Garra Dragón",
+       "Terremoto",
+       "Triturar"
+      ],
+      "habilidad": "Levitación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Goodra",
+      "nivel": 74,
+      "movimientos": [
+       "Gota Vital",
+       "Trueno",
+       "Hidrobomba",
+       "Bomba Lodo"
+      ],
+      "habilidad": "Herbívoro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Duraludon Gigamax",
+      "nivel": 76,
+      "movimientos": [
+       "Garra Dragón",
+       "Cabeza de Hierro",
+       "Roca Afilada",
+       "Plancha Corporal"
+      ],
+      "habilidad": "Metal liviano",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Lionel",
+  "nombre_ingles": "Leon",
+  "quien": "Campeón",
+  "combates": [
+   {
+    "combate": "Copa de",
+    "detalle": "Campeones",
+    "equipo": [
+     {
+      "pokemon": "Aegislash",
+      "nivel": 62,
+      "movimientos": [
+       "Foco",
+       "Resplandor",
+       "Bola Sombra",
+       "Espada Santa",
+       "Escudo Real"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Dragapult",
+      "nivel": 62,
+      "movimientos": [
+       "Dragoaliento",
+       "Bola Sombra",
+       "Lanzallamas",
+       "Rayo"
+      ],
+      "habilidad": "Cuerpo puro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Haxorus",
+      "nivel": 63,
+      "movimientos": [
+       "Enfado",
+       "Terremoto",
+       "Cola Férrea",
+       "Puya Nociva"
+      ],
+      "habilidad": "Rompemoldes",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Seismitoad",
+      "nivel": 64,
+      "movimientos": [
+       "Hidroariete",
+       "Terremoto",
+       "Puño Drenaje",
+       "Tóxico"
+      ],
+      "habilidad": "Absorbe agua",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 64,
+      "movimientos": [
+       "Balón Ígneo",
+       "Amago",
+       "Acróbata",
+       "Ataque Rápido"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Charizard Gigamax",
+      "nivel": 65,
+      "movimientos": [
+       "Llamarada",
+       "Tajo Aéreo",
+       "Rayo Solar",
+       "Poder Pasado"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Aegislash",
+      "nivel": 62,
+      "movimientos": [
+       "Foco",
+       "Resplandor",
+       "Bola Sombra",
+       "Espada Santa",
+       "Escudo Real"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Dragapult",
+      "nivel": 62,
+      "movimientos": [
+       "Dragoaliento",
+       "Bola Sombra",
+       "Lanzallamas",
+       "Rayo"
+      ],
+      "habilidad": "Cuerpo puro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Haxorus",
+      "nivel": 63,
+      "movimientos": [
+       "Enfado",
+       "Terremoto",
+       "Cola Férrea",
+       "Puya Nociva"
+      ],
+      "habilidad": "Rompemoldes",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Mr. Rime",
+      "nivel": 64,
+      "movimientos": [
+       "Liofilización",
+       "Psíquico",
+       "Rayo",
+       "Danza Caos"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 64,
+      "movimientos": [
+       "Disparo Certero",
+       "Pulso Umbrío",
+       "Disparo Lodo",
+       "Ojos Llorosos"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Charizard Gigamax",
+      "nivel": 65,
+      "movimientos": [
+       "Llamarada",
+       "Tajo Aéreo",
+       "Rayo Solar",
+       "Poder Pasado"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Aegislash",
+      "nivel": 62,
+      "movimientos": [
+       "Foco",
+       "Resplandor",
+       "Bola Sombra",
+       "Espada Santa",
+       "Escudo Real"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Dragapult",
+      "nivel": 62,
+      "movimientos": [
+       "Dragoaliento",
+       "Bola Sombra",
+       "Lanzallamas",
+       "Rayo"
+      ],
+      "habilidad": "Cuerpo puro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Haxorus",
+      "nivel": 63,
+      "movimientos": [
+       "Enfado",
+       "Terremoto",
+       "Cola Férrea",
+       "Puya Nociva"
+      ],
+      "habilidad": "Rompemoldes",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rhyperior",
+      "nivel": 64,
+      "movimientos": [
+       "Terremoto",
+       "Roca Afilada",
+       "Megacuerno",
+       "Golpe Calor"
+      ],
+      "habilidad": "Roca sólida",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 64,
+      "movimientos": [
+       "Batería Asalto",
+       "Desarme",
+       "Fuerza Equina",
+       "Esfuerzo"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Charizard Gigamax",
+      "nivel": 65,
+      "movimientos": [
+       "Llamarada",
+       "Tajo Aéreo",
+       "Rayo Solar",
+       "Poder Pasado"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torre",
+    "detalle": "Batalla Lionel solo aparece en los combates individuales y elegirá 3 Pokémon en cada nivel para los enfrentamientos. En ningún caso repite Pokémon ni objetos en cada equipo y siempre lleva a Charizard Gigamax como uno de sus Pokémon, aunque",
+    "equipo": [
+     {
+      "pokemon": "Charizard Gigamax /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Fuego",
+       "Tajo Aéreo",
+       "Pulso Dragón",
+       "Fuego Fatuo"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Baya Alcho"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Terremoto",
+       "Pulimento",
+       "Pedrada",
+       "Carga Dragón"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Seguro"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Danza Lluvia",
+       "Meteorobola",
+       "Disparo Lodo",
+       "Bilis"
+      ],
+      "habilidad": "Absorbe agua",
+      "objeto": "Roca lluvia"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Vasto Impacto",
+       "Avalancha",
+       "Malicioso",
+       "Alarido"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Periscopio"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Escudo Real",
+       "Danza Espada",
+       "Sombra Vil",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Baya Zidra"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Planta",
+       "Tierra Viva",
+       "Onda Certera",
+       "Alarido"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Fuego",
+       "Bola Sombra",
+       "Onda Certera",
+       "Bola Voltio"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Pañuelo elección"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Agua",
+       "Bola Sombra",
+       "Disparo Lodo",
+       "Ventisca"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Cinta"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Sorpresa",
+       "Liofilización",
+       "Relajo",
+       "Psíquico"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Casco dentado"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Charizard Gigamax /",
+      "nivel": 50,
+      "movimientos": [
+       "Onda Ígnea",
+       "Tajo Aéreo",
+       "Pulso Dragón",
+       "Protección"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Baya Alcho"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Pulimento",
+       "Pedrada",
+       "Terremoto",
+       "Carga Dragón"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Seguro"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Avalancha",
+       "Fuerza Equina",
+       "Puño Hielo",
+       "Protección"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Baya Pasio"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Danza Lluvia",
+       "Meteorobola",
+       "Disparo Lodo",
+       "Bilis"
+      ],
+      "habilidad": "Absorbe agua",
+      "objeto": "Roca lluvia"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Tóxico",
+       "Bote",
+       "Puño Drenaje",
+       "Protección"
+      ],
+      "habilidad": "Absorbe agua",
+      "objeto": "Raíz grande"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Vasto Impacto",
+       "Avalancha",
+       "Malicioso",
+       "Alarido"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Periscopio"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Atracción",
+       "Enfado",
+       "Terremoto",
+       "Puya Nociva"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Baya Ziuela"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Escudo Real",
+       "Danza Espada",
+       "Sombra Vil",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Baya Zidra"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Espada Santa",
+       "Bola Sombra",
+       "Sombra Vil",
+       "Foco",
+       "Resplandor"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Planta",
+       "Tierra Viva",
+       "Onda Certera",
+       "Alarido"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Protección",
+       "Puño Drenaje",
+       "Danza Espada",
+       "Drenadoras"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Restos"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Fuego",
+       "Bola Sombra",
+       "Onda Certera",
+       "Bola Voltio"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Pañuelo elección"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Patada Ígnea",
+       "Amago",
+       "Foco Energía",
+       "Golpe Bajo"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Banda"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Agua",
+       "Bola Sombra",
+       "Disparo Lodo",
+       "Ventisca"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Cinta"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Agua Lodosa",
+       "Bola Sombra",
+       "Relevo",
+       "Doble Equipo"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Polvo brillo"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Sorpresa",
+       "Liofilización",
+       "Relajo",
+       "Psíquico"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Casco dentado"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Viento Hielo",
+       "Brillo Mágico",
+       "Psíquico",
+       "Campo Psíquico"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Cubresuelos"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Charizard Gigamax /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Fuego",
+       "Tajo Aéreo",
+       "Pulso Dragón",
+       "Protección"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Baya Alcho"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Avalancha",
+       "Fuerza Equina",
+       "Puño Hielo",
+       "Protección"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Baya Pasio"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Avalancha",
+       "Fuerza Equina",
+       "Puño Trueno",
+       "Protección"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Baya Tamar"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Tóxico",
+       "Bote",
+       "Puño Drenaje",
+       "Protección"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Raíz grande"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Onda Tóxica",
+       "Agua Lodosa",
+       "Onda Certera",
+       "Tierra Viva"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Baya Tamar"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Atracción",
+       "Enfado",
+       "Terremoto",
+       "Puya Nociva"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Baya Ziuela"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Danza Dragón",
+       "Golpe Bis",
+       "Inversión",
+       "Avalancha"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Banda"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Espada Santa",
+       "Bola Sombra",
+       "Sombra Vil",
+       "Foco",
+       "Resplandor"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Escudo Real",
+       "Bola Sombra",
+       "Tajo Aéreo",
+       "Foco",
+       "Resplandor"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Seguro"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Protección",
+       "Puño Drenaje",
+       "Danza Espada",
+       "Drenadoras"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Restos"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Batería Asalto",
+       "Fuerza Equina",
+       "Lariat Oscuro",
+       "Golpe Cuerpo"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Patada Ígnea",
+       "Amago",
+       "Foco Energía",
+       "Golpe Bajo"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Banda"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Doble Patada",
+       "Colmillo Ígneo",
+       "Cabezazo Zen",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Roca del rey"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Agua Lodosa",
+       "Bola Sombra",
+       "Relevo",
+       "Doble Equipo"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Polvo brillo"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Golpe Bajo",
+       "Cascada",
+       "Carámbano",
+       "Aguijón Letal"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Viento Hielo",
+       "Brillo Mágico",
+       "Psíquico",
+       "Campo Psíquico"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Cubresuelos"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Sorpresa",
+       "Canto",
+       "helado",
+       "Golpe Bajo",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Dragapult /",
+      "nivel": 50,
+      "movimientos": [
+       "Dracoflechas",
+       "Psicocolmillo",
+       "Golpe Bajo",
+       "Acróbata"
+      ],
+      "habilidad": "Allanamiento",
+      "objeto": "Baya Lichi"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Charizard Gigamax /",
+      "nivel": 50,
+      "movimientos": [
+       "Onda Ígnea",
+       "Rayo Solar",
+       "Vendaval",
+       "Hiperrayo"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Baya Alcho"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Avalancha",
+       "Fuerza Equina",
+       "Puño Trueno",
+       "Protección"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Baya Tamar"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Terremoto",
+       "Roca Afilada",
+       "Alud",
+       "Machada"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Onda Tóxica",
+       "Agua Lodosa",
+       "Onda Certera",
+       "Tierra Viva"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Baya Tamar"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Hidroariete",
+       "Latigazo",
+       "Terremoto",
+       "Puño Drenaje"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Danza Dragón",
+       "Golpe Bis",
+       "Inversión",
+       "Avalancha"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Banda"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Escaramuza",
+       "Golpe Bis",
+       "A Bocajarro",
+       "Avalancha"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Escudo Real",
+       "Bola Sombra",
+       "Tajo Aéreo",
+       "Foco",
+       "Resplandor"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Seguro"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Escudo Real",
+       "Sombra Vil",
+       "Psicocorte",
+       "Espada Santa"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Batería Asalto",
+       "Fuerza Equina",
+       "Lariat Oscuro",
+       "Golpe Cuerpo"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Mazazo",
+       "Ida y Vuelta",
+       "Fuerza Bruta",
+       "Sorpresa"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Mochila escape"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Doble Patada",
+       "Colmillo Ígneo",
+       "Cabezazo Zen",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Roca del rey"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Doble Filo",
+       "Balón Ígneo",
+       "Patada Salto",
+       "alta",
+       "Golpe Bajo"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Golpe Bajo",
+       "Cascada",
+       "Carámbano",
+       "Aguijón Letal"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Disparo Certero",
+       "Tajo Aéreo",
+       "Pulso Umbrío",
+       "Foco Energía"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Banda"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Sorpresa",
+       "Canto",
+       "helado",
+       "Golpe Bajo",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Hierba Lazo",
+       "Psíquico",
+       "Ventisca",
+       "Trueno"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Cinta"
+     },
+     {
+      "pokemon": "Dragapult /",
+      "nivel": 50,
+      "movimientos": [
+       "Dracoflechas",
+       "Psicocolmillo",
+       "Golpe Bajo",
+       "Acróbata"
+      ],
+      "habilidad": "Allanamiento",
+      "objeto": "Baya Lichi"
+     },
+     {
+      "pokemon": "Dragapult /",
+      "nivel": 50,
+      "movimientos": [
+       "Cometa Draco",
+       "Escaldar",
+       "Bola Sombra",
+       "Ida y Vuelta"
+      ],
+      "habilidad": "Allanamiento",
+      "objeto": "Botón escape"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Charizard Gigamax /",
+      "nivel": 50,
+      "movimientos": [
+       "Llamarada",
+       "Rayo Solar",
+       "Vendaval",
+       "Meteorobola"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Baya Alcho"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Pulimento",
+       "Pedrada",
+       "Terremoto",
+       "Carga Dragón"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Seguro"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Avalancha",
+       "Fuerza Equina",
+       "Puño Hielo",
+       "Protección"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Baya Pasio"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Avalancha",
+       "Fuerza Equina",
+       "Puño Trueno",
+       "Protección"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Baya Tamar"
+     },
+     {
+      "pokemon": "Rhyperior /",
+      "nivel": 50,
+      "movimientos": [
+       "Terremoto",
+       "Roca Afilada",
+       "Alud",
+       "Machada"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Danza Lluvia",
+       "Meteorobola",
+       "Disparo Lodo",
+       "Bilis"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Roca lluvia"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Tóxico",
+       "Bote",
+       "Puño Drenaje",
+       "Protección"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Raíz grande"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Onda Tóxica",
+       "Agua Lodosa",
+       "Onda Certera",
+       "Tierra Viva"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Baya Tamar"
+     },
+     {
+      "pokemon": "Seismitoad /",
+      "nivel": 50,
+      "movimientos": [
+       "Hidroariete",
+       "Latigazo",
+       "Terremoto",
+       "Puño Drenaje"
+      ],
+      "habilidad": "Nado rápido",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Vasto Impacto",
+       "Avalancha",
+       "Malicioso",
+       "Alarido"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Periscopio"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Atracción",
+       "Enfado",
+       "Terremoto",
+       "Puya Nociva"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Baya Ziuela"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Danza Dragón",
+       "Golpe Bis",
+       "Inversión",
+       "Avalancha"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Banda"
+     },
+     {
+      "pokemon": "Haxorus /",
+      "nivel": 50,
+      "movimientos": [
+       "Escaramuza",
+       "Golpe Bis",
+       "A Bocajarro",
+       "Avalancha"
+      ],
+      "habilidad": "Rivalidad",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Escudo Real",
+       "Danza Espada",
+       "Sombra Vil",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Baya Zidra"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Espada Santa",
+       "Bola Sombra",
+       "Sombra Vil",
+       "Foco",
+       "Resplandor"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Escudo Real",
+       "Bola Sombra",
+       "Tajo Aéreo"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Seguro"
+     },
+     {
+      "pokemon": "Aegislash /",
+      "nivel": 50,
+      "movimientos": [
+       "Escudo Real",
+       "Sombra Vil",
+       "Psicocorte",
+       "Espada Santa"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Planta",
+       "Tierra Viva",
+       "Onda Certera",
+       "Alarido"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Protección",
+       "Puño Drenaje",
+       "Danza Espada",
+       "Drenadoras"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Restos"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Batería Asalto",
+       "Fuerza Equina",
+       "Lariat Oscuro",
+       "Golpe Cuerpo"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Rillaboom /",
+      "nivel": 50,
+      "movimientos": [
+       "Mazazo",
+       "Ida y Vuelta",
+       "Fuerza Bruta",
+       "Sorpresa"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Mochila escape"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Fuego",
+       "Bola Sombra",
+       "Onda Certera",
+       "Bola Voltio"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Pañuelo elección"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Patada Ígnea",
+       "Amago",
+       "Foco Energía",
+       "Golpe Bajo"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Banda"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Doble Patada",
+       "Colmillo Ígneo",
+       "Cabezazo Zen",
+       "Cabeza de Hierro"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Roca del rey"
+     },
+     {
+      "pokemon": "Cinderace /",
+      "nivel": 50,
+      "movimientos": [
+       "Doble Filo",
+       "Balón Ígneo",
+       "Patada Salto",
+       "alta",
+       "Golpe Bajo"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Voto Agua",
+       "Bola Sombra",
+       "Disparo Lodo",
+       "Ventisca"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Cinta"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Agua Lodosa",
+       "Bola Sombra",
+       "Relevo",
+       "Doble Equipo"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Polvo brillo"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Golpe Bajo",
+       "Cascada",
+       "Carámbano",
+       "Aguijón Letal"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Chaleco asalto"
+     },
+     {
+      "pokemon": "Inteleon /",
+      "nivel": 50,
+      "movimientos": [
+       "Disparo Certero",
+       "Tajo Aéreo",
+       "Pulso Umbrío",
+       "Foco Energía"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Banda"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Sorpresa",
+       "Liofilización",
+       "Relajo",
+       "Psíquico"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Casco dentado"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Viento Hielo",
+       "Brillo Mágico",
+       "Psíquico",
+       "Campo Psíquico"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Cubresuelos"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Sorpresa",
+       "Canto",
+       "helado",
+       "Golpe Bajo",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Vidasfera"
+     },
+     {
+      "pokemon": "Mr. Rime /",
+      "nivel": 50,
+      "movimientos": [
+       "Hierba Lazo",
+       "Psíquico",
+       "Ventisca",
+       "Trueno"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Cinta"
+     },
+     {
+      "pokemon": "Dragapult /",
+      "nivel": 50,
+      "movimientos": [
+       "Dracoflechas",
+       "Psicocolmillo",
+       "Golpe Bajo",
+       "Acróbata"
+      ],
+      "habilidad": "Allanamiento",
+      "objeto": "Baya Lichi"
+     },
+     {
+      "pokemon": "Dragapult /",
+      "nivel": 50,
+      "movimientos": [
+       "Cometa Draco",
+       "Escaldar",
+       "Bola Sombra",
+       "Ida y Vuelta"
+      ],
+      "habilidad": "Allanamiento",
+      "objeto": "Botón escape"
+     }
+    ]
+   },
+   {
+    "combate": "Torneos de liga",
+    "detalle": "Lionel puede ser uno de los participantes a combatir en los torneos de liga del Estadio de Puntera . El jugador solo podrá invitarlo a participar tras derrotarlo en la Torre Batalla .",
+    "equipo": [
+     {
+      "pokemon": "Aegislash",
+      "nivel": 69,
+      "movimientos": [
+       "Escudo Real",
+       "Bola Sombra",
+       "Espada Santa",
+       "Metaláser"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Dragapult",
+      "nivel": 68,
+      "movimientos": [
+       "Bola Sombra",
+       "Lanzallamas",
+       "Rayo",
+       "Cometa Draco"
+      ],
+      "habilidad": "Cuerpo puro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Seismitoad",
+      "nivel": 69,
+      "movimientos": [
+       "Tóxico",
+       "Puño Drenaje",
+       "Hidroariete",
+       "Terremoto"
+      ],
+      "habilidad": "Absorbe agua",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 70,
+      "movimientos": [
+       "Balón Ígneo",
+       "Amago",
+       "Acróbata",
+       "Ataque Rápido"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Charizard Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Llamarada",
+       "Tajo Aéreo",
+       "Rayo Solar",
+       "Poder Pasado"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Aegislash",
+      "nivel": 69,
+      "movimientos": [
+       "Escudo Real",
+       "Bola Sombra",
+       "Espada Santa",
+       "Metaláser"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Dragapult",
+      "nivel": 68,
+      "movimientos": [
+       "Bola Sombra",
+       "Lanzallamas",
+       "Rayo",
+       "Cometa Draco"
+      ],
+      "habilidad": "Cuerpo puro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Mr. Rime",
+      "nivel": 69,
+      "movimientos": [
+       "Liofilización",
+       "Psíquico",
+       "Rayo",
+       "Danza Caos"
+      ],
+      "habilidad": "Tumbos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 70,
+      "movimientos": [
+       "Disparo Certero",
+       "Pulso Umbrío",
+       "Disparo Lodo",
+       "Ojos Llorosos"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Charizard Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Llamarada",
+       "Tajo Aéreo",
+       "Rayo Solar",
+       "Poder Pasado"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Aegislash",
+      "nivel": 69,
+      "movimientos": [
+       "Escudo Real",
+       "Bola Sombra",
+       "Espada Santa",
+       "Metaláser"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Dragapult",
+      "nivel": 68,
+      "movimientos": [
+       "Bola Sombra",
+       "Lanzallamas",
+       "Rayo",
+       "Cometa Draco"
+      ],
+      "habilidad": "Cuerpo puro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rhyperior",
+      "nivel": 69,
+      "movimientos": [
+       "Terremoto",
+       "Roca Afilada",
+       "Megacuerno",
+       "Golpe Calor"
+      ],
+      "habilidad": "Roca sólida",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 70,
+      "movimientos": [
+       "Batería Asalto",
+       "Desarme",
+       "Fuerza Equina",
+       "Esfuerzo"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Charizard Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Llamarada",
+       "Tajo Aéreo",
+       "Rayo Solar",
+       "Poder Pasado"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo",
+    "detalle": "Estrellas de Galar Lionel es uno de los personajes que participan en el Torneo Estrellas de Galar .",
+    "equipo": [
+     {
+      "pokemon": "Aegislash",
+      "nivel": 80,
+      "movimientos": [
+       "Escudo Real",
+       "Bola Sombra",
+       "Espada Santa",
+       "Metaláser"
+      ],
+      "habilidad": "Cambio táctico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Dragapult",
+      "nivel": 78,
+      "movimientos": [
+       "Bola Sombra",
+       "Lanzallamas",
+       "Rayo",
+       "Cometa Draco"
+      ],
+      "habilidad": "Cuerpo puro",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Charizard Gigamax",
+      "nivel": 80,
+      "movimientos": [
+       "Llamarada",
+       "Tajo Aéreo",
+       "Rayo Solar",
+       "Poder Pasado"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Paul",
+  "nombre_ingles": "Hop",
+  "quien": "Rival",
+  "combates": [
+   {
+    "combate": "Paul tiene un",
+    "detalle": "Wooloo y además, escogerá al inicial que esté en desventaja contra el elegido por el jugador. Primer combate Tiene lugar en Pueblo Yarda tras recibir el Pokémon inicial.",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 3,
+      "movimientos": [
+       "Placaje"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Sobble",
+      "nivel": 5,
+      "movimientos": [
+       "Destructor",
+       "Gruñido"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 3,
+      "movimientos": [
+       "Placaje"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Grookey",
+      "nivel": 5,
+      "movimientos": [
+       "Arañazo",
+       "Gruñido"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 3,
+      "movimientos": [
+       "Placaje"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Scorbunny",
+      "nivel": 5,
+      "movimientos": [
+       "Placaje",
+       "Gruñido"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Segundo combate",
+    "detalle": "Tiene lugar en la casa de la Profesora Magnolia en la Ruta 2 .",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 6,
+      "movimientos": [
+       "Placaje",
+       "Gruñido"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rookidee",
+      "nivel": 5,
+      "movimientos": [
+       "Malicioso",
+       "Picotazo"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Sobble",
+      "nivel": 8,
+      "movimientos": [
+       "Destructor",
+       "Gruñido",
+       "Pistola Agua"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 6,
+      "movimientos": [
+       "Placaje",
+       "Gruñido"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rookidee",
+      "nivel": 5,
+      "movimientos": [
+       "Malicioso",
+       "Picotazo"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Grookey",
+      "nivel": 8,
+      "movimientos": [
+       "Arañazo",
+       "Gruñido",
+       "Punzada Rama"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 6,
+      "movimientos": [
+       "Placaje",
+       "Gruñido"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rookidee",
+      "nivel": 5,
+      "movimientos": [
+       "Malicioso",
+       "Picotazo"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Scorbunny",
+      "nivel": 8,
+      "movimientos": [
+       "Placaje",
+       "Gruñido",
+       "Ascuas"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Tercer combate",
+    "detalle": "Tiene lugar en Ciudad Pistón .",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 11,
+      "movimientos": [
+       "Placaje",
+       "Gruñido"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rookidee",
+      "nivel": 12,
+      "movimientos": [
+       "Picotazo",
+       "Malicioso"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Sobble",
+      "nivel": 14,
+      "movimientos": [
+       "Destructor",
+       "Gruñido",
+       "Atadura",
+       "Pistola Agua"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 11,
+      "movimientos": [
+       "Placaje",
+       "Gruñido"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rookidee",
+      "nivel": 12,
+      "movimientos": [
+       "Picotazo",
+       "Malicioso"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Grookey",
+      "nivel": 14,
+      "movimientos": [
+       "Arañazo",
+       "Gruñido",
+       "Mofa",
+       "Punzada Rama"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 11,
+      "movimientos": [
+       "Placaje",
+       "Gruñido"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rookidee",
+      "nivel": 12,
+      "movimientos": [
+       "Picotazo",
+       "Malicioso"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Scorbunny",
+      "nivel": 14,
+      "movimientos": [
+       "Placaje",
+       "Gruñido",
+       "Ataque Rápido",
+       "Ascuas"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Cuarto combate",
+    "detalle": "Tiene lugar en el puente de la Ruta 5 .",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 18,
+      "movimientos": [
+       "Placaje",
+       "Gruñido",
+       "Doble Patada",
+       "Rizo Defensa"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corvisquire",
+      "nivel": 19,
+      "movimientos": [
+       "Picotazo",
+       "Ataque Furia",
+       "Picoteo",
+       "Malicioso"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Drizzile",
+      "nivel": 21,
+      "movimientos": [
+       "Canon",
+       "Gruñido",
+       "Hidropulso",
+       "Atadura"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 18,
+      "movimientos": [
+       "Placaje",
+       "Gruñido",
+       "Doble Patada",
+       "Rizo Defensa"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corvisquire",
+      "nivel": 19,
+      "movimientos": [
+       "Picotazo",
+       "Ataque Furia",
+       "Picoteo",
+       "Malicioso"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Thwackey",
+      "nivel": 21,
+      "movimientos": [
+       "Hoja Afilada",
+       "Doble Golpe",
+       "Canon",
+       "Chirrido"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Wooloo",
+      "nivel": 18,
+      "movimientos": [
+       "Placaje",
+       "Gruñido",
+       "Doble Patada",
+       "Rizo Defensa"
+      ],
+      "habilidad": "Fuga",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corvisquire",
+      "nivel": 19,
+      "movimientos": [
+       "Picotazo",
+       "Ataque Furia",
+       "Picoteo",
+       "Malicioso"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Raboot",
+      "nivel": 21,
+      "movimientos": [
+       "Canon",
+       "Gruñido",
+       "Doble Patada",
+       "Nitrocarga"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Quinto combate",
+    "detalle": "Tiene lugar en Pueblo Ladera :",
+    "equipo": [
+     {
+      "pokemon": "Cramorant",
+      "nivel": 28,
+      "movimientos": [
+       "Picoteo",
+       "Buceo",
+       "Ataque Furia"
+      ],
+      "habilidad": "Tragamisil",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Toxel",
+      "nivel": 29,
+      "movimientos": [
+       "Moflete Estático",
+       "Ojos Llorosos",
+       "Ácido",
+       "Azote"
+      ],
+      "habilidad": "Electricidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Drizzile",
+      "nivel": 33,
+      "movimientos": [
+       "Hidropulso",
+       "Golpe Bajo",
+       "Canon",
+       "Ojos Llorosos"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Silicobra",
+      "nivel": 30,
+      "movimientos": [
+       "Giro Vil",
+       "Excavar",
+       "Deslumbrar"
+      ],
+      "habilidad": "Mudar",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Cramorant",
+      "nivel": 29,
+      "movimientos": [
+       "Picoteo",
+       "Buceo",
+       "Ataque Furia"
+      ],
+      "habilidad": "Tragamisil",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Toxel",
+      "nivel": 29,
+      "movimientos": [
+       "Moflete Estático",
+       "Ojos Llorosos",
+       "Ácido",
+       "Azote"
+      ],
+      "habilidad": "Electricidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Thwackey",
+      "nivel": 33,
+      "movimientos": [
+       "Chirrido",
+       "Canon",
+       "Hoja Afilada",
+       "Desarme"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Silicobra",
+      "nivel": 30,
+      "movimientos": [
+       "Giro Vil",
+       "Excavar",
+       "Deslumbrar"
+      ],
+      "habilidad": "Mudar",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Cramorant",
+      "nivel": 29,
+      "movimientos": [
+       "Picoteo",
+       "Buceo",
+       "Ataque Furia"
+      ],
+      "habilidad": "Tragamisil",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Toxel",
+      "nivel": 29,
+      "movimientos": [
+       "Moflete Estático",
+       "Ojos Llorosos",
+       "Ácido",
+       "Azote"
+      ],
+      "habilidad": "Electricidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Raboot",
+      "nivel": 33,
+      "movimientos": [
+       "Nitrocarga",
+       "Agilidad",
+       "Canon",
+       "Doble Patada"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Silicobra",
+      "nivel": 30,
+      "movimientos": [
+       "Giro Vil",
+       "Excavar",
+       "Deslumbrar"
+      ],
+      "habilidad": "Mudar",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Sexto combate",
+    "detalle": "Tiene lugar en la Ruta 7 . En este combate Paul tiene una hiperpoción que puede usar con cualquiera de sus Pokémon.",
+    "equipo": [
+     {
+      "pokemon": "Trevenant",
+      "nivel": 34,
+      "movimientos": [
+       "Asta Drenaje",
+       "Garra Umbría",
+       "Rayo Confuso"
+      ],
+      "habilidad": "Cura natural",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Heatmor",
+      "nivel": 34,
+      "movimientos": [
+       "Látigo Ígneo",
+       "Picadura",
+       "Cuchillada",
+       "Lengüetazo"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 35,
+      "movimientos": [
+       "Golpe Cuerpo",
+       "Reserva",
+       "Cuerpo Pesado"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Boltund",
+      "nivel": 35,
+      "movimientos": [
+       "Chispa",
+       "Triturar",
+       "Rugido",
+       "Moflete Estático"
+      ],
+      "habilidad": "Mandíbula fuerte",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 37,
+      "movimientos": [
+       "Disparo Certero",
+       "Golpe Bajo",
+       "Ojos Llorosos",
+       "Remolino/Torbellino"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Trevenant",
+      "nivel": 34,
+      "movimientos": [
+       "Asta Drenaje",
+       "Garra Umbría",
+       "Rayo Confuso"
+      ],
+      "habilidad": "Cura natural",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Heatmor",
+      "nivel": 34,
+      "movimientos": [
+       "Látigo Ígneo",
+       "Picadura",
+       "Cuchillada",
+       "Lengüetazo"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 35,
+      "movimientos": [
+       "Golpe Cuerpo",
+       "Reserva",
+       "Cuerpo Pesado"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Boltund",
+      "nivel": 35,
+      "movimientos": [
+       "Chispa",
+       "Triturar",
+       "Rugido",
+       "Moflete Estático"
+      ],
+      "habilidad": "Mandíbula fuerte",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 37,
+      "movimientos": [
+       "Batería Asalto",
+       "Desarme",
+       "Atizar",
+       "Giro Vil"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Trevenant",
+      "nivel": 34,
+      "movimientos": [
+       "Asta Drenaje",
+       "Garra Umbría",
+       "Rayo Confuso"
+      ],
+      "habilidad": "Cura natural",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Heatmor",
+      "nivel": 34,
+      "movimientos": [
+       "Látigo Ígneo",
+       "Picadura",
+       "Cuchillada",
+       "Lengüetazo"
+      ],
+      "habilidad": "Absorbe fuego",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 35,
+      "movimientos": [
+       "Golpe Cuerpo",
+       "Reserva",
+       "Cuerpo Pesado"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Boltund",
+      "nivel": 35,
+      "movimientos": [
+       "Chispa",
+       "Triturar",
+       "Rugido",
+       "Moflete Estático"
+      ],
+      "habilidad": "Mandíbula fuerte",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 37,
+      "movimientos": [
+       "Balón Ígneo",
+       "Golpe Cabeza",
+       "Acróbata",
+       "Agilidad"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Séptimo combate",
+    "detalle": "Tiene lugar en las termas de Pueblo Auriga .",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 40,
+      "movimientos": [
+       "Doble Patada",
+       "Derribo",
+       "Gruñido",
+       "Rizo Defensa"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 40,
+      "movimientos": [
+       "Pico Taladro",
+       "Cara Susto",
+       "Picoteo",
+       "Ataque Furia"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 39,
+      "movimientos": [
+       "Chispa",
+       "Rayo Burbuja",
+       "Maldición"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 39,
+      "movimientos": [
+       "Cuerpo Pesado",
+       "Golpe Cuerpo",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 41,
+      "movimientos": [
+       "Disparo Certero",
+       "Ojos Llorosos",
+       "Hidroariete",
+       "Golpe Bajo"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 40,
+      "movimientos": [
+       "Doble Patada",
+       "Derribo",
+       "Gruñido",
+       "Rizo Defensa"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 40,
+      "movimientos": [
+       "Pico Taladro",
+       "Cara Susto",
+       "Picoteo",
+       "Ataque Furia"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 39,
+      "movimientos": [
+       "Chispa",
+       "Rayo Burbuja",
+       "Maldición"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 39,
+      "movimientos": [
+       "Cuerpo Pesado",
+       "Golpe Cuerpo",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 41,
+      "movimientos": [
+       "Batería Asalto",
+       "Doble Golpe",
+       "Demolición",
+       "Desarme"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 40,
+      "movimientos": [
+       "Doble Patada",
+       "Derribo",
+       "Gruñido",
+       "Rizo Defensa"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 40,
+      "movimientos": [
+       "Pico Taladro",
+       "Cara Susto",
+       "Picoteo",
+       "Ataque Furia"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 39,
+      "movimientos": [
+       "Chispa",
+       "Rayo Burbuja",
+       "Maldición"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 39,
+      "movimientos": [
+       "Cuerpo Pesado",
+       "Golpe Cuerpo",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 41,
+      "movimientos": [
+       "Balón Ígneo",
+       "Contraataque",
+       "Megapatada",
+       "Doble Patada"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Octavo combate",
+    "detalle": "Tiene lugar en la Liga Pokémon . Su inicial será Dinamaxizado al entrar en combate.",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 48,
+      "movimientos": [
+       "Rizo Algodón",
+       "Inversión",
+       "Golpe Cuerpo",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 48,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Cara Susto",
+       "Contoneo"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 47,
+      "movimientos": [
+       "Rayo",
+       "Puya Nociva",
+       "Maldición"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 47,
+      "movimientos": [
+       "Cuerpo Pesado",
+       "Fuerza Equina",
+       "Machada"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 49,
+      "movimientos": [
+       "Disparo Certero",
+       "Disparo Lodo",
+       "Viento Hielo",
+       "Pulso Umbrío"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 48,
+      "movimientos": [
+       "Rizo Algodón",
+       "Inversión",
+       "Golpe Cuerpo",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 48,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Cara Susto",
+       "Contoneo"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 47,
+      "movimientos": [
+       "Rayo",
+       "Puya Nociva",
+       "Maldición"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 47,
+      "movimientos": [
+       "Cuerpo Pesado",
+       "Fuerza Equina",
+       "Machada"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 49,
+      "movimientos": [
+       "Batería Asalto",
+       "Alarido",
+       "Fuerza Equina",
+       "Alboroto"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 48,
+      "movimientos": [
+       "Rizo Algodón",
+       "Inversión",
+       "Golpe Cuerpo",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 48,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Cara Susto",
+       "Contoneo"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 47,
+      "movimientos": [
+       "Rayo",
+       "Puya Nociva",
+       "Maldición"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 47,
+      "movimientos": [
+       "Cuerpo Pesado",
+       "Fuerza Equina",
+       "Machada"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 49,
+      "movimientos": [
+       "Balón Ígneo",
+       "Contraataque",
+       "Lanzamugre",
+       "Bote"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Noveno combate",
+    "detalle": "Tiene lugar en el Bosque Oniria después de que el jugador se convierta en campeón.",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 59,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 59,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Cara Susto",
+       "Pájaro Osado"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 58,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Rayo Burbuja",
+       "Ataque Furia"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 58,
+      "movimientos": [
+       "Machada",
+       "Fuerza Equina",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cramorant",
+      "nivel": 58,
+      "movimientos": [
+       "Buceo",
+       "Pico Taladro",
+       "Golpe Mordaza",
+       "Ala de Acero"
+      ],
+      "habilidad": "Tragamisil",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 60,
+      "movimientos": [
+       "Disparo Certero",
+       "Golpe Bajo",
+       "Hidroariete",
+       "Ida y Vuelta"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 59,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 59,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Cara Susto",
+       "Pájaro Osado"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 58,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Rayo Burbuja",
+       "Ataque Furia"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 58,
+      "movimientos": [
+       "Machada",
+       "Fuerza Equina",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cramorant",
+      "nivel": 58,
+      "movimientos": [
+       "Buceo",
+       "Pico Taladro",
+       "Golpe Mordaza",
+       "Ala de Acero"
+      ],
+      "habilidad": "Tragamisil",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 60,
+      "movimientos": [
+       "Batería Asalto",
+       "Atizar",
+       "Desarme",
+       "Alboroto"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 59,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 59,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Cara Susto",
+       "Pájaro Osado"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 58,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Rayo Burbuja",
+       "Ataque Furia"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 58,
+      "movimientos": [
+       "Machada",
+       "Fuerza Equina",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cramorant",
+      "nivel": 58,
+      "movimientos": [
+       "Buceo",
+       "Pico Taladro",
+       "Golpe Mordaza",
+       "Ala de Acero"
+      ],
+      "habilidad": "Tragamisil",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 60,
+      "movimientos": [
+       "Balón Ígneo",
+       "Golpe Cabeza",
+       "Doble Filo",
+       "Agilidad"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Décimo combate",
+    "detalle": "Tiene lugar en el Bosque Oniria después de capturar a Zacian o Zamazenta . En Pokémon Espada :",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 68,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Hidroariete",
+       "Recuperación"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 69,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 70,
+      "movimientos": [
+       "Disparo Certero",
+       "Golpe Bajo",
+       "Rayo Hielo",
+       "Pulso Umbrío"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Psicocolmillo",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Desconocida",
+      "objeto": "Sebo"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 68,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Hidroariete",
+       "Recuperación"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 69,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 70,
+      "movimientos": [
+       "Batería Asalto",
+       "Atizar",
+       "Desarme",
+       "Fuerza Equina"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Psicocolmillo",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Desconocida",
+      "objeto": "Sebo"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 68,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Hidroariete",
+       "Recuperación"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 69,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 70,
+      "movimientos": [
+       "Balón Ígneo",
+       "Cabeza de Hierro",
+       "Lanzamugre",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Psicocolmillo",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "En",
+    "detalle": "Pokémon Escudo :",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 68,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Hidroariete",
+       "Recuperación"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 69,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 70,
+      "movimientos": [
+       "Disparo Certero",
+       "Golpe Bajo",
+       "Rayo Hielo",
+       "Pulso Umbrío"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Voltio Cruel",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 68,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Hidroariete",
+       "Recuperación"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 69,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 70,
+      "movimientos": [
+       "Batería Asalto",
+       "Atizar",
+       "Desarme",
+       "Fuerza Equina"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Voltio Cruel",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Pincurchin",
+      "nivel": 68,
+      "movimientos": [
+       "Electropunzada",
+       "Puya Nociva",
+       "Hidroariete",
+       "Recuperación"
+      ],
+      "habilidad": "Pararrayos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight",
+      "nivel": 69,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 70,
+      "movimientos": [
+       "Balón Ígneo",
+       "Cabeza de Hierro",
+       "Lanzamugre",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Voltio Cruel",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   },
+   {
+    "combate": "Torneos de liga",
+    "detalle": "Paul puede ser uno de los entrenadores a combatir en los torneos de liga del Estadio de Puntera . En Pokémon Espada :",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Desconocida",
+      "objeto": "Sebo"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 70,
+      "movimientos": [
+       "Disparo Certero",
+       "Golpe Bajo",
+       "Rayo Hielo",
+       "Pulso Umbrío"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Defensa Férrea",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Desconocida",
+      "objeto": "Sebo"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 70,
+      "movimientos": [
+       "Batería Asalto",
+       "Atizar",
+       "Desarme",
+       "Fuerza Equina"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Defensa Férrea",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Desconocida",
+      "objeto": "Sebo"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 70,
+      "movimientos": [
+       "Balón Ígneo",
+       "Cabeza de Hierro",
+       "Lanzamugre",
+       "Puntapié"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Defensa Férrea",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "En",
+    "detalle": "Pokémon Escudo :",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon",
+      "nivel": 70,
+      "movimientos": [
+       "Disparo Certero",
+       "Golpe Bajo",
+       "Rayo Hielo",
+       "Pulso Umbrío"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Danza Espada",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom",
+      "nivel": 70,
+      "movimientos": [
+       "Batería Asalto",
+       "Atizar",
+       "Desarme",
+       "Fuerza Equina"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Danza Espada",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Snorlax",
+      "nivel": 68,
+      "movimientos": [
+       "Machada",
+       "Terremoto",
+       "Cuerpo Pesado",
+       "Triturar"
+      ],
+      "habilidad": "Sebo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace",
+      "nivel": 70,
+      "movimientos": [
+       "Balón Ígneo",
+       "Cabeza de Hierro",
+       "Lanzamugre",
+       "Puntapié"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Corviknight Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Ala de Acero",
+       "Pico Taladro",
+       "Contoneo",
+       "Pantalla de Luz"
+      ],
+      "habilidad": "Nerviosismo",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Danza Espada",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo",
+    "detalle": "Estrellas de Galar En Pokémon Espada :",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Disparo Certero",
+       "Golpe Bajo",
+       "Rayo Hielo",
+       "Pulso Umbrío"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Psicocolmillo",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Batería Asalto",
+       "Atizar",
+       "Desarme",
+       "Fuerza Equina"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Psicocolmillo",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Balón Ígneo",
+       "Cabeza de Hierro",
+       "Lanzamugre",
+       "Puntapié"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zamazenta",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Embate Supremo",
+       "Psicocolmillo",
+       "Carantoña"
+      ],
+      "habilidad": "Escudo recio",
+      "objeto": "Escudo oxidado"
+     }
+    ]
+   },
+   {
+    "combate": "En",
+    "detalle": "Pokémon Escudo :",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Inteleon Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Disparo Certero",
+       "Golpe Bajo",
+       "Rayo Hielo",
+       "Pulso Umbrío"
+      ],
+      "habilidad": "Torrente",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Danza Espada",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rillaboom Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Batería Asalto",
+       "Atizar",
+       "Desarme",
+       "Fuerza Equina"
+      ],
+      "habilidad": "Espesura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Danza Espada",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   },
+   {
+    "combate": "",
+    "detalle": "",
+    "equipo": [
+     {
+      "pokemon": "Dubwool",
+      "nivel": 69,
+      "movimientos": [
+       "Rizo Algodón",
+       "Doble Patada",
+       "Doble Filo",
+       "Golpe Cabeza"
+      ],
+      "habilidad": "Impasible",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Cinderace Gigamax",
+      "nivel": 70,
+      "movimientos": [
+       "Balón Ígneo",
+       "Cabeza de Hierro",
+       "Lanzamugre",
+       "Puntapié"
+      ],
+      "habilidad": "Mar llamas",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Zacian",
+      "nivel": 70,
+      "movimientos": [
+       "Triturar",
+       "Tajo Supremo",
+       "Danza Espada",
+       "A Bocajarro"
+      ],
+      "habilidad": "Espada indómita",
+      "objeto": "Espada oxidada"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Roxy",
+  "nombre_ingles": "Marnie",
+  "quien": "Rival",
+  "combates": [
+   {
+    "combate": "Primer combate",
+    "detalle": "Tiene lugar en el Hotel Budew , en Ciudad Pistón , tras haber conseguido la Medalla Planta y la Medalla Agua .",
+    "equipo": [
+     {
+      "pokemon": "Croagunk",
+      "nivel": 24,
+      "movimientos": [
+       "Picotazo Veneno",
+       "Desquite",
+       "Golpe Bajo",
+       "Carga Tóxica"
+      ],
+      "habilidad": "Piel seca",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Scraggy",
+      "nivel": 24,
+      "movimientos": [
+       "Golpe Cabeza",
+       "Patada Baja",
+       "Paliza"
+      ],
+      "habilidad": "Mudar",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Morpeko",
+      "nivel": 26,
+      "movimientos": [
+       "Mordisco",
+       "Impactrueno",
+       "Ataque Rápido"
+      ],
+      "habilidad": "Mutapetito",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Segundo combate",
+    "detalle": "Tiene lugar en la entrada de Pueblo Crampón .",
+    "equipo": [
+     {
+      "pokemon": "Liepard",
+      "nivel": 42,
+      "movimientos": [
+       "Maquinación",
+       "Golpe Bajo",
+       "Sorpresa",
+       "Tormento"
+      ],
+      "habilidad": "Bromista",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Toxicroak",
+      "nivel": 43,
+      "movimientos": [
+       "Puya Nociva",
+       "Contoneo",
+       "Golpe Bajo",
+       "Carga Tóxica"
+      ],
+      "habilidad": "Piel seca",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Scrafty",
+      "nivel": 43,
+      "movimientos": [
+       "Demolición",
+       "Contoneo",
+       "Cara Susto",
+       "Triturar"
+      ],
+      "habilidad": "Mudar",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Morpeko",
+      "nivel": 44,
+      "movimientos": [
+       "Tormento",
+       "Mordisco",
+       "Ataque Rápido",
+       "Chispa"
+      ],
+      "habilidad": "Mutapetito",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Tercer combate",
+    "detalle": "Tiene lugar en el Estadio de Puntera en la durante el Torneo de Medallistas de la Copa de Campeones de la Liga Pokémon de Galar.",
+    "equipo": [
+     {
+      "pokemon": "Liepard",
+      "nivel": 47,
+      "movimientos": [
+       "Sorpresa",
+       "Tormento",
+       "Maquinación",
+       "Alarido"
+      ],
+      "habilidad": "Bromista",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Toxicroak",
+      "nivel": 47,
+      "movimientos": [
+       "Carga Tóxica",
+       "Golpe Bajo",
+       "Contoneo",
+       "Tóxico"
+      ],
+      "habilidad": "Piel seca",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Scrafty",
+      "nivel": 47,
+      "movimientos": [
+       "Demolición",
+       "Cara Susto",
+       "Triturar",
+       "Contoneo"
+      ],
+      "habilidad": "Mudar",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Morpeko",
+      "nivel": 48,
+      "movimientos": [
+       "Tormento",
+       "Chispa",
+       "Semilladora",
+       "Mordisco"
+      ],
+      "habilidad": "Mutapetito",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Grimmsnarl Gigamax",
+      "nivel": 49,
+      "movimientos": [
+       "Choque Anímico",
+       "Corpulencia",
+       "Lariat Oscuro",
+       "Tormento"
+      ],
+      "habilidad": "Bromista",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Liepard ♀ Nv. 59/73",
+    "detalle": "Movimientos Sorpresa Maquinación Alarido Tormento Habilidad Bromista Objeto Ninguno Toxicroak ♀ Nv. 59/72 Movimientos Puño drenaje Puya nociva Lanzamugre Terremoto Habilidad Piel seca Objeto Ninguno Scrafty ♀ Nv. 59/72 Movimientos Puño dren",
+    "equipo": [
+     {
+      "pokemon": "Morpeko",
+      "nivel": 73,
+      "movimientos": [
+       "Rueda Aural",
+       "Bomba Germen",
+       "Tormento",
+       "Ataque Rápido"
+      ],
+      "habilidad": "Mutapetito",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Scrafty",
+      "nivel": 72,
+      "movimientos": [
+       "Puño Hielo",
+       "Puño Trueno",
+       "Puño Drenaje",
+       "Triturar"
+      ],
+      "habilidad": "Desconocida",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Grimmsnarl Gigamax",
+      "nivel": 74,
+      "movimientos": [
+       "Choque Anímico",
+       "Lariat Oscuro",
+       "Corpulencia",
+       "Carantoña"
+      ],
+      "habilidad": "Bromista",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Berto",
+  "nombre_ingles": "Bede",
+  "quien": "Rival",
+  "combates": [
+   {
+    "combate": "Primer combate",
+    "detalle": "Tiene lugar en la Mina de Galar .",
+    "equipo": [
+     {
+      "pokemon": "Solosis",
+      "nivel": 13,
+      "movimientos": [
+       "Confusión",
+       "Esfuerzo"
+      ],
+      "habilidad": "Muro mágico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Gothita",
+      "nivel": 15,
+      "movimientos": [
+       "Psicorrayo",
+       "Destructor",
+       "Cosquillas"
+      ],
+      "habilidad": "Tenacidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Hatenna",
+      "nivel": 16,
+      "movimientos": [
+       "Confusión",
+       "Voz Cautivadora",
+       "Canon"
+      ],
+      "habilidad": "Anticipación",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Segundo combate",
+    "detalle": "Tiene lugar en la Mina de Galar n.° 2 .",
+    "equipo": [
+     {
+      "pokemon": "Solosis",
+      "nivel": 21,
+      "movimientos": [
+       "Psicocarga",
+       "Psicorrayo",
+       "Esfuerzo"
+      ],
+      "habilidad": "Muro mágico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Gothita",
+      "nivel": 22,
+      "movimientos": [
+       "Psicocarga",
+       "Tumba Rocas",
+       "Psicorrayo"
+      ],
+      "habilidad": "Tenacidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Ponyta de Galar",
+      "nivel": 22,
+      "movimientos": [
+       "Confusión",
+       "Viento Feérico"
+      ],
+      "habilidad": "Velo pastel",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Hatenna",
+      "nivel": 23,
+      "movimientos": [
+       "Psicorrayo",
+       "Voz Cautivadora"
+      ],
+      "habilidad": "Anticipación",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Tercer combate",
+    "detalle": "Tiene lugar en Pueblo Ladera .",
+    "equipo": [
+     {
+      "pokemon": "Duosion",
+      "nivel": 32,
+      "movimientos": [
+       "Pantalla de Luz",
+       "Reflejo",
+       "Psicocarga",
+       "Psicorrayo"
+      ],
+      "habilidad": "Muro mágico",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Gothorita",
+      "nivel": 32,
+      "movimientos": [
+       "Llanto Falso",
+       "Psicorrayo",
+       "Tumba Rocas"
+      ],
+      "habilidad": "Tenacidad",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Ponyta de Galar",
+      "nivel": 33,
+      "movimientos": [
+       "Viento Feérico",
+       "Psicorrayo",
+       "Agilidad"
+      ],
+      "habilidad": "Velo pastel",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Hattrem",
+      "nivel": 35,
+      "movimientos": [
+       "Brillo Mágico",
+       "Psicorrayo"
+      ],
+      "habilidad": "Anticipación",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Cuarto combate",
+    "detalle": "Tiene lugar en la Liga Pokémon como líder de gimnasio. Hatterene tiene la capacidad de Gigamaxizarse .",
+    "equipo": [
+     {
+      "pokemon": "Mawile",
+      "nivel": 51,
+      "movimientos": [
+       "Carantoña",
+       "Cabeza de Hierro",
+       "Triturar"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Gardevoir",
+      "nivel": 51,
+      "movimientos": [
+       "Psíquico",
+       "Brillo Mágico",
+       "Paz Mental",
+       "Deseo"
+      ],
+      "habilidad": "Sincronía",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rapidash de Galar",
+      "nivel": 52,
+      "movimientos": [
+       "Psicocorte",
+       "Derribo",
+       "Brillo Mágico",
+       "Ataque Rápido"
+      ],
+      "habilidad": "Velo pastel",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Hatterene Gigamax",
+      "nivel": 53,
+      "movimientos": [
+       "Psíquico",
+       "Brillo Mágico",
+       "Paz Mental",
+       "Llama Embrujada"
+      ],
+      "habilidad": "Anticipación",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Quinto combate",
+    "detalle": "Tras convertirte en campeón , al visitar el Estadio de Plié es posible enfrentarse a Berto.",
+    "equipo": [
+     {
+      "pokemon": "Mawile",
+      "nivel": 61,
+      "movimientos": [
+       "Carantoña",
+       "Triturar",
+       "Cabeza de Hierro",
+       "Llanto Falso"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Gardevoir",
+      "nivel": 61,
+      "movimientos": [
+       "Brillo Mágico",
+       "Psíquico",
+       "Hoja Mágica",
+       "Premonición"
+      ],
+      "habilidad": "Sincronía",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rapidash de Galar",
+      "nivel": 62,
+      "movimientos": [
+       "Brillo Mágico",
+       "Pisotón",
+       "Psicocorte",
+       "Cuerno Certero"
+      ],
+      "habilidad": "Velo pastel",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Hatterene",
+      "nivel": 63,
+      "movimientos": [
+       "Psíquico",
+       "Brillo Mágico",
+       "Llama Embrujada",
+       "Paz Mental"
+      ],
+      "habilidad": "Anticipación",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Sexto combate",
+    "detalle": "Berto es uno de los participantes en el torneo de campeones. Hatterene tiene la capacidad de Gigamaxizarse .",
+    "equipo": [
+     {
+      "pokemon": "Mawile",
+      "nivel": 61,
+      "movimientos": [
+       "Carantoña",
+       "Triturar",
+       "Cabeza de Hierro",
+       "Llanto Falso"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Gardevoir",
+      "nivel": 61,
+      "movimientos": [
+       "Brillo Mágico",
+       "Psíquico",
+       "Energibola",
+       "Bola Sombra"
+      ],
+      "habilidad": "Sincronía",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rapidash de Galar",
+      "nivel": 62,
+      "movimientos": [
+       "Brillo Mágico",
+       "Taladradora",
+       "Cabezazo Zen",
+       "Cuerno Certero"
+      ],
+      "habilidad": "Velo pastel",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Sylveon",
+      "nivel": 62,
+      "movimientos": [
+       "Pantalla de Luz",
+       "Fuerza Lunar",
+       "Bola Sombra",
+       "Psicocarga"
+      ],
+      "habilidad": "Gran encanto",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Hatterene Gigamax",
+      "nivel": 63,
+      "movimientos": [
+       "Psíquico",
+       "Brillo Mágico",
+       "Pulso Umbrío",
+       "Paz Mental"
+      ],
+      "habilidad": "Anticipación",
+      "objeto": "Ninguno"
+     }
+    ]
+   },
+   {
+    "combate": "Torneo estrellas de",
+    "detalle": "Galar Berto es uno de los personajes que participan en el Torneo Estrellas de Galar , lo podras escoger como compañero teniendo 5 victorias o podría ser uno de tus contrincantes. Hatterene tiene la capacidad de Gigamaxizarse .",
+    "equipo": [
+     {
+      "pokemon": "Mawile",
+      "nivel": 72,
+      "movimientos": [
+       "Carantoña",
+       "Triturar",
+       "Cabeza de Hierro",
+       "Llanto Falso"
+      ],
+      "habilidad": "Intimidación",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Rapidash de Galar",
+      "nivel": 73,
+      "movimientos": [
+       "Brillo Mágico",
+       "Taladradora",
+       "Cabezazo Zen",
+       "Cuerno Certero"
+      ],
+      "habilidad": "Velo pastel",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Hatterene Gigamax",
+      "nivel": 74,
+      "movimientos": [
+       "Psíquico",
+       "Brillo Mágico",
+       "Pulso Umbrío",
+       "Paz Mental"
+      ],
+      "habilidad": "Anticipación",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nombre": "Mary",
+  "nombre_ingles": "Sonia",
+  "quien": "Ayudante de la profesora",
+  "combates": []
+ },
+ {
+  "nombre": "Rose",
+  "nombre_ingles": "Rose",
+  "quien": "Presidente de la Liga",
+  "combates": [
+   {
+    "combate": "Combate en la",
+    "detalle": "Planta Eléctrica Su Copperajah tiene la habilidad de gigamaxizarse .",
+    "equipo": [
+     {
+      "pokemon": "Escavalier",
+      "nivel": 55,
+      "movimientos": [
+       "Cabeza de Hierro",
+       "Danza Espada",
+       "Taladradora",
+       "Megacuerno"
+      ],
+      "habilidad": "Caparazón",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Ferrothorn",
+      "nivel": 55,
+      "movimientos": [
+       "Giro Bola",
+       "Maldición",
+       "Plancha Corporal",
+       "Latigazo"
+      ],
+      "habilidad": "Punta acero",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Perrserker",
+      "nivel": 55,
+      "movimientos": [
+       "Cabeza de Hierro",
+       "Garra Umbría",
+       "Chirrido",
+       "Golpe Mordaza"
+      ],
+      "habilidad": "Garra dura",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Klinklang",
+      "nivel": 56,
+      "movimientos": [
+       "Rueda Doble",
+       "Voltio Cruel",
+       "Buena Baza",
+       "Cambio de Marcha"
+      ],
+      "habilidad": "Menos",
+      "objeto": "Ninguno"
+     },
+     {
+      "pokemon": "Copperajah Gigamax",
+      "nivel": 57,
+      "movimientos": [
+       "Cabeza de Hierro",
+       "Cuerpo Pesado",
+       "Fuerza Equina",
+       "Cabezazo Zen"
+      ],
+      "habilidad": "Potencia bruta",
+      "objeto": "Ninguno"
+     }
+    ]
+   }
+  ]
+ }
+]

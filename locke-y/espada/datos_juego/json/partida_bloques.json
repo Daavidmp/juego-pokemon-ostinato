@@ -1,0 +1,2352 @@
+[
+ {
+  "nombre": "KTeamNames",
+  "clave": "0x1920C1E4",
+  "nota": "Team 1, 2...6 ((10 + terminator)*6 char16 strings)"
+ },
+ {
+  "nombre": "KTeamIndexes",
+  "clave": "0x33F39467",
+  "nota": "Team Indexes for competition"
+ },
+ {
+  "nombre": "KBoxLayout",
+  "clave": "0x19722c89",
+  "nota": "Box Names"
+ },
+ {
+  "nombre": "KBoxWallpapers",
+  "clave": "0x2EB1B190",
+  "nota": "Box Wallpapers"
+ },
+ {
+  "nombre": "KMenuButtons",
+  "clave": "0xB1DDDCA8",
+  "nota": "X Menu Button Order"
+ },
+ {
+  "nombre": "KBox",
+  "clave": "0x0d66012c",
+  "nota": "Box Data"
+ },
+ {
+  "nombre": "KMysteryGift",
+  "clave": "0x112d5141",
+  "nota": "Mystery Gift Data"
+ },
+ {
+  "nombre": "KItem",
+  "clave": "0x1177c2c4",
+  "nota": "Items"
+ },
+ {
+  "nombre": "KCoordinates",
+  "clave": "0x16aaa7fa",
+  "nota": "Coordinates?"
+ },
+ {
+  "nombre": "KMisc",
+  "clave": "0x1b882b09",
+  "nota": "Money"
+ },
+ {
+  "nombre": "KParty",
+  "clave": "0x2985fe5d",
+  "nota": "Party Data"
+ },
+ {
+  "nombre": "KDaycare",
+  "clave": "0x2d6fba6a",
+  "nota": "Daycare slots (2 daycares)"
+ },
+ {
+  "nombre": "KRecord",
+  "clave": "0x37da95a3",
+  "nota": ""
+ },
+ {
+  "nombre": "KZukan",
+  "clave": "0x4716c404",
+  "nota": "ZukanData_Pokemon"
+ },
+ {
+  "nombre": "KZukanR1",
+  "clave": "0x3F936BA9",
+  "nota": "ZukanData_PokemonR1 (Armor)"
+ },
+ {
+  "nombre": "KZukanR2",
+  "clave": "0x3C9366F0",
+  "nota": "ZukanData_PokemonR2 (Crown)"
+ },
+ {
+  "nombre": "KPokedexRecommendation",
+  "clave": "0xC3FB9E77",
+  "nota": "Pokédex recommendations"
+ },
+ {
+  "nombre": "KCurryDex",
+  "clave": "0x6EB72940",
+  "nota": "Curry Dex"
+ },
+ {
+  "nombre": "KTrainerCard",
+  "clave": "0x874da6fa",
+  "nota": "Trainer Card"
+ },
+ {
+  "nombre": "KPlayTime",
+  "clave": "0x8cbbfd90",
+  "nota": "Time Played"
+ },
+ {
+  "nombre": "KRaidSpawnList",
+  "clave": "0x9033eb7b",
+  "nota": "Nest current values (hash, seed, meta)"
+ },
+ {
+  "nombre": "KRaidSpawnListR1",
+  "clave": "0x158DA896",
+  "nota": "Raid Data for DLC1"
+ },
+ {
+  "nombre": "KRaidSpawnListR2",
+  "clave": "0x148DA703",
+  "nota": "Raid Data for DLC2"
+ },
+ {
+  "nombre": "KFused",
+  "clave": "0xc0de5c5f",
+  "nota": "Fused PKM (*3)"
+ },
+ {
+  "nombre": "KFusedCalyrex",
+  "clave": "0xC37F267B",
+  "nota": "Fused Horse"
+ },
+ {
+  "nombre": "KFashionUnlock",
+  "clave": "0xd224f9ac",
+  "nota": "Fashion unlock bool array (owned for (each apparel type) * 0x80, then another array for \"new\")"
+ },
+ {
+  "nombre": "KTitleScreenTeam",
+  "clave": "0xE9BE28BF",
+  "nota": "Title Screen Team details"
+ },
+ {
+  "nombre": "KEnteredHallOfFame",
+  "clave": "0xE2F6E456",
+  "nota": "U64 Unix Timestamp"
+ },
+ {
+  "nombre": "KMyStatus",
+  "clave": "0xf25c070e",
+  "nota": "Trainer Details"
+ },
+ {
+  "nombre": "KFriendLeagueCards",
+  "clave": "0x28e707f5",
+  "nota": "League Cards received from other players"
+ },
+ {
+  "nombre": "KNPCLeagueCards",
+  "clave": "0xb1c26fb0",
+  "nota": "League Cards received from NPCs"
+ },
+ {
+  "nombre": "KNPCLeagueCardsR1",
+  "clave": "0xb868ee77",
+  "nota": "League Cards received from NPCs on The Isle of Armor"
+ },
+ {
+  "nombre": "KNPCLeagueCardsR2",
+  "clave": "0xB968F00A",
+  "nota": "League Cards received from NPCs on The Crown Tundra"
+ },
+ {
+  "nombre": "KTrainer1EndlessRecordData",
+  "clave": "0x79D787CB",
+  "nota": "Trainer 1's Data of Best Endless Dynamax Adventure Record"
+ },
+ {
+  "nombre": "KTrainer2EndlessRecordData",
+  "clave": "0x78D78638",
+  "nota": "Trainer 2's Data of Best Endless Dynamax Adventure Record"
+ },
+ {
+  "nombre": "KTrainer3EndlessRecordData",
+  "clave": "0x7BD78AF1",
+  "nota": "Trainer 3's Data of Best Endless Dynamax Adventure Record"
+ },
+ {
+  "nombre": "KTrainer4EndlessRecordData",
+  "clave": "0x7AD7895E",
+  "nota": "Trainer 4's Data of Best Endless Dynamax Adventure Record"
+ },
+ {
+  "nombre": "KPokeJobStorage",
+  "clave": "0xB25C772B",
+  "nota": "Pokémon storage while they are doing Jobs"
+ },
+ {
+  "nombre": "KTeamLocks",
+  "clave": "0x605EBC30",
+  "nota": "Rental Teams - Objects (Blocks)"
+ },
+ {
+  "nombre": "KRentalTeam1",
+  "clave": "0x149A1DD0",
+  "nota": ""
+ },
+ {
+  "nombre": "KRentalTeam2",
+  "clave": "0x179A2289",
+  "nota": ""
+ },
+ {
+  "nombre": "KRentalTeam3",
+  "clave": "0x169A20F6",
+  "nota": ""
+ },
+ {
+  "nombre": "KRentalTeam4",
+  "clave": "0x199A25AF",
+  "nota": ""
+ },
+ {
+  "nombre": "KRentalTeam5",
+  "clave": "0x189A241C",
+  "nota": "private const uint KRentalTeamUnused = 0x159A1F63; // does not exist"
+ },
+ {
+  "nombre": "KDownloadRules1",
+  "clave": "0xEEF1B186",
+  "nota": ""
+ },
+ {
+  "nombre": "KDownloadRules2",
+  "clave": "0xEFF1B319",
+  "nota": ""
+ },
+ {
+  "nombre": "KDownloadRules3",
+  "clave": "0xF0F1B4AC",
+  "nota": ""
+ },
+ {
+  "nombre": "KDownloadRules4",
+  "clave": "0xF1F1B63F",
+  "nota": ""
+ },
+ {
+  "nombre": "KDownloadRules5",
+  "clave": "0xF2F1B7D2",
+  "nota": ""
+ },
+ {
+  "nombre": "KDownloadRules6",
+  "clave": "0xF3F1B965",
+  "nota": "private const uint KDownloadRulesX = 0xF4F1BAF8; // does not exist"
+ },
+ {
+  "nombre": "KDownloadRulesX",
+  "clave": "0xF5F1BC8B",
+  "nota": "does not exist"
+ },
+ {
+  "nombre": "KDownloadRulesX",
+  "clave": "0xF6F1BE1E",
+  "nota": "does not exist"
+ },
+ {
+  "nombre": "KDownloadRulesX",
+  "clave": "0xF7F1BFB1",
+  "nota": "does not exist"
+ },
+ {
+  "nombre": "KDownloadRulesX",
+  "clave": "0xF8F1C144",
+  "nota": "does not exist"
+ },
+ {
+  "nombre": "KDownloadRulesX",
+  "clave": "0xF9F1C2D7",
+  "nota": "does not exist"
+ },
+ {
+  "nombre": "KDownloadRulesU1",
+  "clave": "0xFAF1C46A",
+  "nota": ""
+ },
+ {
+  "nombre": "KDownloadRulesU2",
+  "clave": "0xFBF1C5FD",
+  "nota": ""
+ },
+ {
+  "nombre": "KOfficialCompetition",
+  "clave": "0xEEE5A3F8",
+  "nota": "Raid DLC Flatbuffer Storage Objects (Blocks)"
+ },
+ {
+  "nombre": "KDropRewards",
+  "clave": "0x680EEB85",
+  "nota": "drop_rewards"
+ },
+ {
+  "nombre": "KDaiEncount",
+  "clave": "0xAD3920F5",
+  "nota": "dai_encount"
+ },
+ {
+  "nombre": "KNormalEncount",
+  "clave": "0xAD9DFA6A",
+  "nota": "normal_encount"
+ },
+ {
+  "nombre": "KBonusRewards",
+  "clave": "0xEFCAE04E",
+  "nota": "bonus_rewards"
+ },
+ {
+  "nombre": "KNormalEncountRigel1",
+  "clave": "0x0E615A8C",
+  "nota": "normal_encount_rigel1"
+ },
+ {
+  "nombre": "KNormalEncountRigel2",
+  "clave": "0x11615F45",
+  "nota": "normal_encount_rigel2"
+ },
+ {
+  "nombre": "KCapturedGalarianArticuno",
+  "clave": "0x4CAB7DA6",
+  "nota": "EF_R2_FURIIZAA_GET"
+ },
+ {
+  "nombre": "KCapturedGalarianZapdos",
+  "clave": "0x284CBECF",
+  "nota": "EF_R2_SANDAA_GET"
+ },
+ {
+  "nombre": "KCapturedGalarianMoltres",
+  "clave": "0xF1E493AA",
+  "nota": "EF_R2_FAIYAA_GET"
+ },
+ {
+  "nombre": "KCapturedRegirock",
+  "clave": "0xEE3F84E6",
+  "nota": "FE_CAPTURE_REGIROCK"
+ },
+ {
+  "nombre": "KCapturedRegice",
+  "clave": "0xDAB3DD3A",
+  "nota": "FE_CAPTURE_REGIICE"
+ },
+ {
+  "nombre": "KCapturedRegisteel",
+  "clave": "0xEE1FD86E",
+  "nota": "FE_CAPTURE_REGISTEEL"
+ },
+ {
+  "nombre": "KCapturedSpiritomb",
+  "clave": "0x11C12005",
+  "nota": "FE_CAPTURE_MIKARUGE"
+ },
+ {
+  "nombre": "KCapturedRegigigas",
+  "clave": "0xC4308A93",
+  "nota": "FE_CAPTURE_REGIGIGASU"
+ },
+ {
+  "nombre": "KDisappearedCobalion",
+  "clave": "0xBB305227",
+  "nota": "z_wr0312_SymbolEncountPokemonGimmickSpawner_WR03_Sanjyuusi"
+ },
+ {
+  "nombre": "KDisappearedTerrakion",
+  "clave": "0x750C83A4",
+  "nota": "z_wr0322_SymbolEncountPokemonGimmickSpawner_WR03_Sanjyuusi"
+ },
+ {
+  "nombre": "KDisappearedVirizion",
+  "clave": "0x1A27DF2C",
+  "nota": "z_wr0304_SymbolEncountPokemonGimmickSpawner_WR03_Sanjyuusi"
+ },
+ {
+  "nombre": "KDisappearedKeldeo",
+  "clave": "0xA097DE31",
+  "nota": "z_wr0321_SymbolEncountPokemonGimmickSpawner_WR03_Sanjyuusi"
+ },
+ {
+  "nombre": "KCapturedRegieleki",
+  "clave": "0x4F4AEC32",
+  "nota": "FE_CAPTURE_REDEN"
+ },
+ {
+  "nombre": "KCapturedRegidrago",
+  "clave": "0x4F30F174",
+  "nota": "FE_CAPTURE_REDRA"
+ },
+ {
+  "nombre": "KCapturedArticuno",
+  "clave": "0xF75E52CF",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedZapdos",
+  "clave": "0xF75E5635",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedMoltres",
+  "clave": "0xF75E511C",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedMewtwo",
+  "clave": "0xF75E4DB6",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedRaikou",
+  "clave": "0xF75E4C03",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedEntei",
+  "clave": "0xF75E4A50",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedSuicune",
+  "clave": "0xF75E4F69",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedLugia",
+  "clave": "0xF75E621A",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedHoOh",
+  "clave": "0xF75E63CD",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedLatias",
+  "clave": "0xF760948B",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedLatios",
+  "clave": "0xF76092D8",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedKyogre",
+  "clave": "0xF760963E",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedGroudon",
+  "clave": "0xF76097F1",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedRayquaza",
+  "clave": "0xF7609B57",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedUxie",
+  "clave": "0xF76099A4",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedMesprit",
+  "clave": "0xF7609D0A",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedAzelf",
+  "clave": "0xF7609EBD",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedDialga",
+  "clave": "0xF76086F3",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedPalkia",
+  "clave": "0xF7608540",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedHeatran",
+  "clave": "0xF7582323",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedGiratina",
+  "clave": "0xF7582170",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedCresselia",
+  "clave": "0xF75824D6",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedTornadus",
+  "clave": "0xF7582689",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedThundurus",
+  "clave": "0xF758283C",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedReshiram",
+  "clave": "0xF7582BA2",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedZekrom",
+  "clave": "0xF7582D55",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedLandorus",
+  "clave": "0xF75829EF",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedKyurem",
+  "clave": "0xF7582F08",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedXerneas",
+  "clave": "0xF75830BB",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedYveltal",
+  "clave": "0xF75B3AF9",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedZygarde",
+  "clave": "0xF75B3946",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedTapuKoko",
+  "clave": "0xF75B3793",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedTapuLele",
+  "clave": "0xF75B35E0",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedTapuBulu",
+  "clave": "0xF75B41C5",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedTapuFini",
+  "clave": "0xF75B4012",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedSolgaleo",
+  "clave": "0xF75B3E5F",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedLunala",
+  "clave": "0xF75B3CAC",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedNihilego",
+  "clave": "0xF75B46DE",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedBuzzwole",
+  "clave": "0xF769AAC6",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedPheromosa",
+  "clave": "0xF769AC79",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedXurkitree",
+  "clave": "0xF769A760",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedCelesteela",
+  "clave": "0xF769B192",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedKartana",
+  "clave": "0xF769A913",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedGuzzlord",
+  "clave": "0xF769B345",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedNecrozma",
+  "clave": "0xF75B4891",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedStakataka",
+  "clave": "0xF769B85E",
+  "nota": ""
+ },
+ {
+  "nombre": "KCapturedBlacephalon",
+  "clave": "0xF769AFDF",
+  "nota": "Gift event flags (bool)"
+ },
+ {
+  "nombre": "KReceivedGiftChoiceBulbasaur",
+  "clave": "0x4F240749",
+  "nota": ""
+ },
+ {
+  "nombre": "KReceivedGiftCharmander",
+  "clave": "0x178159E5",
+  "nota": ""
+ },
+ {
+  "nombre": "KReceivedGiftChoiceSquirtle",
+  "clave": "0x08F829F8",
+  "nota": ""
+ },
+ {
+  "nombre": "KReceivedGiftPikachu",
+  "clave": "0x9D95E9CA",
+  "nota": ""
+ },
+ {
+  "nombre": "KReceivedGiftEevee",
+  "clave": "0x855235FF",
+  "nota": ""
+ },
+ {
+  "nombre": "KReceivedGiftTypeNull",
+  "clave": "0x2AB6CECC",
+  "nota": ""
+ },
+ {
+  "nombre": "KReceivedGiftCosmog",
+  "clave": "0x52F6F77F",
+  "nota": ""
+ },
+ {
+  "nombre": "KReceivedGiftPoipole",
+  "clave": "0x4B3C9063",
+  "nota": ""
+ },
+ {
+  "nombre": "KReceivedGiftToxel",
+  "clave": "0xC41B40F7",
+  "nota": "General purpose event flags (bool)"
+ },
+ {
+  "nombre": "KSecretBoxUnlocked",
+  "clave": "0x32A339E9",
+  "nota": "FSYS_SECRET_BOX"
+ },
+ {
+  "nombre": "KUnlockedYComm",
+  "clave": "0xDE0EEF6F",
+  "nota": "FSYS_LIVE_COMM_OPEN"
+ },
+ {
+  "nombre": "KUnlockedJudge",
+  "clave": "0xD0E267EB",
+  "nota": "FSYS_JUDGE_OPEN"
+ },
+ {
+  "nombre": "KUnlockedWaterModeBike",
+  "clave": "0x7526A53C",
+  "nota": "FSYS_FLAG_NAMINORI_OPEN"
+ },
+ {
+  "nombre": "KUnlockedUBsInMaxLair",
+  "clave": "0xB99A1E28",
+  "nota": "FSYS_CHIKA_UB_OPEN"
+ },
+ {
+  "nombre": "KPlayRecordsPikachu",
+  "clave": "0x1C74460E",
+  "nota": "FSYS_PLAY_LETSGO_PIKACHU"
+ },
+ {
+  "nombre": "KPlayRecordsEevee",
+  "clave": "0xC804E4AF",
+  "nota": "FSYS_PLAY_LETSGO_EEVEE"
+ },
+ {
+  "nombre": "KPlayRecordsQuest",
+  "clave": "0xBF24DDAE",
+  "nota": "FSYS_PLAY_POKEMON_QUEST"
+ },
+ {
+  "nombre": "KDojoHairStylistAvailable",
+  "clave": "0xE02A722C",
+  "nota": ""
+ },
+ {
+  "nombre": "KDojoBrokenRotomiDisappeared",
+  "clave": "0x60E04225",
+  "nota": ""
+ },
+ {
+  "nombre": "KDojoRotomiDisappeared",
+  "clave": "0x82E071A0",
+  "nota": ""
+ },
+ {
+  "nombre": "KDojoTableDisappeared",
+  "clave": "0x3D83DC85",
+  "nota": ""
+ },
+ {
+  "nombre": "KDojoDrinksVendingMachineDisappeared",
+  "clave": "0x209CF1DC",
+  "nota": ""
+ },
+ {
+  "nombre": "KDojoVitaminsVendingMachineDisappeared",
+  "clave": "0x5C3ED669",
+  "nota": ""
+ },
+ {
+  "nombre": "KCanBattleHoney",
+  "clave": "0xC0423F6D",
+  "nota": ""
+ },
+ {
+  "nombre": "KBattledHoneyToday",
+  "clave": "0xDDA3F583",
+  "nota": "Values"
+ },
+ {
+  "nombre": "KCurrentBox",
+  "clave": "0x017C3CBB",
+  "nota": "U32 Box Index"
+ },
+ {
+  "nombre": "KBoxesUnlocked",
+  "clave": "0x71825204",
+  "nota": "U32"
+ },
+ {
+  "nombre": "KGameLanguage",
+  "clave": "0x0BFDEBA1",
+  "nota": "U32 Game Language"
+ },
+ {
+  "nombre": "KRepel",
+  "clave": "0x9ec079da",
+  "nota": "U16 Repel Steps remaining"
+ },
+ {
+  "nombre": "KRotoRally",
+  "clave": "0x38548020",
+  "nota": "U32 Roto Rally Score (99,999 cap)"
+ },
+ {
+  "nombre": "KBattleTowerSinglesVictory",
+  "clave": "0x436CAF2B",
+  "nota": "U32 Singles victories (9,999,999 cap)"
+ },
+ {
+  "nombre": "KBattleTowerDoublesVictory",
+  "clave": "0x0D477836",
+  "nota": "U32 Doubles victories (9,999,999 cap)"
+ },
+ {
+  "nombre": "KBattleTowerSinglesStreak",
+  "clave": "0x6226F5AD",
+  "nota": "U16 Singles Streak (300 cap)"
+ },
+ {
+  "nombre": "KBattleTowerDoublesStreak",
+  "clave": "0x5F74FCEE",
+  "nota": "U16 Doubles Streak (300 cap)"
+ },
+ {
+  "nombre": "KStarterChoice",
+  "clave": "0x3677602D",
+  "nota": "U32 Grookey=0, Scorbunny=1, Sobble=2"
+ },
+ {
+  "nombre": "KDiggingDuoStreakSkill",
+  "clave": "0xA0F49CFB",
+  "nota": "U32"
+ },
+ {
+  "nombre": "KDiggingDuoStreakStamina",
+  "clave": "0x066F38F5",
+  "nota": "U32"
+ },
+ {
+  "nombre": "KBirthMonth",
+  "clave": "0x0D987D50",
+  "nota": "U32"
+ },
+ {
+  "nombre": "KBirthDay",
+  "clave": "0x355C8314",
+  "nota": "U32"
+ },
+ {
+  "nombre": "KCurrentDexEntry",
+  "clave": "0x62743428",
+  "nota": "U16 Species ID of last Pokédex entry viewed in Galar Dex"
+ },
+ {
+  "nombre": "KCurrentDexEntryR1",
+  "clave": "0x789FF72D",
+  "nota": "U16 Species ID of last Pokédex entry viewed in Armor Dex"
+ },
+ {
+  "nombre": "KCurrentDexEntryR2",
+  "clave": "0x759FF274",
+  "nota": "U16 Species ID of last Pokédex entry viewed in Crown Dex"
+ },
+ {
+  "nombre": "KCurrentDex",
+  "clave": "0x9CF58395",
+  "nota": "U32 Galar=0, Armor=1, Crown=2"
+ },
+ {
+  "nombre": "KVolumeBackgroundMusic",
+  "clave": "0xF8154AC9",
+  "nota": "U32 0-10"
+ },
+ {
+  "nombre": "KVolumeSoundEffects",
+  "clave": "0x62F05895",
+  "nota": "U32 0-10"
+ },
+ {
+  "nombre": "KVolumePokemonCries",
+  "clave": "0x1D482A63",
+  "nota": "U32 0-10"
+ },
+ {
+  "nombre": "KRecordCramorantRobo",
+  "clave": "0xB9C0ECFC",
+  "nota": "cormorant_robo (Cram-o-matic uses)"
+ },
+ {
+  "nombre": "KRecordBattleVersion",
+  "clave": "0x7A9EF7D9",
+  "nota": "battle_rom_mark (Past-gen Pokémon reset for battling in Ranked)"
+ },
+ {
+  "nombre": "KRecordSparringTypesCleared",
+  "clave": "0xBB1DE8EF",
+  "nota": "Number of Types cleared in Restricted Sparring"
+ },
+ {
+  "nombre": "KOptionTextSpeed",
+  "clave": "0x92EB0306",
+  "nota": "U32 TextSpeedOption"
+ },
+ {
+  "nombre": "KOptionBattleEffects",
+  "clave": "0xCCC153CD",
+  "nota": "U32 OptOut (Show effects by default)"
+ },
+ {
+  "nombre": "KOptionBattleStyle",
+  "clave": "0x765468C3",
+  "nota": "U32 OptOut (Allow Switch by default)"
+ },
+ {
+  "nombre": "KOptionSendToBoxes",
+  "clave": "0xB1C7C436",
+  "nota": "U32 OptIn"
+ },
+ {
+  "nombre": "KOptionGiveNicknames",
+  "clave": "0x26A1BEDE",
+  "nota": "U32 OptOut"
+ },
+ {
+  "nombre": "KOptionUseGyroscope",
+  "clave": "0x79C56A5C",
+  "nota": "U32 OptOut"
+ },
+ {
+  "nombre": "KOptionCameraVertical",
+  "clave": "0x2846B7DB",
+  "nota": "U32 OptOut Invert=1"
+ },
+ {
+  "nombre": "KOptionCameraHorizontal",
+  "clave": "0x7D249649",
+  "nota": "U32 OptOut Invert=1"
+ },
+ {
+  "nombre": "KOptionCasualControls",
+  "clave": "0x3B23B1E2",
+  "nota": "U32 OptOut Casual=0"
+ },
+ {
+  "nombre": "KOptionAutoSave",
+  "clave": "0xB027F396",
+  "nota": "U32 OptOut AutoSave=0"
+ },
+ {
+  "nombre": "KOptionShowNicknames",
+  "clave": "0xCA8A8CEE",
+  "nota": "U32 OptOut Show=0"
+ },
+ {
+  "nombre": "KOptionShowMoves",
+  "clave": "0x9C781AE2",
+  "nota": "U32 OptOut Show=0"
+ },
+ {
+  "nombre": "KDiggingPaWattStreak",
+  "clave": "0x68BBA8B1",
+  "nota": "U32 Most Watts dug up by the Digging Pa"
+ },
+ {
+  "nombre": "KAlolanDiglettFound",
+  "clave": "0x4AEA5A7E",
+  "nota": "U32 Amount of Alolan Diglett found on Isle of Armor"
+ },
+ {
+  "nombre": "KBikeBoostChargeSteps",
+  "clave": "0x57F29628",
+  "nota": "U32 Current step counter, fully charged when this value matches KBikeBoostChargeLimit"
+ },
+ {
+  "nombre": "KBikeBoostChargeLimit",
+  "clave": "0xF64719D9",
+  "nota": "U32 Steps to charge bike boost, starts at 128 -> 64 when fully upgraded"
+ },
+ {
+  "nombre": "KEggHatchCycleSteps",
+  "clave": "0x6C99F9A0",
+  "nota": "U16 Current step counter for an egg cycle, 0-127"
+ },
+ {
+  "nombre": "KFriendshipWalkSteps",
+  "clave": "0xE2798DDE",
+  "nota": "U8 Current step counter for party to gain friendship, 0-127"
+ },
+ {
+  "nombre": "KDojoWattDonationProgress",
+  "clave": "0x0CBEB855",
+  "nota": "U32 Progress of Watt Donations 0-15; 15=Completed"
+ },
+ {
+  "nombre": "KDojoWattDonationTotal",
+  "clave": "0xC7161487",
+  "nota": "U32 Amount of Watts donated to Master Dojo"
+ },
+ {
+  "nombre": "KStorySoniaCTQuestStatus",
+  "clave": "0x4DBB9B79",
+  "nota": "U32 Swords of Justice Quest status. Values are 0=Can't Start, 10=Can Start, 20=Camera Highlights Cobalion Footprints, 30=In Progress"
+ },
+ {
+  "nombre": "KStorySoniaCTQuestProgress",
+  "clave": "0xCB135C68",
+  "nota": "U32 Swords of Justice Quest progress. Values are from 0=0 Reported, 1=1 Reported, 2=2 Reported, 4=3 Reported, 7=Keldeo Caught, 8=Keldeo Reported; 8=Completed"
+ },
+ {
+  "nombre": "KStorySoniaCTQuestCobalionProgress",
+  "clave": "0xC35F6291",
+  "nota": "U32 Sword of Justice Cobalion progress. Values are 0=Footprints Unreported, 1=Location Revealed, 2=Caught, 3=Capture Reported"
+ },
+ {
+  "nombre": "KStorySoniaCTQuestTerrakionProgress",
+  "clave": "0x03C69A96",
+  "nota": "U32 Sword of Justice Terrakion progress. Values are 0=Footprints Unreported, 1=Location Revealed, 2=Caught, 3=Capture Reported"
+ },
+ {
+  "nombre": "KStorySoniaCTQuestVirizionProgress",
+  "clave": "0xB98F962B",
+  "nota": "U32 Sword of Justice Virizion progress. Values are 0=Footprints Unreported, 1=Location Revealed, 2=Caught, 3=Capture Reported"
+ },
+ {
+  "nombre": "KStorySoniaCTQuestKeldeoProgress",
+  "clave": "0x9A39C8FC",
+  "nota": "U32 Sword of Justice Keldeo progress. Values are 0=Have To Camp, 2=Appeared, 3=Caught"
+ },
+ {
+  "nombre": "KSparringStreakNormal",
+  "clave": "0xDB5E16CB",
+  "nota": "U32 Best Normal-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot1Species",
+  "clave": "0x7BF09DD3",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot2Species",
+  "clave": "0x7AF09C40",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot3Species",
+  "clave": "0x7DF0A0F9",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot1Gender",
+  "clave": "0xF8FB2876",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot2Gender",
+  "clave": "0xF9FB2A09",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot3Gender",
+  "clave": "0xF6FB2550",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot1Form",
+  "clave": "0xE5181ED2",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot2Form",
+  "clave": "0xE6182065",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot3Form",
+  "clave": "0xE3181BAC",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot1EC",
+  "clave": "0xE95199D1",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot2EC",
+  "clave": "0xE851983E",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringNormalPartySlot3EC",
+  "clave": "0xE75196AB",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakFire",
+  "clave": "0xD25E08A0",
+  "nota": "U32 Best Fire-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringFirePartySlot1Species",
+  "clave": "0x455C523A",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot2Species",
+  "clave": "0x465C53CD",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot3Species",
+  "clave": "0x435C4F14",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot1Gender",
+  "clave": "0x4E5271EF",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot2Gender",
+  "clave": "0x4D52705C",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot3Gender",
+  "clave": "0x50527515",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot1Form",
+  "clave": "0x41E9A3FB",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot2Form",
+  "clave": "0x40E9A268",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot3Form",
+  "clave": "0x43E9A721",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot1EC",
+  "clave": "0x1F637658",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot2EC",
+  "clave": "0x206377EB",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFirePartySlot3EC",
+  "clave": "0x2163797E",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakWater",
+  "clave": "0xD55BCEC2",
+  "nota": "U32 Best Water-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot1Species",
+  "clave": "0x30396510",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot2Species",
+  "clave": "0x313966A3",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot3Species",
+  "clave": "0x32396836",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot1Gender",
+  "clave": "0xC3264459",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot2Gender",
+  "clave": "0xC22642C6",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot3Gender",
+  "clave": "0xC1264133",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot1Form",
+  "clave": "0x9AB09895",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot2Form",
+  "clave": "0x99B09702",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot3Form",
+  "clave": "0x98B0956F",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot1EC",
+  "clave": "0x1DE9496E",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot2EC",
+  "clave": "0x1EE94B01",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringWaterPartySlot3EC",
+  "clave": "0x1BE94648",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakElectric",
+  "clave": "0xD35BCB9C",
+  "nota": "U32 Best Electric-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot1Species",
+  "clave": "0x1E5FB12E",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot2Species",
+  "clave": "0x1F5FB2C1",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot3Species",
+  "clave": "0x1C5FAE08",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot1Gender",
+  "clave": "0x3DF2EAF7",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot2Gender",
+  "clave": "0x3CF2E964",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot3Gender",
+  "clave": "0x3FF2EE1D",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot1Form",
+  "clave": "0xE74A9573",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot2Form",
+  "clave": "0xE64A93E0",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot3Form",
+  "clave": "0xE94A9899",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot1EC",
+  "clave": "0x2FC2FD50",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot2EC",
+  "clave": "0x30C2FEE3",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringElectricPartySlot3EC",
+  "clave": "0x31C30076",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakGrass",
+  "clave": "0xD65BD055",
+  "nota": "U32 Best Grass-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot1Species",
+  "clave": "0x70973021",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot2Species",
+  "clave": "0x6F972E8E",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot3Species",
+  "clave": "0x6E972CFB",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot1Gender",
+  "clave": "0x2454C888",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot2Gender",
+  "clave": "0x2554CA1B",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot3Gender",
+  "clave": "0x2654CBAE",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot1Form",
+  "clave": "0xB3FF0924",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot2Form",
+  "clave": "0xB4FF0AB7",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot3Form",
+  "clave": "0xB5FF0C4A",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot1EC",
+  "clave": "0x044B26FF",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot2EC",
+  "clave": "0x034B256C",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGrassPartySlot3EC",
+  "clave": "0x064B2A25",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakIce",
+  "clave": "0xD15BC876",
+  "nota": "U32 Best Ice-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringIcePartySlot1Species",
+  "clave": "0x892112D4",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot2Species",
+  "clave": "0x8A211467",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot3Species",
+  "clave": "0x8B2115FA",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot1Gender",
+  "clave": "0x355AA71D",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot2Gender",
+  "clave": "0x345AA58A",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot3Gender",
+  "clave": "0x335AA3F7",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot1Form",
+  "clave": "0xE1C853B1",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot2Form",
+  "clave": "0xE0C8521E",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot3Form",
+  "clave": "0xDFC8508B",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot1EC",
+  "clave": "0xEFCE9172",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot2EC",
+  "clave": "0xF0CE9305",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringIcePartySlot3EC",
+  "clave": "0xEDCE8E4C",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakFighting",
+  "clave": "0xDA5E1538",
+  "nota": "U32 Best Fighting-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot1Species",
+  "clave": "0x153FD7E2",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot2Species",
+  "clave": "0x163FD975",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot3Species",
+  "clave": "0x133FD4BC",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot1Gender",
+  "clave": "0x7E6EEC47",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot2Gender",
+  "clave": "0x7D6EEAB4",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot3Gender",
+  "clave": "0x806EEF6D",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot1Form",
+  "clave": "0x1EC26C83",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot2Form",
+  "clave": "0x1DC26AF0",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot3Form",
+  "clave": "0x20C26FA9",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot1EC",
+  "clave": "0x62A0A180",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot2EC",
+  "clave": "0x63A0A313",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFightingPartySlot3EC",
+  "clave": "0x64A0A4A6",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakPoison",
+  "clave": "0xDC5E185E",
+  "nota": "U32 Best Poison-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot1Species",
+  "clave": "0x3BFF8084",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot2Species",
+  "clave": "0x3CFF8217",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot3Species",
+  "clave": "0x3DFF83AA",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot1Gender",
+  "clave": "0x11850B29",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot2Gender",
+  "clave": "0x10850996",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot3Gender",
+  "clave": "0x0F850803",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot1Form",
+  "clave": "0xD0EB3B25",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot2Form",
+  "clave": "0xCFEB3992",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot3Form",
+  "clave": "0xCEEB37FF",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot1EC",
+  "clave": "0x171AE45E",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot2EC",
+  "clave": "0x181AE5F1",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPoisonPartySlot3EC",
+  "clave": "0x151AE138",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakGround",
+  "clave": "0xDF5E1D17",
+  "nota": "U32 Best Ground-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot1Species",
+  "clave": "0x29BC6D6F",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot2Species",
+  "clave": "0x28BC6BDC",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot3Species",
+  "clave": "0x2BBC7095",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot1Gender",
+  "clave": "0x69F256BA",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot2Gender",
+  "clave": "0x6AF2584D",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot3Gender",
+  "clave": "0x67F25394",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot1Form",
+  "clave": "0x2C7F8BCE",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot2Form",
+  "clave": "0x2D7F8D61",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot3Form",
+  "clave": "0x2A7F88A8",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot1EC",
+  "clave": "0xBA495F35",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot2EC",
+  "clave": "0xB9495DA2",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGroundPartySlot3EC",
+  "clave": "0xB8495C0F",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakFlying",
+  "clave": "0xDD5E19F1",
+  "nota": "U32 Best Flying-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot1Species",
+  "clave": "0xA17311F5",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot2Species",
+  "clave": "0xA0731062",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot3Species",
+  "clave": "0x9F730ECF",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot1Gender",
+  "clave": "0x2B232D98",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot2Gender",
+  "clave": "0x2C232F2B",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot3Gender",
+  "clave": "0x2D2330BE",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot1Form",
+  "clave": "0x23E747F4",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot2Form",
+  "clave": "0x24E74987",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot3Form",
+  "clave": "0x25E74B1A",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot1EC",
+  "clave": "0x4292BAAF",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot2EC",
+  "clave": "0x4192B91C",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFlyingPartySlot3EC",
+  "clave": "0x4492BDD5",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakPsychic",
+  "clave": "0xD45BCD2F",
+  "nota": "U32 Best Psychic-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot1Species",
+  "clave": "0x04C18EBF",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot2Species",
+  "clave": "0x03C18D2C",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot3Species",
+  "clave": "0x06C191E5",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot1Gender",
+  "clave": "0x70EEC566",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot2Gender",
+  "clave": "0x71EEC6F9",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot3Gender",
+  "clave": "0x6EEEC240",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot1Form",
+  "clave": "0x81D70402",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot2Form",
+  "clave": "0x82D70595",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot3Form",
+  "clave": "0x7FD700DC",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot1EC",
+  "clave": "0x896D7D61",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot2EC",
+  "clave": "0x886D7BCE",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringPsychicPartySlot3EC",
+  "clave": "0x876D7A3B",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakBug",
+  "clave": "0xE15E203D",
+  "nota": "U32 Best Bug-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringBugPartySlot1Species",
+  "clave": "0xE9C80191",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot2Species",
+  "clave": "0xE8C7FFFE",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot3Species",
+  "clave": "0xE7C7FE6B",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot1Gender",
+  "clave": "0xFC1AF2FC",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot2Gender",
+  "clave": "0xFD1AF48F",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot3Gender",
+  "clave": "0xFE1AF622",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot1Form",
+  "clave": "0x32EF5030",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot2Form",
+  "clave": "0x33EF51C3",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot3Form",
+  "clave": "0x34EF5356",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot1EC",
+  "clave": "0x7B7A3613",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot2EC",
+  "clave": "0x7A7A3480",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringBugPartySlot3EC",
+  "clave": "0x7D7A3939",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakRock",
+  "clave": "0xDE5E1B84",
+  "nota": "U32 Best Rock-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringRockPartySlot1Species",
+  "clave": "0xFE44971E",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot2Species",
+  "clave": "0xFF4498B1",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot3Species",
+  "clave": "0xFC4493F8",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot1Gender",
+  "clave": "0x96A7618B",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot2Gender",
+  "clave": "0x95A75FF8",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot3Gender",
+  "clave": "0x98A764B1",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot1Form",
+  "clave": "0x92E09FDF",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot2Form",
+  "clave": "0x91E09E4C",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot3Form",
+  "clave": "0x94E0A305",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot1EC",
+  "clave": "0x54D5CDC4",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot2EC",
+  "clave": "0x55D5CF57",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringRockPartySlot3EC",
+  "clave": "0x56D5D0EA",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakGhost",
+  "clave": "0xE05E1EAA",
+  "nota": "U32 Best Ghost-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot1Species",
+  "clave": "0x63170940",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot2Species",
+  "clave": "0x64170AD3",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot3Species",
+  "clave": "0x65170C66",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot1Gender",
+  "clave": "0xBC29D5AD",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot2Gender",
+  "clave": "0xBB29D41A",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot3Gender",
+  "clave": "0xBA29D287",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot1Form",
+  "clave": "0xFEB64141",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot2Form",
+  "clave": "0xFDB63FAE",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot3Form",
+  "clave": "0xFCB63E1B",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot1EC",
+  "clave": "0x14C97022",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot2EC",
+  "clave": "0x15C971B5",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringGhostPartySlot3EC",
+  "clave": "0x12C96CFC",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakDragon",
+  "clave": "0xD25BCA09",
+  "nota": "U32 Best Dragon-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot1Species",
+  "clave": "0xC18E2C05",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot2Species",
+  "clave": "0xC08E2A72",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot3Species",
+  "clave": "0xBF8E28DF",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot1Gender",
+  "clave": "0xAEF960AC",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot2Gender",
+  "clave": "0xAFF9623F",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot3Gender",
+  "clave": "0xB0F963D2",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot1Form",
+  "clave": "0x5C548FE0",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot2Form",
+  "clave": "0x5D549173",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot3Form",
+  "clave": "0x5E549306",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot1EC",
+  "clave": "0x1B9619A3",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot2EC",
+  "clave": "0x1A961810",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDragonPartySlot3EC",
+  "clave": "0x1D961CC9",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakDark",
+  "clave": "0xCF5BC550",
+  "nota": "U32 Best Dark-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot1Species",
+  "clave": "0xD6F84432",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot2Species",
+  "clave": "0xD7F845C5",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot3Species",
+  "clave": "0xD4F8410C",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot1Gender",
+  "clave": "0x768C477B",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot2Gender",
+  "clave": "0x758C45E8",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot3Gender",
+  "clave": "0x788C4AA1",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot1Form",
+  "clave": "0x2F9F850F",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot2Form",
+  "clave": "0x2E9F837C",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot3Form",
+  "clave": "0x319F8835",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot1EC",
+  "clave": "0xA1F76014",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot2EC",
+  "clave": "0xA2F761A7",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringDarkPartySlot3EC",
+  "clave": "0xA3F7633A",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakSteel",
+  "clave": "0xD35E0A33",
+  "nota": "U32 Best Steel-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot1Species",
+  "clave": "0x72115D0B",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot2Species",
+  "clave": "0x71115B78",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot3Species",
+  "clave": "0x74116031",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot1Gender",
+  "clave": "0x22DA9B9E",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot2Gender",
+  "clave": "0x23DA9D31",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot3Gender",
+  "clave": "0x20DA9878",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot1Form",
+  "clave": "0x1534992A",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot2Form",
+  "clave": "0x16349ABD",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot3Form",
+  "clave": "0x13349604",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot1EC",
+  "clave": "0x05C553E9",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot2EC",
+  "clave": "0x04C55256",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringSteelPartySlot3EC",
+  "clave": "0x03C550C3",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringStreakFairy",
+  "clave": "0xD05BC6E3",
+  "nota": "U32 Best Fairy-Type Restricted Sparring Streak"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot1Species",
+  "clave": "0x02BFCC63",
+  "nota": "U16 Species ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot2Species",
+  "clave": "0x01BFCAD0",
+  "nota": "U16 Species ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot3Species",
+  "clave": "0x04BFCF89",
+  "nota": "U16 Species ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot1Gender",
+  "clave": "0x49D73CAA",
+  "nota": "U32 Gender ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot2Gender",
+  "clave": "0x4AD73E3D",
+  "nota": "U32 Gender ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot3Gender",
+  "clave": "0x47D73984",
+  "nota": "U32 Gender ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot1Form",
+  "clave": "0x77442151",
+  "nota": "U32 Form ID of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot2Form",
+  "clave": "0x76441FBE",
+  "nota": "U32 Form ID of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot3Form",
+  "clave": "0x74441C98",
+  "nota": "U32 Form ID of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot1EC",
+  "clave": "0xC117C445",
+  "nota": "U32 Encryption Constant of 1st PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot2EC",
+  "clave": "0xC017C2B2",
+  "nota": "U32 Encryption Constant of 2nd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot3EC",
+  "clave": "0xBF17C11F",
+  "nota": "U32 Encryption Constant of 3rd PKM used in party"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot1Sweet",
+  "clave": "0xB14624FF",
+  "nota": "U32 Alcremie Sweet ID if 1st PKM used in party, otherwise -1"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot2Sweet",
+  "clave": "0xB046236C",
+  "nota": "U32 Alcremie Sweet ID if 2nd PKM used in party, otherwise -1"
+ },
+ {
+  "nombre": "KSparringFairyPartySlot3Sweet",
+  "clave": "0xB3462825",
+  "nota": "U32 Alcremie Sweet ID if 3rd PKM used in party, otherwise -1"
+ },
+ {
+  "nombre": "KRegielekiOrRegidragoPattern",
+  "clave": "0xCF90B39A",
+  "nota": "U32 Chosen Pattern for Split-Decision Ruins (0 = not chosen, 1 = electric, 2 = dragon)"
+ },
+ {
+  "nombre": "KFootprintPercentageCobalion",
+  "clave": "0x4D50B655",
+  "nota": "U32 Footprints of Cobalion collected on Crown Tundra; values go from 0-100"
+ },
+ {
+  "nombre": "KFootprintPercentageTerrakion",
+  "clave": "0x771E4C88",
+  "nota": "U32 Footprints of Terrakion collected on Crown Tundra; values from 0-100"
+ },
+ {
+  "nombre": "KFootprintPercentageVirizion",
+  "clave": "0xAD67A297",
+  "nota": "U32 Footprints of Virizion collected on Crown Tundra; values go from 0-100"
+ },
+ {
+  "nombre": "KPlayersInteractedOnline",
+  "clave": "0x31A13425",
+  "nota": "U32 Number of Players interacted with online"
+ },
+ {
+  "nombre": "KMaxLairSpeciesID1Noted",
+  "clave": "0x6F669A35",
+  "nota": "U32 Max Lair Species 1 Noted"
+ },
+ {
+  "nombre": "KMaxLairSpeciesID2Noted",
+  "clave": "0x6F66951C",
+  "nota": "U32 Max Lair Species 2 Noted"
+ },
+ {
+  "nombre": "KMaxLairSpeciesID3Noted",
+  "clave": "0x6F6696CF",
+  "nota": "U32 Max Lair Species 3 Noted"
+ },
+ {
+  "nombre": "KMaxLairEndlessStreak",
+  "clave": "0x7F4B4B10",
+  "nota": "U32 Endless Dynamax Adventure Best Streak"
+ },
+ {
+  "nombre": "KMaxLairDisconnectStreak",
+  "clave": "0x8EAEB8FF",
+  "nota": "U32 Value of 3 will have you pay a Dynite Ore fee upon entry"
+ },
+ {
+  "nombre": "KMaxLairPeoniaSpeciesHint",
+  "clave": "0xF26B9151",
+  "nota": "U32 Species ID for Peonia to hint"
+ },
+ {
+  "nombre": "KMaxLairRentalChoiceSeed",
+  "clave": "0x0D74AA40",
+  "nota": "U64 seed used to pick Dynamax Adventure rental and encounter templates"
+ },
+ {
+  "nombre": "KGSTVictoriesTotal",
+  "clave": "0x9D6727F6",
+  "nota": "U32 Total Galarian Star Tournament victories"
+ },
+ {
+  "nombre": "KGSTVictoriesAvery",
+  "clave": "0x3934BEC0",
+  "nota": "U32 Galarian Star Tournament victories with Avery"
+ },
+ {
+  "nombre": "KGSTVictoriesKlara",
+  "clave": "0xE9131991",
+  "nota": "U32 Galarian Star Tournament victories with Klara"
+ },
+ {
+  "nombre": "KGSTVictoriesMustard",
+  "clave": "0x7742B542",
+  "nota": "U32 Galarian Star Tournament victories with Mustard"
+ },
+ {
+  "nombre": "KGSTVictoriesPeony",
+  "clave": "0x9A535FA0",
+  "nota": "U32 Galarian Star Tournament victories with Peony"
+ },
+ {
+  "nombre": "KGSTVictoriesLeon",
+  "clave": "0xFEE68CE1",
+  "nota": "U32 Galarian Star Tournament victories with Leon"
+ },
+ {
+  "nombre": "KGSTVictoriesBede",
+  "clave": "0x2D0520CD",
+  "nota": "U32 Galarian Star Tournament victories with Bede"
+ },
+ {
+  "nombre": "KGSTVictoriesMarnie",
+  "clave": "0xFB5133BC",
+  "nota": "U32 Galarian Star Tournament victories with Marnie"
+ },
+ {
+  "nombre": "KGSTVictoriesMilo",
+  "clave": "0x24B9E3CC",
+  "nota": "U32 Galarian Star Tournament victories with Milo"
+ },
+ {
+  "nombre": "KGSTVictoriesNessa",
+  "clave": "0xB19386DE",
+  "nota": "U32 Galarian Star Tournament victories with Nessa"
+ },
+ {
+  "nombre": "KGSTVictoriesKabu",
+  "clave": "0x3576EE34",
+  "nota": "U32 Galarian Star Tournament victories with Kabu"
+ },
+ {
+  "nombre": "KGSTVictoriesPiers",
+  "clave": "0xB95B1BB9",
+  "nota": "U32 Galarian Star Tournament victories with Piers"
+ },
+ {
+  "nombre": "KGSTVictoriesRaihan",
+  "clave": "0x343E6FC1",
+  "nota": "U32 Galarian Star Tournament victories with Raihan"
+ },
+ {
+  "nombre": "KGSTVictoriesBea",
+  "clave": "0x6371183B",
+  "nota": "U32 Galarian Star Tournament victories with Bea"
+ },
+ {
+  "nombre": "KGSTVictoriesGordie",
+  "clave": "0xA2C094C7",
+  "nota": "U32 Galarian Star Tournament victories with Gordie"
+ },
+ {
+  "nombre": "KGSTVictoriesAllister",
+  "clave": "0x9E32AE34",
+  "nota": "U32 Galarian Star Tournament victories with Allister"
+ },
+ {
+  "nombre": "KGSTVictoriesMelony",
+  "clave": "0x06C0FBC8",
+  "nota": "U32 Galarian Star Tournament victories with Melony"
+ },
+ {
+  "nombre": "KGSTVictoriesSordward",
+  "clave": "0xE3ED8F16",
+  "nota": "U32 Galarian Star Tournament victories with Sordward"
+ },
+ {
+  "nombre": "KGSTVictoriesShielbert",
+  "clave": "0xC0D49E2D",
+  "nota": "U32 Galarian Star Tournament victories with Shielbert"
+ },
+ {
+  "nombre": "KGSTVictoriesHop",
+  "clave": "0xEB07C276",
+  "nota": "U32 Galarian Star Tournament victories with Hop"
+ },
+ {
+  "nombre": "KGSTVictoriesOpal",
+  "clave": "0xDBE374D7",
+  "nota": "U32 Galarian Star Tournament victories with Opal"
+ }
+]

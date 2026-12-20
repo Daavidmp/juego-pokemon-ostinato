@@ -877,3 +877,6 @@ Hechas con Gemini Nano Banana 2 editando SIEMPRE la misma base (no generando de 
   (se pierden game_dirs y el mando). Por Bluetooth el GUID cambia (el bus no es 0003): habría que sacarlo otra vez
   con SDL3.dll (SDL_GetJoystickGUIDForID).
 - Alt+Q en Espada (ryujinx.encajar): como el lanzador de Citra; la capa se esconde por su proceso (comun.vivo['ryu_capa']).
+  (e) 2026-12-20: espada/datos_juego/ESPADA_DATOS.md + json/ = todos los datos de Espada (Pokémon, movimientos, encuentros,
+      líderes con su level cap real, estructura de la partida) para el randomizador y el vial SIN tener el juego. Salen de
+      PKHeX/PokeAPI/WikiDex (copiados en la carpeta), no de nuestro .xci. Se rehace con `python espada/datos_juego/extraer.py`.

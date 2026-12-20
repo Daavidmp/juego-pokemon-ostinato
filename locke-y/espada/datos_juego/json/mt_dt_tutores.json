@@ -1,0 +1,1027 @@
+{
+ "mt": [
+  {
+   "mt": "MT00",
+   "mov": "Megapuño",
+   "mov_id": 5
+  },
+  {
+   "mt": "MT01",
+   "mov": "Megapatada",
+   "mov_id": 25
+  },
+  {
+   "mt": "MT02",
+   "mov": "Día de Pago",
+   "mov_id": 6
+  },
+  {
+   "mt": "MT03",
+   "mov": "Puño Fuego",
+   "mov_id": 7
+  },
+  {
+   "mt": "MT04",
+   "mov": "Puño Hielo",
+   "mov_id": 8
+  },
+  {
+   "mt": "MT05",
+   "mov": "Puño Trueno",
+   "mov_id": 9
+  },
+  {
+   "mt": "MT06",
+   "mov": "Vuelo",
+   "mov_id": 19
+  },
+  {
+   "mt": "MT07",
+   "mov": "Pin Misil",
+   "mov_id": 42
+  },
+  {
+   "mt": "MT08",
+   "mov": "Hiperrayo",
+   "mov_id": 63
+  },
+  {
+   "mt": "MT09",
+   "mov": "Gigaimpacto",
+   "mov_id": 416
+  },
+  {
+   "mt": "MT10",
+   "mov": "Hoja Mágica",
+   "mov_id": 345
+  },
+  {
+   "mt": "MT11",
+   "mov": "Rayo Solar",
+   "mov_id": 76
+  },
+  {
+   "mt": "MT12",
+   "mov": "Cuchilla Solar",
+   "mov_id": 669
+  },
+  {
+   "mt": "MT13",
+   "mov": "Giro Fuego",
+   "mov_id": 83
+  },
+  {
+   "mt": "MT14",
+   "mov": "Onda Trueno",
+   "mov_id": 86
+  },
+  {
+   "mt": "MT15",
+   "mov": "Excavar",
+   "mov_id": 91
+  },
+  {
+   "mt": "MT16",
+   "mov": "Chirrido",
+   "mov_id": 103
+  },
+  {
+   "mt": "MT17",
+   "mov": "Pantalla de Luz",
+   "mov_id": 113
+  },
+  {
+   "mt": "MT18",
+   "mov": "Reflejo",
+   "mov_id": 115
+  },
+  {
+   "mt": "MT19",
+   "mov": "Velo Sagrado",
+   "mov_id": 219
+  },
+  {
+   "mt": "MT20",
+   "mov": "Autodestrucción",
+   "mov_id": 120
+  },
+  {
+   "mt": "MT21",
+   "mov": "Descanso",
+   "mov_id": 156
+  },
+  {
+   "mt": "MT22",
+   "mov": "Avalancha",
+   "mov_id": 157
+  },
+  {
+   "mt": "MT23",
+   "mov": "Ladrón",
+   "mov_id": 168
+  },
+  {
+   "mt": "MT24",
+   "mov": "Ronquido",
+   "mov_id": 173
+  },
+  {
+   "mt": "MT25",
+   "mov": "Protección",
+   "mov_id": 182
+  },
+  {
+   "mt": "MT26",
+   "mov": "Cara Susto",
+   "mov_id": 184
+  },
+  {
+   "mt": "MT27",
+   "mov": "Viento Hielo",
+   "mov_id": 196
+  },
+  {
+   "mt": "MT28",
+   "mov": "Gigadrenado",
+   "mov_id": 202
+  },
+  {
+   "mt": "MT29",
+   "mov": "Encanto",
+   "mov_id": 204
+  },
+  {
+   "mt": "MT30",
+   "mov": "Ala de Acero",
+   "mov_id": 211
+  },
+  {
+   "mt": "MT31",
+   "mov": "Atracción",
+   "mov_id": 213
+  },
+  {
+   "mt": "MT32",
+   "mov": "Tormenta Arena",
+   "mov_id": 201
+  },
+  {
+   "mt": "MT33",
+   "mov": "Danza Lluvia",
+   "mov_id": 240
+  },
+  {
+   "mt": "MT34",
+   "mov": "Día Soleado",
+   "mov_id": 241
+  },
+  {
+   "mt": "MT35",
+   "mov": "Granizo",
+   "mov_id": 258
+  },
+  {
+   "mt": "MT36",
+   "mov": "Torbellino",
+   "mov_id": 250
+  },
+  {
+   "mt": "MT37",
+   "mov": "Paliza",
+   "mov_id": 251
+  },
+  {
+   "mt": "MT38",
+   "mov": "Fuego Fatuo",
+   "mov_id": 261
+  },
+  {
+   "mt": "MT39",
+   "mov": "Imagen",
+   "mov_id": 263
+  },
+  {
+   "mt": "MT40",
+   "mov": "Meteoros",
+   "mov_id": 129
+  },
+  {
+   "mt": "MT41",
+   "mov": "Refuerzo",
+   "mov_id": 270
+  },
+  {
+   "mt": "MT42",
+   "mov": "Desquite",
+   "mov_id": 279
+  },
+  {
+   "mt": "MT43",
+   "mov": "Demolición",
+   "mov_id": 280
+  },
+  {
+   "mt": "MT44",
+   "mov": "Sellar",
+   "mov_id": 286
+  },
+  {
+   "mt": "MT45",
+   "mov": "Buceo",
+   "mov_id": 291
+  },
+  {
+   "mt": "MT46",
+   "mov": "Meteorobola",
+   "mov_id": 311
+  },
+  {
+   "mt": "MT47",
+   "mov": "Llanto Falso",
+   "mov_id": 313
+  },
+  {
+   "mt": "MT48",
+   "mov": "Tumba Rocas",
+   "mov_id": 317
+  },
+  {
+   "mt": "MT49",
+   "mov": "Bucle Arena",
+   "mov_id": 328
+  },
+  {
+   "mt": "MT50",
+   "mov": "Semilladora",
+   "mov_id": 331
+  },
+  {
+   "mt": "MT51",
+   "mov": "Carámbano",
+   "mov_id": 333
+  },
+  {
+   "mt": "MT52",
+   "mov": "Bote",
+   "mov_id": 340
+  },
+  {
+   "mt": "MT53",
+   "mov": "Disparo Lodo",
+   "mov_id": 341
+  },
+  {
+   "mt": "MT54",
+   "mov": "Pedrada",
+   "mov_id": 350
+  },
+  {
+   "mt": "MT55",
+   "mov": "Salmuera",
+   "mov_id": 362
+  },
+  {
+   "mt": "MT56",
+   "mov": "Ida y Vuelta",
+   "mov_id": 369
+  },
+  {
+   "mt": "MT57",
+   "mov": "Vendetta",
+   "mov_id": 371
+  },
+  {
+   "mt": "MT58",
+   "mov": "Buena Baza",
+   "mov_id": 372
+  },
+  {
+   "mt": "MT59",
+   "mov": "Lanzamiento",
+   "mov_id": 374
+  },
+  {
+   "mt": "MT60",
+   "mov": "Cambiafuerza",
+   "mov_id": 384
+  },
+  {
+   "mt": "MT61",
+   "mov": "Cambiadefensa",
+   "mov_id": 385
+  },
+  {
+   "mt": "MT62",
+   "mov": "Cambiavelocidad",
+   "mov_id": 683
+  },
+  {
+   "mt": "MT63",
+   "mov": "Puño Drenaje",
+   "mov_id": 409
+  },
+  {
+   "mt": "MT64",
+   "mov": "Alud",
+   "mov_id": 419
+  },
+  {
+   "mt": "MT65",
+   "mov": "Garra Umbría",
+   "mov_id": 421
+  },
+  {
+   "mt": "MT66",
+   "mov": "Colmillo Rayo",
+   "mov_id": 422
+  },
+  {
+   "mt": "MT67",
+   "mov": "Colmillo Hielo",
+   "mov_id": 423
+  },
+  {
+   "mt": "MT68",
+   "mov": "Colmillo Ígneo",
+   "mov_id": 424
+  },
+  {
+   "mt": "MT69",
+   "mov": "Psicocorte",
+   "mov_id": 427
+  },
+  {
+   "mt": "MT70",
+   "mov": "Espacio Raro",
+   "mov_id": 433
+  },
+  {
+   "mt": "MT71",
+   "mov": "Zona Extraña",
+   "mov_id": 472
+  },
+  {
+   "mt": "MT72",
+   "mov": "Zona Mágica",
+   "mov_id": 478
+  },
+  {
+   "mt": "MT73",
+   "mov": "Veneno X",
+   "mov_id": 440
+  },
+  {
+   "mt": "MT74",
+   "mov": "Carga Tóxica",
+   "mov_id": 474
+  },
+  {
+   "mt": "MT75",
+   "mov": "Puntapié",
+   "mov_id": 490
+  },
+  {
+   "mt": "MT76",
+   "mov": "Canon",
+   "mov_id": 496
+  },
+  {
+   "mt": "MT77",
+   "mov": "Infortunio",
+   "mov_id": 506
+  },
+  {
+   "mt": "MT78",
+   "mov": "Acróbata",
+   "mov_id": 512
+  },
+  {
+   "mt": "MT79",
+   "mov": "Represalia",
+   "mov_id": 514
+  },
+  {
+   "mt": "MT80",
+   "mov": "Voltiocambio",
+   "mov_id": 521
+  },
+  {
+   "mt": "MT81",
+   "mov": "Terratemblor",
+   "mov_id": 523
+  },
+  {
+   "mt": "MT82",
+   "mov": "Electrotela",
+   "mov_id": 527
+  },
+  {
+   "mt": "MT83",
+   "mov": "Concha Filo",
+   "mov_id": 534
+  },
+  {
+   "mt": "MT84",
+   "mov": "Plumerazo",
+   "mov_id": 541
+  },
+  {
+   "mt": "MT85",
+   "mov": "Alarido",
+   "mov_id": 555
+  },
+  {
+   "mt": "MT86",
+   "mov": "Golpe Fantasma",
+   "mov_id": 566
+  },
+  {
+   "mt": "MT87",
+   "mov": "Beso Drenaje",
+   "mov_id": 577
+  },
+  {
+   "mt": "MT88",
+   "mov": "Campo de Hierba",
+   "mov_id": 580
+  },
+  {
+   "mt": "MT89",
+   "mov": "Campo de Niebla",
+   "mov_id": 581
+  },
+  {
+   "mt": "MT90",
+   "mov": "Campo Eléctrico",
+   "mov_id": 604
+  },
+  {
+   "mt": "MT91",
+   "mov": "Campo Psíquico",
+   "mov_id": 678
+  },
+  {
+   "mt": "MT92",
+   "mov": "Llama Embrujada",
+   "mov_id": 595
+  },
+  {
+   "mt": "MT93",
+   "mov": "Onda Anómala",
+   "mov_id": 598
+  },
+  {
+   "mt": "MT94",
+   "mov": "Falso Tortazo",
+   "mov_id": 206
+  },
+  {
+   "mt": "MT95",
+   "mov": "Tajo Aéreo",
+   "mov_id": 403
+  },
+  {
+   "mt": "MT96",
+   "mov": "Cuerno Certero",
+   "mov_id": 684
+  },
+  {
+   "mt": "MT97",
+   "mov": "Giro Vil",
+   "mov_id": 693
+  },
+  {
+   "mt": "MT98",
+   "mov": "Pataleta",
+   "mov_id": 707
+  },
+  {
+   "mt": "MT99",
+   "mov": "Vasto Impacto",
+   "mov_id": 784
+  }
+ ],
+ "dt": [
+  {
+   "dt": "DT00",
+   "mov": "Danza Espada",
+   "mov_id": 14
+  },
+  {
+   "dt": "DT01",
+   "mov": "Golpe Cuerpo",
+   "mov_id": 34
+  },
+  {
+   "dt": "DT02",
+   "mov": "Lanzallamas",
+   "mov_id": 53
+  },
+  {
+   "dt": "DT03",
+   "mov": "Hidrobomba",
+   "mov_id": 56
+  },
+  {
+   "dt": "DT04",
+   "mov": "Surf",
+   "mov_id": 57
+  },
+  {
+   "dt": "DT05",
+   "mov": "Rayo Hielo",
+   "mov_id": 58
+  },
+  {
+   "dt": "DT06",
+   "mov": "Ventisca",
+   "mov_id": 59
+  },
+  {
+   "dt": "DT07",
+   "mov": "Patada Baja",
+   "mov_id": 67
+  },
+  {
+   "dt": "DT08",
+   "mov": "Rayo",
+   "mov_id": 85
+  },
+  {
+   "dt": "DT09",
+   "mov": "Trueno",
+   "mov_id": 87
+  },
+  {
+   "dt": "DT10",
+   "mov": "Terremoto",
+   "mov_id": 89
+  },
+  {
+   "dt": "DT11",
+   "mov": "Psíquico",
+   "mov_id": 94
+  },
+  {
+   "dt": "DT12",
+   "mov": "Agilidad",
+   "mov_id": 97
+  },
+  {
+   "dt": "DT13",
+   "mov": "Foco Energía",
+   "mov_id": 116
+  },
+  {
+   "dt": "DT14",
+   "mov": "Metrónomo",
+   "mov_id": 118
+  },
+  {
+   "dt": "DT15",
+   "mov": "Llamarada",
+   "mov_id": 126
+  },
+  {
+   "dt": "DT16",
+   "mov": "Cascada",
+   "mov_id": 127
+  },
+  {
+   "dt": "DT17",
+   "mov": "Amnesia",
+   "mov_id": 133
+  },
+  {
+   "dt": "DT18",
+   "mov": "Chupavidas",
+   "mov_id": 141
+  },
+  {
+   "dt": "DT19",
+   "mov": "Triataque",
+   "mov_id": 161
+  },
+  {
+   "dt": "DT20",
+   "mov": "Sustituto",
+   "mov_id": 164
+  },
+  {
+   "dt": "DT21",
+   "mov": "Inversión",
+   "mov_id": 179
+  },
+  {
+   "dt": "DT22",
+   "mov": "Bomba Lodo",
+   "mov_id": 188
+  },
+  {
+   "dt": "DT23",
+   "mov": "Púas",
+   "mov_id": 191
+  },
+  {
+   "dt": "DT24",
+   "mov": "Enfado",
+   "mov_id": 200
+  },
+  {
+   "dt": "DT25",
+   "mov": "Psicocarga",
+   "mov_id": 473
+  },
+  {
+   "dt": "DT26",
+   "mov": "Aguante",
+   "mov_id": 203
+  },
+  {
+   "dt": "DT27",
+   "mov": "Sonámbulo",
+   "mov_id": 214
+  },
+  {
+   "dt": "DT28",
+   "mov": "Megacuerno",
+   "mov_id": 224
+  },
+  {
+   "dt": "DT29",
+   "mov": "Relevo",
+   "mov_id": 226
+  },
+  {
+   "dt": "DT30",
+   "mov": "Otra Vez",
+   "mov_id": 227
+  },
+  {
+   "dt": "DT31",
+   "mov": "Cola Férrea",
+   "mov_id": 231
+  },
+  {
+   "dt": "DT32",
+   "mov": "Triturar",
+   "mov_id": 242
+  },
+  {
+   "dt": "DT33",
+   "mov": "Bola Sombra",
+   "mov_id": 247
+  },
+  {
+   "dt": "DT34",
+   "mov": "Premonición",
+   "mov_id": 248
+  },
+  {
+   "dt": "DT35",
+   "mov": "Alboroto",
+   "mov_id": 253
+  },
+  {
+   "dt": "DT36",
+   "mov": "Onda Ígnea",
+   "mov_id": 257
+  },
+  {
+   "dt": "DT37",
+   "mov": "Mofa",
+   "mov_id": 269
+  },
+  {
+   "dt": "DT38",
+   "mov": "Truco",
+   "mov_id": 271
+  },
+  {
+   "dt": "DT39",
+   "mov": "Fuerza Bruta",
+   "mov_id": 276
+  },
+  {
+   "dt": "DT40",
+   "mov": "Intercambio",
+   "mov_id": 285
+  },
+  {
+   "dt": "DT41",
+   "mov": "Patada Ígnea",
+   "mov_id": 299
+  },
+  {
+   "dt": "DT42",
+   "mov": "Vozarrón",
+   "mov_id": 304
+  },
+  {
+   "dt": "DT43",
+   "mov": "Sofoco",
+   "mov_id": 315
+  },
+  {
+   "dt": "DT44",
+   "mov": "Masa Cósmica",
+   "mov_id": 322
+  },
+  {
+   "dt": "DT45",
+   "mov": "Agua Lodosa",
+   "mov_id": 330
+  },
+  {
+   "dt": "DT46",
+   "mov": "Defensa Férrea",
+   "mov_id": 334
+  },
+  {
+   "dt": "DT47",
+   "mov": "Garra Dragón",
+   "mov_id": 337
+  },
+  {
+   "dt": "DT48",
+   "mov": "Corpulencia",
+   "mov_id": 339
+  },
+  {
+   "dt": "DT49",
+   "mov": "Paz Mental",
+   "mov_id": 347
+  },
+  {
+   "dt": "DT50",
+   "mov": "Hoja Aguda",
+   "mov_id": 348
+  },
+  {
+   "dt": "DT51",
+   "mov": "Danza Dragón",
+   "mov_id": 349
+  },
+  {
+   "dt": "DT52",
+   "mov": "Giro Bola",
+   "mov_id": 360
+  },
+  {
+   "dt": "DT53",
+   "mov": "A Bocajarro",
+   "mov_id": 370
+  },
+  {
+   "dt": "DT54",
+   "mov": "Púas Tóxicas",
+   "mov_id": 390
+  },
+  {
+   "dt": "DT55",
+   "mov": "Envite Ígneo",
+   "mov_id": 394
+  },
+  {
+   "dt": "DT56",
+   "mov": "Esfera Aural",
+   "mov_id": 396
+  },
+  {
+   "dt": "DT57",
+   "mov": "Puya Nociva",
+   "mov_id": 398
+  },
+  {
+   "dt": "DT58",
+   "mov": "Pulso Umbrío",
+   "mov_id": 399
+  },
+  {
+   "dt": "DT59",
+   "mov": "Bomba Germen",
+   "mov_id": 402
+  },
+  {
+   "dt": "DT60",
+   "mov": "Tijera X",
+   "mov_id": 404
+  },
+  {
+   "dt": "DT61",
+   "mov": "Zumbido",
+   "mov_id": 405
+  },
+  {
+   "dt": "DT62",
+   "mov": "Pulso Dragón",
+   "mov_id": 406
+  },
+  {
+   "dt": "DT63",
+   "mov": "Joya de Luz",
+   "mov_id": 408
+  },
+  {
+   "dt": "DT64",
+   "mov": "Onda Certera",
+   "mov_id": 411
+  },
+  {
+   "dt": "DT65",
+   "mov": "Energibola",
+   "mov_id": 412
+  },
+  {
+   "dt": "DT66",
+   "mov": "Pájaro Osado",
+   "mov_id": 413
+  },
+  {
+   "dt": "DT67",
+   "mov": "Tierra Viva",
+   "mov_id": 414
+  },
+  {
+   "dt": "DT68",
+   "mov": "Maquinación",
+   "mov_id": 417
+  },
+  {
+   "dt": "DT69",
+   "mov": "Cabezazo Zen",
+   "mov_id": 428
+  },
+  {
+   "dt": "DT70",
+   "mov": "Cañón Resplandor",
+   "mov_id": 430
+  },
+  {
+   "dt": "DT71",
+   "mov": "Lluevehojas",
+   "mov_id": 437
+  },
+  {
+   "dt": "DT72",
+   "mov": "Latigazo",
+   "mov_id": 438
+  },
+  {
+   "dt": "DT73",
+   "mov": "Lanzamugre",
+   "mov_id": 441
+  },
+  {
+   "dt": "DT74",
+   "mov": "Cabeza de Hierro",
+   "mov_id": 442
+  },
+  {
+   "dt": "DT75",
+   "mov": "Roca Afilada",
+   "mov_id": 444
+  },
+  {
+   "dt": "DT76",
+   "mov": "Trampa Rocas",
+   "mov_id": 446
+  },
+  {
+   "dt": "DT77",
+   "mov": "Hierba Lazo",
+   "mov_id": 447
+  },
+  {
+   "dt": "DT78",
+   "mov": "Onda Tóxica",
+   "mov_id": 482
+  },
+  {
+   "dt": "DT79",
+   "mov": "Cuerpo Pesado",
+   "mov_id": 484
+  },
+  {
+   "dt": "DT80",
+   "mov": "Bola Voltio",
+   "mov_id": 486
+  },
+  {
+   "dt": "DT81",
+   "mov": "Juego Sucio",
+   "mov_id": 492
+  },
+  {
+   "dt": "DT82",
+   "mov": "Poder Reserva",
+   "mov_id": 500
+  },
+  {
+   "dt": "DT83",
+   "mov": "Cambio de Banda",
+   "mov_id": 502
+  },
+  {
+   "dt": "DT84",
+   "mov": "Escaldar",
+   "mov_id": 503
+  },
+  {
+   "dt": "DT85",
+   "mov": "Avivar",
+   "mov_id": 526
+  },
+  {
+   "dt": "DT86",
+   "mov": "Voltio Cruel",
+   "mov_id": 528
+  },
+  {
+   "dt": "DT87",
+   "mov": "Taladradora",
+   "mov_id": 529
+  },
+  {
+   "dt": "DT88",
+   "mov": "Golpe Calor",
+   "mov_id": 535
+  },
+  {
+   "dt": "DT89",
+   "mov": "Vendaval",
+   "mov_id": 542
+  },
+  {
+   "dt": "DT90",
+   "mov": "Carantoña",
+   "mov_id": 583
+  },
+  {
+   "dt": "DT91",
+   "mov": "Trampa Venenosa",
+   "mov_id": 599
+  },
+  {
+   "dt": "DT92",
+   "mov": "Brillo Mágico",
+   "mov_id": 605
+  },
+  {
+   "dt": "DT93",
+   "mov": "Lariat Oscuro",
+   "mov_id": 663
+  },
+  {
+   "dt": "DT94",
+   "mov": "Fuerza Equina",
+   "mov_id": 667
+  },
+  {
+   "dt": "DT95",
+   "mov": "Golpe Mordaza",
+   "mov_id": 675
+  },
+  {
+   "dt": "DT96",
+   "mov": "Bola de Polen",
+   "mov_id": 676
+  },
+  {
+   "dt": "DT97",
+   "mov": "Psicocolmillo",
+   "mov_id": 706
+  },
+  {
+   "dt": "DT98",
+   "mov": "Hidroariete",
+   "mov_id": 710
+  },
+  {
+   "dt": "DT99",
+   "mov": "Plancha Corporal",
+   "mov_id": 776
+  }
+ ],
+ "tutor_tipo": [],
+ "tutor_especial": [
+  "Pulso de Campo",
+  "Envidia Ardiente",
+  "Viraje",
+  "Alto Voltaje",
+  "Fitoimpulso",
+  "Triple Axel",
+  "Motivación",
+  "Gas Corrosivo",
+  "Arenas Ardientes",
+  "Ala Bis",
+  "Vasta Fuerza",
+  "Golpe Rastrero",
+  "Rayo Meteórico",
+  "Poltergeist",
+  "Ráfaga Escamas",
+  "Desahogo",
+  "Allanador Férreo",
+  "Bruma Explosiva"
+ ]
+}
