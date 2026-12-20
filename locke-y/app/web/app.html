@@ -435,6 +435,7 @@
   .elegir-tarjeta.ultima { border-color: var(--oro); }
   .elegir-tarjeta > * { position: relative; }
   .elegir-tarjeta img { width: 82%; height: 180px; object-fit: contain; margin-bottom: auto; margin-top: 28px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+  .elegir-tarjeta img.logo-fundido { width: 92%; height: 220px; margin-top: 14px; -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); }   /* el Zacian del logo acaba en seco abajo: que se funda */
   .elegir-tarjeta b { font-size: 24px; font-weight: 900; }
   .elegir-tarjeta small { font-size: 15px; font-weight: 700; color: rgba(255,255,255,.8); margin-bottom: 26px; }
   .elegir-tarjeta .marca-ultima { position: absolute; top: 14px; right: 14px; padding: 2px 12px; border-radius: 999px; background: var(--oro); color: var(--tinta); font-size: 13px; font-weight: 900; }
@@ -1085,7 +1086,7 @@
     <h1>¿A qué Pokelocke juegas?</h1>
     <div class="elegir-tarjetas">
       <button class="elegir-tarjeta" type="button" data-elegir="y" style="--fondo-tarjeta: url(/assets/fondo-xy.jpg);"><span class="marca-ultima oculto">Última vez</span><img src="/assets/logo.png" alt=""><b>Mega Pokelocke Y</b><small>Pokémon Y · 3DS</small></button>
-      <button class="elegir-tarjeta" type="button" data-elegir="espada" style="--fondo-tarjeta: url(/assets/espada-fondo.jpg);"><span class="marca-ultima oculto">Última vez</span><img src="/assets/espada-logo.png" alt=""><b>Pokelocke Sword</b><small>Pokémon Espada · Switch</small></button>
+      <button class="elegir-tarjeta" type="button" data-elegir="espada" style="--fondo-tarjeta: url(/assets/espada-fondo.jpg);"><span class="marca-ultima oculto">Última vez</span><img class="logo-fundido" src="/assets/espada-logo.png" alt=""><b>Pokelocke Sword</b><small>Pokémon Espada · Switch</small></button>
     </div>
   </div>
 </section>
