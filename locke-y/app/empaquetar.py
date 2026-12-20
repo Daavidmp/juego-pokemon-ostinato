@@ -137,6 +137,12 @@ def archivos():
     for f in sorted(CITRA.rglob('*')):
         if f.is_file() and f.relative_to(CITRA).parts[0] not in FUERA_CITRA:
             yield f, f.relative_to(RAIZ)
+    # Pokelocke Sword: Ryujinx portable, SIN portable/ (ahí van las claves, el firmware y las partidas de cada uno)
+    ryu = TOOLS / 'ryujinx' / 'publish'
+    if (ryu / 'Ryujinx.exe').exists():
+        for f in sorted(ryu.rglob('*')):
+            if f.is_file() and f.relative_to(ryu).parts[0] != 'portable':
+                yield f, f.relative_to(RAIZ)
     for f in sorted((TOOLS / 'upr').rglob('*')):
         if f.is_file() and not f.relative_to(TOOLS / 'upr').parts[0].startswith('tmp_'):   # restos de una randomización
             yield f, f.relative_to(RAIZ)

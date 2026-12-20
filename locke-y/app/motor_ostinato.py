@@ -85,6 +85,7 @@ def pokemon(d):
             'forma': d.get('forma', 0), 'genero': d.get('genero', 2), 'shiny': bool(d.get('shiny')),
             'naturaleza': IDS['naturalezas'][nat] if isinstance(nat, int) and 0 <= nat < 25 else None,
             'habilidad': num('habilidades', d.get('habilidad_n')), 'objeto': num('objetos', d.get('objeto')),
+            'habilidad_mega': [num('habilidades', n) for n in d.get('habilidad_mega') or []],
             'ivs': d.get('ivs'), 'evs': d.get('evs'), 'pp_up': d.get('pp_up'),
             'ataques': [IDS['ataques'].get(str(a)) for a in d.get('ataques') or [] if IDS['ataques'].get(str(a))]}
 

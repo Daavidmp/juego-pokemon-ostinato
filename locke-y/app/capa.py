@@ -12,6 +12,7 @@ import urllib.request
 
 import comun
 import emulador
+import ryujinx
 import web
 
 
@@ -27,7 +28,8 @@ def huella_capa():
             artes.append(f and [str(f), f.stat().st_mtime])
         except OSError:
             artes.append(None)
-    return json.dumps([a and [a['vidas'], a['vidas_iniciales'], a['medallas'], a['vial'], a['vial_bloqueado'], a['topes']], e['equipo'], artes, e['aviso']],
+    return json.dumps([a and [a['vidas'], a['vidas_iniciales'], a['medallas'], a['vial'], a['vial_bloqueado'], a['topes']], e['equipo'], artes, e['aviso'],
+                       e['base'], e['base'] == 'espada' and {k: e['espada'][k] for k in ('vidas', 'combate', 'equipo')}],
                       sort_keys=True)
 
 
@@ -246,7 +248,7 @@ def pintor_capa():
     ultima = None
     while True:
         try:
-            if emulador.jugando() and emulador.cargando() is None:          # mientras Citra carga, todo el procesador para él
+            if (emulador.jugando() and emulador.cargando() is None) or (ryujinx.jugando() and ryujinx.cargando() is None):   # mientras carga, todo el procesador para él
                 huella = huella_capa()
                 if comun.vivo.get('fiestas') and time.time() > comun.vivo.get('fiesta_hasta', 0) and ultima:
                     pintar_fiesta(comun.vivo['fiestas'].pop(0))
@@ -254,7 +256,7 @@ def pintor_capa():
                     ultima = huella                       # si no se pudo pintar, se reintenta en el siguiente
                     if comun.biblio.get('ajustes', {}).get('ligero'):
                         time.sleep(2)                     # modo ligero: como mucho una foto cada 3 s
-            elif not emulador.jugando():
+            elif not emulador.jugando() and not ryujinx.jugando():
                 ultima = None
                 cerrar_fotografo()
                 comun.vivo['fiestas'] = []
@@ -331,7 +333,7 @@ def capa():
         texto = f'Lleva {segundos} s · En un PC lento puede tardar hasta un minuto.\nNo cierres nada: el juego saldrá aquí solo.'
         if segundos > 90:
             texto = (f'Lleva {segundos} s: está tardando más de lo normal.\n'
-                     'Si Citra enseña un error, ciérralo y vuelve a darle a Jugar.')
+                     'Si el emulador enseña un error, ciérralo y vuelve a darle a Jugar.')
         detalle.configure(text=texto)
 
     def modo_layout():
@@ -359,7 +361,7 @@ def capa():
             if vista['fallos'] >= 10:
                 return raiz.destroy()
             return raiz.after(1000, refrescar)
-        if not e['jugando'] and time.time() - vista['arrancado'] > 15:
+        if not e['jugando'] and not e.get('espada_jugando') and time.time() - vista['arrancado'] > 15:
             return raiz.destroy()
         if e.get('cargando') is not None:
             modo_cartel(e['cargando'])

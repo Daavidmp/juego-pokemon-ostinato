@@ -155,6 +155,8 @@ class BatallaRed < Battle
   def pbOwnedByPlayer?(idxBattler) = super   # el lado 0 es «el jugador» para el motor; los textos van con marcas
 
   def pbHasMegaRing?(idxBattler) = true
+  # sin mochila ($bag) en el servidor: el nombre del aro, directo de los datos del juego
+  def pbGetMegaRingName(idxBattler) = (GameData::Item.try_get(:MEGARING)&.name || "Mega-Aro")
 
   def pbCommandPhaseLoop(isPlayer)
     lado = isPlayer ? 0 : 1
@@ -236,6 +238,22 @@ class Battle
   end
 end
 
+# al megaevolucionar, el juego pone la habilidad de la mega de Ostinato (la original); en línea, cada uno lleva la de
+# su partida randomizada: la de su forma mega, contando las megas de la especie en orden (X, Y). Va en ability_id
+# porque pbMegaEvolve vuelve a poner la forma (Battler#form=) y eso borra cualquier habilidad puesta antes.
+class Pokemon
+  alias ost_red_ability_id ability_id
+  def ability_id
+    habs = @ost_habs_mega
+    if habs && mega?
+      formas = GameData::Species::DATA.values.uniq.select { |s| s.species == @species && (s.mega_stone || s.mega_move) }.map(&:form).sort
+      h = habs[formas.index(@form) || 0]
+      return h if h
+    end
+    ost_red_ability_id
+  end
+end
+
 # --- los Pokémon de la partida, con lo que manda Pokelocke (ya en los nombres internos de Essentials) ---
 STATS_PK6 = %i[HP ATTACK DEFENSE SPEED SPECIAL_ATTACK SPECIAL_DEFENSE]
 def crear_pokemon(d)
@@ -247,6 +265,9 @@ def crear_pokemon(d)
   pk.nature = d['naturaleza'].to_sym if d['naturaleza'] && GameData::Nature.exists?(d['naturaleza'].to_sym)
   pk.ability = d['habilidad'].to_sym if d['habilidad'] && GameData::Ability.exists?(d['habilidad'].to_sym)
   pk.item = d['objeto'].to_sym if d['objeto'] && GameData::Item.exists?(d['objeto'].to_sym)
+  # las habilidades de sus megas en SU partida randomizada (X, Y...): las pone Pokemon#ability_id mientras sea mega (2.6.1)
+  megas = (d['habilidad_mega'] || []).map { |h| h && GameData::Ability.exists?(h.to_sym) ? h.to_sym : nil }
+  pk.instance_variable_set(:@ost_habs_mega, megas) if megas.any?
   (d['ivs'] || []).each_with_index { |v, k| pk.iv[STATS_PK6[k]] = v.to_i }
   (d['evs'] || []).each_with_index { |v, k| pk.ev[STATS_PK6[k]] = v.to_i }
   movs = (d['ataques'] || []).map(&:to_sym).select { |m| GameData::Move.exists?(m) }

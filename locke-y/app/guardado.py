@@ -100,7 +100,13 @@ def tablero(j):
         comun.vivo['tablero_de'] = clave
         # la sala del combate en linea (2.3.0): va al servidor con los latidos
         if j is locke.mi_locke():
-            completos = [x for x in p.equipo() if x and not x['huevo']]
+            if j['id'] not in hex_vivo['datos']:
+                hex_vivo['datos'][j['id']] = pokehex.Datos(comun.TOOLS, comun.DATOS / 'juegos' / j['id'] / 'randomizacion.log')
+            datos = hex_vivo['datos'][j['id']]
+            megas = datos.megas                    # las habilidades de las megas en SU partida randomizada
+            # si guardó con la mega puesta (2.6.2), a la sala del combate en línea va en su forma normal
+            claros = [p.claro(i) for i in range(6)]
+            completos = [x for x in (pokehex.detalle(pokehex.con_forma(c, 0, datos) or c) for c in claros) if x and not x['huevo']]
             perfil = {'sexo': p.d[SEXO_ENTRENADOR] & 1,
                       'equipo': [{'especie': x['especie'], 'nombre': x['especie_nombre'], 'mote': x['mote'], 'nivel': x['nivel'],
                                   'habilidad': pokehex._nombre('habilidades', x['habilidad']), 'shiny': x['shiny'],
@@ -109,7 +115,8 @@ def tablero(j):
                                   # el motor de Ostinato (2.4.0) calcula todo desde aquí
                                   'ivs': x['ivs'], 'evs': x['evs'], 'naturaleza': x['naturaleza'], 'habilidad_n': x['habilidad'],
                                   'objeto': x['objeto'], 'pp_up': [p for a, p in zip(x['movimientos'], x['pp_up']) if a],
-                                  'forma': x['forma']}
+                                  'forma': x['forma'],
+                                  'habilidad_mega': [h[x['hab_hueco']] for h in megas.get(x['especie'], [])]}
                                  for x in completos]}
             if comun.biblio.get('mi_perfil') != perfil:
                 comun.biblio['mi_perfil'] = perfil

@@ -713,7 +713,9 @@ class Servidor:
                                    'habilidad_n': max(0, min(400, int(x.get('habilidad_n', 0)))),
                                    'objeto': max(0, min(2000, int(x.get('objeto', 0)))),
                                    'pp_up': [max(0, min(3, int(v))) for v in (x.get('pp_up') or [])[:4]],
-                                   'forma': max(0, min(31, int(x.get('forma', 0))))})
+                                   'forma': max(0, min(31, int(x.get('forma', 0)))),
+                                   # las habilidades de sus megas en su partida (2.6.1)
+                                   'habilidad_mega': [max(0, min(400, int(v))) for v in (x.get('habilidad_mega') or [])[:3]]})
             return {'sexo': 1 if int(p.get('sexo', 0)) == 1 else 0, 'equipo': equipo}
         except (TypeError, ValueError):
             return None
@@ -1288,6 +1290,20 @@ class Servidor:
                                          'sha256': huella_instalador()}).encode()
                     self.send_response(200)
                     self.send_header('Content-Type', 'application/json')
+                    self.send_header('Content-Length', str(len(cuerpo)))
+                    self.end_headers()
+                    self.wfile.write(cuerpo)
+                    return
+                # /equipo: la presentación del equipo de David (Equipo_Pokelocke.html junto a su Pokelocke.exe), para
+                # pasarla por Discord con un enlace que se abre con un clic (2.6.1)
+                if self.path.split('?')[0].rstrip('/') == '/equipo':
+                    pagina = Path(sys.executable).parent / 'Equipo_Pokelocke.html'
+                    if not pagina.exists():
+                        self.send_error(404)
+                        return
+                    cuerpo = pagina.read_bytes()
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/html; charset=utf-8')
                     self.send_header('Content-Length', str(len(cuerpo)))
                     self.end_headers()
                     self.wfile.write(cuerpo)

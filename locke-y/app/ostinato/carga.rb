@@ -131,5 +131,6 @@ def preparar_partida
   $PokemonTemp    = nil
   $game_system    = Game_System.new rescue nil
   $player         = Player.new('Pokelocke', GameData::TrainerType.keys.first)
+  $stats          = GameStats.new   # lo cuenta pbMegaEvolve (y otros); sin el, megaevolucionar rompia el combate
 end
 module LBDSKY; VERSION = "?"; end

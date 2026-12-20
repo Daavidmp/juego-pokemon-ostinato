@@ -16,9 +16,11 @@ import errores
 import comun
 import conexion
 import emulador
+import espada
 import guardado
 import locke
 import pokehex
+import ryujinx
 import vigia
 
 
@@ -51,7 +53,7 @@ def foto_estado():
                         'cuenta': bool(j.get('muertes_activas')),
                         'retos': locke.retos_estado(j) if j.get('reglas') == 'mega' and j.get('preparado') else None, 'zonas': j.get('zonas_vistas', [])}
                        for j in comun.biblio['juegos']],
-            'activo': activo, 'jugando': jugando, 'conectado': comun.vivo['conectado'], 'cargando': emulador.cargando(), 'tarea': comun.vivo['tarea'] and {**comun.vivo['tarea'], 'transcurrido': time.time() - comun.vivo['tarea']['inicio']},
+            'activo': activo, 'jugando': jugando, 'conectado': comun.vivo['conectado'], 'cargando': emulador.cargando() if jugando else ryujinx.cargando(), 'tarea': comun.vivo['tarea'] and {**comun.vivo['tarea'], 'transcurrido': time.time() - comun.vivo['tarea']['inicio']},
             'equipo': [p and {**p, 'muerto': p['id'] in muertos} for p in comun.vivo['equipo']],
             'aviso': comun.vivo['aviso']['texto'] if comun.vivo['aviso'] and time.time() < comun.vivo['aviso']['hasta'] else None,
             'capa': comun.vivo['capa'], 'fiesta': comun.vivo.get('fiesta'), 'apertura': bool(comun.vivo.get('apertura')), 'encaje': comun.encaje() if os.name == 'nt' else (1, 0, 0),
@@ -59,6 +61,7 @@ def foto_estado():
             'online': conexion.online_estado(),
             'firma': comun.biblio.get('firma'),
             'ligero': bool(comun.biblio.get('ajustes', {}).get('ligero')),
+            'base': espada.base(), 'espada': espada.estado(), 'espada_jugando': ryujinx.jugando(),
         }
 
 
@@ -167,7 +170,8 @@ def contrato_html():
     return html.replace('</head>', estilo + '</head>', 1)
 
 
-def elegir_rom():
+def elegir_rom(titulo='Añadir juego: elige la ROM descifrada de Pokémon Y',
+               tipos=(('Juegos de 3DS', '*.3ds *.cci *.cxi *.cia'), ('Todos los archivos', '*.*'))):
     """Explorador de archivos de Windows para elegir la ROM."""
     resultado = []
 
@@ -178,8 +182,7 @@ def elegir_rom():
         raiz.withdraw()
         raiz.attributes('-topmost', True)
         resultado.append(filedialog.askopenfilename(
-            parent=raiz, title='Añadir juego: elige la ROM descifrada de Pokémon Y',
-            filetypes=[('Juegos de 3DS', '*.3ds *.cci *.cxi *.cia'), ('Todos los archivos', '*.*')]))
+            parent=raiz, title=titulo, filetypes=list(tipos)))
         raiz.destroy()
     hilo = threading.Thread(target=dialogo)
     hilo.start()
@@ -263,11 +266,13 @@ class Servidor(BaseHTTPRequestHandler):
         if ruta == '/':
             return self.archivo(comun.WEB / 'app.html')
         if ruta == '/overlay':
+            # el layout del juego elegido al entrar: el de Mega Pokelocke Y o el de Pokelocke Sword
+            pagina = comun.WEB / ('overlay-espada.html' if espada.base() == 'espada' else 'overlay.html')
             if 'capa=' not in self.path:
-                return self.archivo(comun.WEB / 'overlay.html')
+                return self.archivo(pagina)
             # la capa: el estado va ya dentro, porque Firefox sin ventana hace la foto en cuanto carga
             estado = json.dumps(foto_estado(), ensure_ascii=False).replace('</', '<\\/')
-            html = (comun.WEB / 'overlay.html').read_text(encoding='utf-8')
+            html = pagina.read_text(encoding='utf-8')
             return self.enviar(html.replace('</head>', f'<script>window.ESTADO = {estado};</script></head>', 1).encode(),
                                'text/html; charset=utf-8')
         if ruta == '/apertura':
@@ -397,8 +402,29 @@ class Servidor(BaseHTTPRequestHandler):
                 ajustes = comun.biblio.setdefault('ajustes', {})
                 if 'ligero' in d:
                     ajustes['ligero'] = bool(d['ligero'])
+                if 'base' in d:                       # el juego elegido al entrar: 'y' o 'espada'
+                    espada.poner_base(d['base'])
                 comun.guardar()
-                return {k: v for k, v in ajustes.items() if k == 'ligero'}
+                return {k: v for k, v in ajustes.items() if k in ('ligero', 'base')}
+        elif ruta == '/api/espada/rom':           # Pokelocke Sword: el juego (volcado de tu Switch) que abre Ryujinx
+            rom = elegir_rom('Pokelocke Sword: elige tu copia de Pokémon Espada (NSP o XCI)',
+                             (('Juegos de Switch', ryujinx.EXTENSIONES), ('Todos los archivos', '*.*')))
+            if rom:
+                with comun.lock:
+                    comun.biblio.setdefault('espada', {})['rom'] = rom
+                    comun.guardar()
+            return {'rom': rom}
+        elif ruta == '/api/espada/jugar':         # con el juego y el layout encima; sin juego: Ryujinx solo (firmware)
+            with comun.lock:
+                rom = comun.biblio.get('espada', {}).get('rom') if d.get('juego', True) else None
+            ryujinx.lanzar(rom)
+        elif ruta == '/api/espada/claves':
+            ryujinx.abrir_carpeta_claves()
+        elif ruta == '/api/espada':               # Pokelocke Sword: vidas, siguiente combate y equipo, a mano
+            with comun.lock:
+                r = espada.cambiar(d)
+                comun.guardar()
+            return r
         elif ruta == '/api/actualizar/comprobar':
             conexion.comprobar_actualizacion()
             return conexion.online_estado()

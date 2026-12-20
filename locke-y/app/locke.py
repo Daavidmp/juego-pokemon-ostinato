@@ -112,6 +112,42 @@ def vigilar_huevos(rpc, j, equipo):
         threading.Thread(target=nacer, args=(j, listos[0]), daemon=True).start()
 
 
+MEGA_FUERA, MEGA_CADA = 4, 3         # segundos fuera de combate antes de tocar el equipo, y cada cuánto se mira
+
+
+def megas_puestas(rpc, j):
+    """El del equipo que lleva su megapiedra va siempre ya megaevolucionado (2.6.2), con la habilidad que tiene esa mega
+    en la ROM de este jugador: viaja con el Pokémon, y en un combate de Citra vale lo cree quien lo cree. El juego le
+    quita la forma mega al cargar la partida, así que se pone en la memoria, con el juego abierto y fuera de combate."""
+    v, ahora = comun.vivo, time.time()
+    if juego.en_combate(rpc):
+        v['mega_fuera'], v['mega_vistos'] = None, None
+        return
+    v['mega_fuera'] = v.get('mega_fuera') or ahora
+    if ahora - v['mega_fuera'] < MEGA_FUERA or ahora - v.get('mega_mirado', 0) < MEGA_CADA or v.get('apertura'):
+        return
+    v['mega_mirado'] = ahora
+    registro = comun.DATOS / 'juegos' / j['id'] / 'randomizacion.log'
+    if j['id'] not in guardado.hex_vivo['datos']:
+        if not registro.exists():
+            return
+        guardado.hex_vivo['datos'][j['id']] = pokehex.Datos(comun.TOOLS, registro)
+    claros = juego.claros_equipo(rpc)
+    vistos, v['mega_vistos'] = v.get('mega_vistos'), claros
+    if not claros or claros != vistos:                 # igual en dos lecturas seguidas: nadie lo está moviendo
+        return
+    for i, nuevo in pokehex.megas_equipo(claros, guardado.hex_vivo['datos'][j['id']]).items():
+        if not juego.cambiar_hueco(rpc, i, claros[i], nuevo):
+            return
+        v['mega_vistos'] = None
+        p = juego.pokemon(nuevo)
+        clave = (p['id'], nuevo[0x1D] >> 3)
+        if clave not in v.setdefault('mega_apuntadas', set()):
+            v['mega_apuntadas'].add(clave)
+            vigia.evento('mega', f'{p["mote"]} va ya megaevolucionado, con {pokehex._nombre("habilidades", nuevo[0x14])}'
+                         if clave[1] else f'{p["mote"]} vuelve a su forma normal')
+
+
 def huevos_abiertos(antes, ahora):
     """Los del equipo que eran huevo en la lectura anterior y ya no lo son."""
     previos = {p['id']: p for p in antes if p}
@@ -550,6 +586,7 @@ def seguimiento():
                 with comun.lock:
                     if not comun.vivo['conectado']:
                         comun.vivo['conectado_desde'], comun.vivo['a_cero'], comun.vivo['curas_centro'] = time.time(), {}, None
+                        comun.vivo.update(mega_fuera=None, mega_vistos=None, mega_apuntadas=set())
                     comun.vivo['conectado'] = True
                     # al entrar o salir de un combate el juego reescribe el equipo, y una lectura en ese momento
                     # no cuadra con su suma de comprobación: un hueco solo se da por vacío tras 3 lecturas seguidas
@@ -563,6 +600,7 @@ def seguimiento():
                     antes, comun.vivo['equipo'] = comun.vivo['equipo'], equipo
                     j = comun.buscar(comun.vivo['activo'])
                     vigilar_huevos(rpc, j, equipo)
+                    megas_puestas(rpc, j)
                     # Mega: combate en Fijo desde el principio, una vez por partida (luego se respeta lo que elija el jugador)
                     if j.get('reglas') == 'mega' and any(equipo):
                         try:

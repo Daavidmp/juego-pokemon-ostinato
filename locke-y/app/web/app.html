@@ -424,6 +424,40 @@
   #fondo-video { position: fixed; inset: 0; z-index: 0; background: #0D1220; }
   #fondo-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
   #v-login.activa, #v-portada.activa { position: relative; z-index: 1; min-height: 100vh; }
+  /* elegir juego al entrar: Mega Pokelocke Y o Pokelocke Sword */
+  #v-elegir { background: radial-gradient(ellipse at 50% 0%, #1B2A5C 0%, #0A0F22 70%); color: #fff; min-height: 100vh; }
+  .elegir { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; padding: 40px 24px; }
+  .elegir h1 { margin: 0; font-size: 34px; font-weight: 900; letter-spacing: .5px; text-align: center; }
+  .elegir-tarjetas { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+  .elegir-tarjeta { position: relative; width: 420px; max-width: 86vw; height: 380px; border-radius: 24px; overflow: hidden; border: 3px solid rgba(255,255,255,.25); background: var(--fondo-tarjeta) center/cover #101a3d; color: #fff; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.45); transition: transform .15s, border-color .15s; }
+  .elegir-tarjeta::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(8,11,22,.15), rgba(8,11,22,.88)); }
+  .elegir-tarjeta:hover, .elegir-tarjeta:focus-visible { transform: translateY(-4px); border-color: #fff; }
+  .elegir-tarjeta.ultima { border-color: var(--oro); }
+  .elegir-tarjeta > * { position: relative; }
+  .elegir-tarjeta img { width: 82%; height: 180px; object-fit: contain; margin-bottom: auto; margin-top: 28px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+  .elegir-tarjeta b { font-size: 24px; font-weight: 900; }
+  .elegir-tarjeta small { font-size: 15px; font-weight: 700; color: rgba(255,255,255,.8); margin-bottom: 26px; }
+  .elegir-tarjeta .marca-ultima { position: absolute; top: 14px; right: 14px; padding: 2px 12px; border-radius: 999px; background: var(--oro); color: var(--tinta); font-size: 13px; font-weight: 900; }
+  /* panel de Pokelocke Sword: el layout y lo que se lleva a mano */
+  .espada-cuerpo { flex-grow: 1; display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 24px; padding: 24px 40px 32px; align-items: start; }
+  @media (max-width: 1100px) { .espada-cuerpo { grid-template-columns: 1fr; } }
+  .espada-vista { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #061128; border: 1px solid var(--linea); }
+  .espada-vista iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .espada-caja { background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .espada-caja h2 { margin: 0; font-size: 17px; font-weight: 900; }
+  .espada-vidas { display: flex; align-items: center; gap: 12px; }
+  .espada-vidas output { min-width: 64px; text-align: center; font-size: 30px; font-weight: 900; }
+  .espada-caja select, .espada-caja input { font: 700 15px Nunito, sans-serif; color: var(--tinta); border: 2px solid var(--linea-fuerte); border-radius: 10px; padding: 0 10px; min-height: 44px; box-sizing: border-box; }
+  .espada-fila { display: grid; grid-template-columns: 76px minmax(0, 1fr) 64px auto; gap: 6px; align-items: center; }
+  .espada-fila label.muerto { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: var(--suave); min-height: 44px; }
+  .espada-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .espada-lista li { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; }
+  .espada-lista li > span:first-child { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: #fff; }
+  .espada-lista .si > span:first-child { background: var(--verde); } .espada-lista .no > span:first-child { background: var(--rojo); }
+  .espada-lista li > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .espada-lista li small { display: block; font-size: 13px; color: var(--suave); font-weight: 700; white-space: normal; }
+  .espada-lista .btn { min-height: 40px; padding: 0 12px; font-size: 14px; }
+  .espada-cabecera { display: grid; grid-template-columns: 76px minmax(0, 1fr) 64px auto; gap: 6px; font-size: 12px; font-weight: 800; color: var(--suave); text-transform: uppercase; }
   .login { flex-grow: 1; display: flex; }
   .login form { width: 380px; max-width: 100%; box-sizing: border-box; min-height: 100vh; background: var(--panel); padding: 40px 40px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 8px 0 40px rgba(0,0,0,.35); }
   .login .campo { font-weight: 800; color: var(--suave); }
@@ -1045,6 +1079,17 @@
 <div id="fondo-video" class="oculto"><video id="v-fondo" src="/assets/portada.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
 <audio id="musica-portada" src="/assets/login.mp3" loop preload="auto"></audio>
 
+<!-- ============ ELEGIR JUEGO (al entrar) ============ -->
+<section class="vista" id="v-elegir">
+  <div class="elegir">
+    <h1>¿A qué Pokelocke juegas?</h1>
+    <div class="elegir-tarjetas">
+      <button class="elegir-tarjeta" type="button" data-elegir="y" style="--fondo-tarjeta: url(/assets/fondo-xy.jpg);"><span class="marca-ultima oculto">Última vez</span><img src="/assets/logo.png" alt=""><b>Mega Pokelocke Y</b><small>Pokémon Y · 3DS</small></button>
+      <button class="elegir-tarjeta" type="button" data-elegir="espada" style="--fondo-tarjeta: url(/assets/espada-fondo.jpg);"><span class="marca-ultima oculto">Última vez</span><img src="/assets/espada-logo.png" alt=""><b>Pokelocke Sword</b><small>Pokémon Espada · Switch</small></button>
+    </div>
+  </div>
+</section>
+
 <section class="vista" id="v-login">
   <div class="login">
     <form id="f-login">
@@ -1074,15 +1119,65 @@
     <div class="portada-arriba">
       <button class="portada-btn nueva cristal-oscuro oculto" type="button" id="p-actualizar">Nueva versión</button>
       <div class="portada-yo cristal-oscuro"><span id="p-avatar" style="display: flex;"></span><span><b id="p-usuario"></b><small id="p-estado"></small></span></div>
+      <button class="portada-btn cristal-oscuro" type="button" data-cambiar-juego>Cambiar de juego</button>
       <button class="portada-btn cristal-oscuro" type="button" id="p-salir"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Cerrar sesión</button>
     </div>
     <div class="portada-izq">
       <button class="redondo-video" type="button" data-sonido aria-label="Silenciar la música"></button>
-      <span>Versión 2.6.0</span>
+      <span>Versión 3.0.0</span>
     </div>
     <div class="portada-jugar">
       <span id="p-progreso"></span>
       <button class="jugar" type="button" id="p-jugar" aria-label="Jugar"><span class="jugar-dentro"><span class="jugar-sub" aria-hidden="true">MEGA POKELOCKE Y</span><span class="jugar-texto">JUGAR</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POKELOCKE SWORD ============ -->
+<section class="vista" id="v-espada">
+  <header>
+    <div class="marca"><img src="/assets/espada-logo.png" alt="Pokelocke Sword"><div class="separador"></div><span class="titulo">Pokelocke Sword</span></div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-neutro" type="button" id="es-portada">Portada</button>
+      <button class="btn btn-neutro" type="button" data-cambiar-juego>Cambiar de juego</button>
+    </div>
+  </header>
+  <div class="espada-cuerpo">
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="espada-vista" id="es-vista"><iframe id="es-iframe" title="Layout de Pokelocke Sword" tabindex="-1"></iframe></div>
+      <p class="suave" style="margin: 0; font-size: 14px;">Layout para OBS (fuente de navegador, 1920×1080): <b id="es-url"></b>. El emulador de Switch todavía no se abre desde Pokelocke: de momento las vidas, el equipo y el siguiente combate se cambian aquí.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="espada-caja">
+        <h2>Jugar con Ryujinx</h2>
+        <ul class="espada-lista">
+          <li id="es-r-emu"><span aria-hidden="true"></span><span>Ryujinx<small></small></span></li>
+          <li id="es-r-claves"><span aria-hidden="true"></span><span>Claves de tu Switch (prod.keys)<small></small></span><button class="btn btn-neutro" type="button" id="es-claves">Carpeta de claves</button></li>
+          <li id="es-r-firmware"><span aria-hidden="true"></span><span>Firmware<small></small></span><button class="btn btn-neutro" type="button" id="es-ryujinx">Abrir Ryujinx</button></li>
+          <li id="es-r-juego"><span aria-hidden="true"></span><span>Pokémon Espada<small></small></span><button class="btn btn-neutro" type="button" id="es-rom">Elegir juego…</button></li>
+        </ul>
+        <button class="btn btn-rojo grande" type="button" id="es-jugar">Jugar</button>
+      </div>
+      <div class="espada-caja">
+        <h2>Vidas</h2>
+        <div class="espada-vidas">
+          <button class="btn btn-icono" type="button" id="es-menos" aria-label="Quitar una vida">−</button>
+          <output id="es-vidas" aria-live="polite"></output>
+          <button class="btn btn-icono" type="button" id="es-mas" aria-label="Sumar una vida">+</button>
+          <span class="suave" id="es-total" style="font-weight: 700;"></span>
+        </div>
+      </div>
+      <div class="espada-caja">
+        <h2><label for="es-combate">Siguiente combate importante</label></h2>
+        <select id="es-combate"></select>
+        <span class="suave" id="es-cap" style="font-size: 14px; font-weight: 700;"></span>
+      </div>
+      <form class="espada-caja" id="es-equipo">
+        <h2>Equipo</h2>
+        <div class="espada-cabecera" aria-hidden="true"><span>N.º Pokédex</span><span>Nombre</span><span>Nivel</span><span></span></div>
+        <div id="es-filas" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        <button class="btn btn-rojo" type="submit" id="es-guardar">Guardar equipo</button>
+      </form>
     </div>
   </div>
 </section>
@@ -1159,7 +1254,7 @@
     <section class="tb-hud tb-carta tb-objetivo" id="tb-objetivo" aria-label="Siguiente objetivo"></section>
     <section class="tb-hud tb-carta tb-marcador" id="tb-marcador" aria-label="Vidas y medallas"></section>
     <div class="tb-hud tb-abajo"><div class="tb-equipo" id="tb-equipo" aria-label="Tu equipo"></div><div class="tb-carta tb-jugar" id="tb-jugar"></div></div>
-    <span class="tb-hud tb-credito">Creado por David Martínez Palacios · Versión 2.6.0</span>
+    <span class="tb-hud tb-credito">Creado por David Martínez Palacios · Versión 3.0.0</span>
   </div>
 
   <footer>
@@ -1811,6 +1906,103 @@ async function api(ruta, datos) {
   actualizar();
   return j;
 }
+
+// ---------- juego base: Mega Pokelocke Y o Pokelocke Sword (se elige al entrar) ----------
+let eligiendo = true;                               // al abrir Pokelocke, primero se elige el juego
+document.querySelectorAll('img[src="/assets/logo.png"]').forEach((i) => { if (!i.closest('#v-elegir')) i.dataset.logoBase = ''; });
+function aplicarBase(b) {
+  if (document.body.dataset.base === b) return;
+  document.body.dataset.base = b;
+  const es = b === 'espada';
+  document.querySelectorAll('img[data-logo-base]').forEach((i) => { i.src = es ? '/assets/espada-logo.png' : '/assets/logo.png'; i.alt = es ? 'Pokelocke Sword' : 'Mega Pokelocke Y'; });
+  const video = $('v-fondo'), src = es ? '/assets/portada-espada.mp4' : '/assets/portada.mp4';
+  if (video.getAttribute('src') !== src) {
+    video.setAttribute('src', src);
+    if (vistaActual === 'login' || vistaActual === 'portada') video.play().catch(() => {});
+  }
+  document.querySelector('.jugar-sub').textContent = es ? 'POKELOCKE SWORD' : 'MEGA POKELOCKE Y';
+  document.title = es ? 'Pokelocke Sword' : 'Mega Pokelocke Y';
+}
+function pintarElegir(e) {
+  document.querySelectorAll('[data-elegir]').forEach((b) => {
+    const ultima = b.dataset.elegir === (e.base || 'y');
+    b.classList.toggle('ultima', ultima);
+    b.querySelector('.marca-ultima').classList.toggle('oculto', !ultima);
+  });
+}
+document.querySelectorAll('[data-elegir]').forEach((b) => {
+  b.onclick = async () => {
+    eligiendo = false; enPortada = true;
+    await api('/api/ajustes', {base: b.dataset.elegir});
+  };
+});
+document.querySelectorAll('[data-cambiar-juego]').forEach((b) => { b.onclick = () => { eligiendo = true; actualizar(); }; });
+
+// ---------- Pokelocke Sword: el layout y lo que se lleva a mano ----------
+let espadaEquipoSucio = false, espadaPintado = '';
+function filaEspada(i, p) {
+  return `<div class="espada-fila" data-hueco="${i}">
+    <input type="number" min="1" max="999" inputmode="numeric" aria-label="Número de Pokédex del hueco ${i + 1}" value="${p ? esc(p.especie) : ''}" data-campo="especie">
+    <input maxlength="20" aria-label="Nombre del hueco ${i + 1}" value="${p ? esc(p.nombre) : ''}" data-campo="nombre">
+    <input type="number" min="1" max="100" inputmode="numeric" aria-label="Nivel del hueco ${i + 1}" value="${p && p.nivel ? esc(p.nivel) : ''}" data-campo="nivel">
+    <label class="muerto"><input type="checkbox" data-campo="muerto"${p && p.muerto ? ' checked' : ''}> Muerto</label>
+  </div>`;
+}
+function escalarVistaEspada() {
+  const caja = $('es-vista');
+  $('es-iframe').style.transform = `scale(${caja.clientWidth / 1920})`;
+}
+window.addEventListener('resize', escalarVistaEspada);
+function pintarRyujinx(e) {
+  const r = e.espada.ryujinx;
+  const fila = (id, ok, texto) => { $(id).className = ok ? 'si' : 'no'; $(id).firstElementChild.textContent = ok ? '✓' : '!'; $(id).querySelector('small').textContent = texto; };
+  fila('es-r-emu', r.instalado, r.instalado ? 'Listo, en modo portable' : 'Falta en tools/ryujinx');
+  fila('es-r-claves', r.claves, r.claves ? 'Puestas' : 'Sácalas de tu Switch y ponlas en la carpeta');
+  fila('es-r-firmware', r.firmware, r.firmware ? 'Instalado' : 'En Ryujinx: Herramientas › Instalar firmware');
+  fila('es-r-juego', r.rom_existe, r.rom ? (r.rom_existe ? r.rom.split(/[\\/]/).pop() : 'No encuentro el archivo: elígelo otra vez') : 'Tu copia en NSP o XCI');
+  $('es-claves').disabled = $('es-ryujinx').disabled = $('es-rom').disabled = !r.instalado;
+  $('es-jugar').disabled = !(r.instalado && r.claves && r.rom_existe) || r.cargando !== null;
+  $('es-jugar').textContent = r.cargando !== null ? `Abriendo el juego… ${r.cargando} s` : r.jugando ? 'Ir al juego' : 'Jugar';
+}
+$('es-claves').onclick = () => api('/api/espada/claves');
+$('es-ryujinx').onclick = () => api('/api/espada/jugar', {juego: false});
+$('es-rom').onclick = () => api('/api/espada/rom');
+$('es-jugar').onclick = () => api('/api/espada/jugar', {juego: true});
+function pintarEspada(e) {
+  const s = e.espada;
+  pintarRyujinx(e);
+  if (!$('es-iframe').getAttribute('src')) { $('es-iframe').setAttribute('src', '/overlay'); $('es-url').textContent = location.origin + '/overlay'; }
+  escalarVistaEspada();
+  $('es-vidas').textContent = s.vidas;
+  $('es-total').textContent = `de ${s.vidas_iniciales}`;
+  $('es-menos').disabled = s.vidas <= 0; $('es-mas').disabled = s.vidas >= s.vidas_iniciales;
+  const firma = JSON.stringify(s.combates);
+  if (espadaPintado !== firma) {
+    espadaPintado = firma;
+    $('es-combate').innerHTML = s.combates.map((c, i) => `<option value="${i}">${esc(c.nombre)} · ${esc(c.detalle)}</option>`).join('');
+  }
+  if (document.activeElement !== $('es-combate')) $('es-combate').value = String(s.combate.indice);
+  $('es-cap').textContent = `Level cap: ${s.combate.cap}`;
+  if (!espadaEquipoSucio) $('es-filas').innerHTML = s.equipo.map((p, i) => filaEspada(i, p)).join('');
+}
+$('es-menos').onclick = () => api('/api/espada', {vidas: (ultimo.espada.vidas || 0) - 1});
+$('es-mas').onclick = () => api('/api/espada', {vidas: (ultimo.espada.vidas || 0) + 1});
+$('es-combate').onchange = () => api('/api/espada', {combate: Number($('es-combate').value)});
+$('es-filas').addEventListener('input', () => { espadaEquipoSucio = true; });
+$('es-equipo').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const equipo = [...document.querySelectorAll('#es-filas .espada-fila')].map((f) => {
+    const v = (c) => f.querySelector(`[data-campo="${c}"]`);
+    const especie = Number(v('especie').value);
+    if (!especie) return null;
+    return {especie, nombre: v('nombre').value.trim(), nivel: v('nivel').value ? Number(v('nivel').value) : null, muerto: v('muerto').checked};
+  });
+  $('es-guardar').disabled = true;
+  const r = await api('/api/espada', {equipo});
+  $('es-guardar').disabled = false;
+  if (!r.error) espadaEquipoSucio = false;
+};
+$('es-portada').onclick = () => { enPortada = true; actualizar(); };
 
 let vistaActual = null;
 function vista(nombre) {
@@ -5130,12 +5322,14 @@ $('lg-cerrar').onclick = () => $('log-fondo').classList.add('oculto');
 
 function pintar(e) {
   ultimo = e;
-  sonar(e.jugando);
+  sonar(e.jugando || e.espada_jugando);
   const t = e.tarea;
   pintarOnline(e.online);
   pintarNotas(e.online);
   pintarVersion(e.online);
   if (document.activeElement !== $('op-ligero')) $('op-ligero').checked = !!e.ligero;
+  aplicarBase(e.base || 'y');
+  if (eligiendo && !(e.jugando && e.activo)) { cerrarModal(); vista('elegir'); pintarElegir(e); return; }
   // sin sesión: el login, salvo que la cuenta esté guardada (entonces Pokelocke vuelve a entrar solo y se ve la portada)
   if (!e.online.sesion && !e.online.recordada && !sinConexion && !(e.jugando && e.activo)) {
     if (hex.abierto && !hex.remoto) { /* el PokéHex propio sigue abierto */ } else {
@@ -5169,6 +5363,7 @@ function pintar(e) {
   if (preparando) { vista('preparar'); return; }
   if (torneo.abierto) { vista('torneo'); return; }
   if (combate.abierto) { vista('combate'); return; }
+  if (e.base === 'espada') { vista('espada'); pintarEspada(e); return; }
   vista('biblioteca');
   pintarBiblioteca(e);
 }
@@ -5200,7 +5395,7 @@ function ponerSonido() {
 }
 function sonar(jugando) {
   try { if (VS.activa || CB.abierto) { musica.pause(); musicaPortada.pause(); return; } } catch (err) { /* aún cargando */ }   // suena la del combate
-  const portada = hayMusicaPortada && (vistaActual === 'login' || vistaActual === 'portada');
+  const portada = hayMusicaPortada && (vistaActual === 'login' || vistaActual === 'portada' || vistaActual === 'elegir');
   const suena = portada ? musicaPortada : musica, calla = portada ? musica : musicaPortada;
   calla.pause();
   if (jugando || !$('op-video').paused) suena.pause();    // ni con el juego abierto ni encima de la voz del vídeo de normas

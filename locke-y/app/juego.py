@@ -314,6 +314,26 @@ def cifrar(claro):
     return claro[:8] + _xor(b''.join(bloques), ec), _xor(claro[232:], ec)   # PS y estado (22 o 28 bytes)
 
 
+def claros_equipo(rpc):
+    """Los seis huecos del equipo, descifrados (con sus estadísticas)."""
+    leer_equipo(rpc)
+    if getattr(rpc, 'equipo', None) is None:
+        return []
+    return [descifrar(rpc.leer(rpc.equipo + i * PASO_HUECO, 232), rpc.leer(rpc.equipo + i * PASO_HUECO + DESPL_STATS, 22))
+            for i in range(6)]
+
+
+def cambiar_hueco(rpc, i, antes, nuevo):
+    """Cambia un Pokémon del equipo solo si sigue siendo exactamente el de antes y fuera de combate. Devuelve si lo ha hecho."""
+    base = rpc.equipo + i * PASO_HUECO
+    bloque, stats = cifrar(nuevo)
+    if en_combate(rpc) or descifrar(rpc.leer(base, 232), rpc.leer(base + DESPL_STATS, 22)) != antes:
+        return False
+    rpc.escribir(base + DESPL_STATS, stats)
+    rpc.escribir(base, bloque)
+    return descifrar(rpc.leer(base, 232), rpc.leer(base + DESPL_STATS, 22)) == nuevo
+
+
 def curado(claro):
     """Copia del Pokémon con los PS al máximo, sin estado y con los PP llenos. Los debilitados (0 PS)
     y los huevos se quedan como están: en un locke no se reviven."""

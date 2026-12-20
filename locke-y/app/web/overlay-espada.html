@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Overlay en directo · Pokelocke Sword</title>
+<link rel="icon" href="/assets/icono.png">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#061128}
+*{box-sizing:border-box}
+#raiz{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:'Barlow Semi Condensed',sans-serif;color:#fff}
+.a{position:absolute}
+.tarjeta{position:relative;width:226px;height:221px;overflow:hidden;border:2px solid #35B6FF;border-radius:24px 6px 24px 6px;background:#0A1330;box-shadow:0 0 18px #35B6FF}
+.tarjeta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tarjeta .sombra{position:absolute;left:0;right:0;bottom:0;height:84px;background:linear-gradient(rgba(4,6,13,0),rgba(4,6,13,.95))}
+.tarjeta .nv{position:absolute;right:8px;top:8px;padding:1px 8px;border-radius:10px 3px 10px 3px;background:#0A1330;font-size:20px;font-weight:700}
+.tarjeta .nombre{position:absolute;left:6px;right:6px;bottom:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-family:Bungee,sans-serif;font-size:27px;line-height:32px;text-shadow:0 0 8px #35B6FF,0 2px 0 #000}
+.tarjeta.vacia{border-style:dashed;box-shadow:none;opacity:.55}
+.tarjeta.muerto img{filter:grayscale(1) brightness(.45)}
+.digito{position:relative;width:58px;height:80px;display:flex;align-items:center;justify-content:center;border:3px solid #000;border-radius:8px;background:#18203A;font-family:Bungee,sans-serif;font-size:52px;color:#FFD23F}
+.digito i{position:absolute;left:0;right:0;top:36px;height:3px;background:#000}
+.panel{background:#35B6FF;border-radius:24px 6px 24px 6px;box-shadow:0 0 18px #35B6FF}
+.panel>.dentro{position:absolute;inset:3px;background:#0A1330;border-radius:21px 4px 21px 4px}
+</style>
+</head><body>
+<div id="raiz">
+  <img class="a" src="/assets/espada-fondo.jpg" alt="" style="left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+
+  <!-- pantalla del juego: hueco 1414x793 en x=23, y=23 (dentro del marco blanco de 3 px) -->
+  <div class="a" style="left:20px;top:20px;width:1420px;height:799px;border:3px solid #fff">
+    <div class="hueco" style="width:100%;height:100%;background:#02040C"></div>
+  </div>
+
+  <!-- equipo -->
+  <div class="a" id="equipo" style="left:20px;top:839px;width:1420px;height:221px;display:flex;justify-content:space-between"></div>
+
+  <!-- siguiente combate importante -->
+  <div class="a panel" style="z-index:1;left:1460px;top:244px;width:440px;height:150px">
+    <div class="dentro" style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:4px">
+        <span style="color:#7FDBFF;font-size:17px;line-height:22px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Siguiente combate importante</span>
+        <span id="c-nombre" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Bungee,sans-serif;font-size:34px;line-height:40px;text-shadow:0 0 8px #35B6FF"></span>
+        <span id="c-detalle" style="color:#C9D6F2;font-size:18px;line-height:22px;font-weight:600"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+        <span style="font-size:16px;line-height:20px;font-weight:700;text-transform:uppercase">Level cap</span>
+        <div style="display:flex;gap:6px"><div class="digito"><span id="c-d1"></span><i></i></div><div class="digito"><span id="c-d2"></span><i></i></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- logo (las patas del lobo se meten por detrás del panel del combate) -->
+  <img class="a" src="/assets/espada-logo.png" alt="Pokelocke Sword" style="left:1450px;top:14px;width:460px;height:258px">
+
+  <!-- vidas -->
+  <div class="a panel" style="left:1460px;top:410px;width:440px;height:650px">
+    <div class="dentro" style="padding:14px 20px 20px;display:flex;flex-direction:column;justify-content:space-between">
+      <img src="/assets/espada-grabado.png" alt="" style="position:absolute;left:0;top:0;width:434px;height:644px;opacity:.35">
+      <div style="position:relative;display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:baseline;gap:12px">
+          <span id="v-numero" style="font-family:Bungee,sans-serif;font-size:80px;line-height:82px"></span>
+          <span style="font-size:34px;font-weight:700;color:#C9D6F2">vidas</span>
+        </div>
+        <img src="/assets/vial.png" alt="Vial" style="width:51px;height:66px;image-rendering:pixelated">
+      </div>
+      <div id="corazones" style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 0;justify-items:center"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ?capa=1: la capa que va encima del emulador; el hueco lleva el color que Windows vuelve transparente
+if (new URLSearchParams(location.search).has('capa')) {
+  document.querySelectorAll('.hueco').forEach((h) => { h.style.background = '#ff00ff'; });
+}
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+// corazón de 13x12 píxeles: borde, rojo, sombra y brillo
+const CORAZON = ['M2 0h3v1h-3zM8 0h3v1h-3zM1 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM12 3h1v1h-1zM0 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM2 7h1v1h-1zM10 7h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM5 10h1v1h-1zM7 10h1v1h-1zM6 11h1v1h-1z',
+  'M2 1h3v1h-3zM8 1h3v1h-3zM1 2h1v1h-1zM4 2h2v1h-2zM7 2h5v1h-5zM1 3h1v1h-1zM3 3h9v1h-9zM1 4h10v1h-10zM1 5h10v1h-10zM2 6h8v1h-8zM3 7h6v1h-6zM4 8h4v1h-4zM5 9h2v1h-2z',
+  'M11 4h1v1h-1zM11 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM7 9h1v1h-1zM6 10h1v1h-1z', 'M2 2h2v1h-2zM2 3h1v1h-1z'];
+const VIVA = ['#000', '#E3262E', '#A3121F', '#FFF'], PERDIDA = ['#000', '#26335C', '#1B2547', '#3A4A7A'];
+const corazon = (c) => `<svg width="78" height="72" viewBox="0 0 13 12" shape-rendering="crispEdges" aria-hidden="true">${CORAZON.map((d, i) => `<path d="${d}" fill="${c[i]}"/>`).join('')}</svg>`;
+
+let pintado = '';
+function pintar(e) {
+  const s = e.espada || {};
+  const firma = JSON.stringify(s);
+  if (firma === pintado) return;
+  pintado = firma;
+  const total = s.vidas_iniciales || 25, vidas = Math.max(0, Math.min(total, s.vidas ?? total));
+  $('v-numero').textContent = vidas;
+  $('corazones').innerHTML = Array.from({length: total}, (_, i) => corazon(i < vidas ? VIVA : PERDIDA)).join('');
+  const c = s.combate || {};
+  $('c-nombre').textContent = c.nombre || '—';
+  $('c-detalle').textContent = c.detalle || '';
+  const cap = String(c.cap ?? '').padStart(2, '0').slice(-2);
+  $('c-d1').textContent = cap[0]; $('c-d2').textContent = cap[1];
+  const eq = (s.equipo || []).concat([null, null, null, null, null, null]).slice(0, 6);
+  $('equipo').innerHTML = eq.map((p) => p && p.especie
+    ? `<div class="tarjeta${p.muerto ? ' muerto' : ''}"><img src="/arte/${Number(p.especie)}" alt="${esc(p.nombre)}"><div class="sombra"></div>`
+      + `<span class="nv">Nv. ${esc(p.nivel ?? '—')}</span><span class="nombre">${esc(p.nombre)}</span></div>`
+    : '<div class="tarjeta vacia"></div>').join('');
+}
+
+async function actualizar() {
+  try { pintar(await (await fetch('/api/estado')).json()); } catch (err) { /* Pokelocke está cerrado */ }
+}
+if (window.ESTADO) pintar(window.ESTADO); else actualizar();
+setInterval(actualizar, 1000);
+</script>
+</body></html>

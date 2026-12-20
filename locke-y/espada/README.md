@@ -7,8 +7,11 @@ Layout elegido: **Q** (pantalla del juego 1420x799 a la izquierda, equipo en 6 t
 - `assets/fondo-espada-1920x1080.jpg`: fondo generado con Firefly (el lobo azul con la tormenta).
 - `referencias/maqueta-espada.png` y `prompts-firefly.md`: composición y prompts para generar las piezas de interfaz en Firefly.
 - El vial y su tecla E son los de Pokelocke (`locke-y/assets/vial.png`).
+- `assets/logo/`: logo «Pokelocke Sword · El más fuerte» de Firefly (`logo-firefly-original.png`), sin fondo (`logo-espada.png`) y recortado bajo el rótulo para el layout (`logo-espada-layout.png`, 440x222 arriba a la derecha; el bloque del líder y el de vidas bajan 50 px).
 
 Decisiones del diseño:
 - Solo se muestra el **siguiente líder**, con su dibujo ocupando la tarjeta y sobresaliendo por arriba, y el **level cap** abajo a la izquierda como contador de dos dígitos. Cambia de líder al avanzar.
 - 25 vidas en una cuadrícula de 5x5. Los fan arts del equipo van en las 6 tarjetas.
 - Los level caps del diseño (14 a 56) son inventados, hay que poner los reales.
+
+Cambio del 2026-12-20: fuera la tarjeta del líder con su dibujo. El panel derecho queda así: logo entero (`assets/logo/logo-espada-entero.png`, 460x258), contenedor «Siguiente combate importante» con nombre, detalle y level cap (440x150; se elige en el ajuste `combate`: los 8 líderes y Leon) y panel de vidas más alto (440x618, corazones de 78 px).

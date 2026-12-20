@@ -791,3 +791,66 @@ Hechas con Gemini Nano Banana 2 editando SIEMPRE la misma base (no generando de 
   «Previa» a la derecha. Normas, cláusula séptima. Pruebas: app/test_nueve.py (300 torneos al azar). Visto en capturas
   de Edge sin abrir la app; falta que el anfitrión instale la versión para que el servidor lo tenga.
 
+
+== 2.6.1 (2026-12-12): megaevolucionar en el combate en línea ==
+- Avisaron de que la habilidad de la mega «sale pero no se activa». En realidad el motor del servidor se rompía al
+  megaevolucionar (pbMegaEvolve): faltaba $stats (lo cuenta) y pbGetMegaRingName mira la mochila ($bag), que no hay.
+  carga.rb crea $stats = GameStats.new y BatallaRed#pbGetMegaRingName da el nombre del objeto MEGARING.
+- Probado con el motor suelto (ruby motor.rb): Mega Charizard Y saca Sequía (sol y Rayo Solar sin cargar) y Mega
+  Gyarados, Rompemoldes. Falta que el anfitrión instale la versión para que el servidor lo tenga.
+- Lo que de verdad decían (aclarado): con dos partidas randomizadas distintas, la mega usaba la habilidad de la mega
+  del juego ORIGINAL, no la de la partida de su dueño. Ahora pokehex.Datos lee las megas del log («Charizard-Mega-Y»,
+  entradas 722+) en Datos.megas[especie] = [[3 habilidades] por mega, en orden X, Y]; guardado.py manda en el perfil
+  'habilidad_mega' (la del hueco de habilidad del Pokémon, PK6 0x15 -> 'hab_hueco'); online._perfil lo deja pasar,
+  motor_ostinato lo traduce y motor.rb lo guarda en el Pokemon (@ost_habs_mega) y lo devuelve en Pokemon#ability_id
+  mientras sea mega (no vale ponerlo en makeMega: pbMegaEvolve vuelve a poner la forma y eso borra la habilidad).
+- Probado con las partidas 9bc3b91ae1 (anfitrión) y cee0620430 (invitado): Mega Gyarados -> Sequía (saca el sol) y
+  Mega Charizard Y -> Entusiasmo (sin sol); partida entera simulada hasta el final sin errores.
+- /equipo (http, PUERTO_SERVIDOR): sirve Equipo_Pokelocke.html de la carpeta de Pokelocke.exe (la presentación del
+  equipo de David, Descargas\Equipo_Pokelocke.html) para pasarla por Discord: http://pokelocke-david.duckdns.org:8766/equipo.
+  Solo va con el servidor encendido. Si cambia la presentación, copiar el HTML otra vez a %LOCALAPPDATA%\Pokelocke.
+
+== 2.6.2 (2026-12-13): la mega, ya puesta ==
+- El aviso de las megas era de los combates en CITRA, no del combate en línea (lo de la 2.6.1 arregla solo este). En
+  Citra la habilidad normal viaja en el PK6, pero la de la mega sale de la ROM al megaevolucionar; parece que manda la
+  del que crea el combate (sin confirmar). Igualar las megas en todas las ROMs: descartado por David, cada uno la suya.
+- Lo que pidió: el que lleva su megapiedra va SIEMPRE ya megaevolucionado, sin botón. locke.megas_puestas (cada 3 s,
+  tras 4 s fuera de combate y dos lecturas iguales) pone en memoria la forma (PK6 0x1D >> 3), la habilidad del hueco en
+  SU ROM (log) y las estadísticas. pokehex.PIEDRAS_MEGA, forma_mega, con_forma, megas_equipo; juego.cambiar_hueco.
+  Una sola por equipo (el primero con piedra); sin la piedra, vuelve a la normal. Se apunta en la actividad ('mega').
+- Medido con Tyranitar: en la partida guardada no vale, el juego quita la forma mega al cargar. En memoria sí: sale de
+  mega en un combate salvaje y la conserva al acabar. SIN PROBAR: un combate contra otro jugador por Citra.
+- En a/2/1/8 (personal) el número del log NO es la posición de la mega: es el índice de formas de la especie (0x1C).
+
+
+== 3.0.0 (2026-12-20): POKELOCKE SWORD — ELEGIR JUEGO AL ENTRAR, LAYOUT DE ESPADA Y RYUJINX (fases 1, 2 y 4) ==
+--------------------------------------------------------------------------------------
+- Al abrir Pokelocke sale primero «¿A qué Pokelocke juegas?» (vista v-elegir de app.html): Mega Pokelocke Y o
+  Pokelocke Sword. Se guarda en biblioteca.json, ajustes.base ('y' | 'espada'), y la tarjeta de la última vez va
+  marcada. «Cambiar de juego» en la portada y en el panel de Espada vuelve a esa pantalla. Jugando a Y no sale.
+- Con Espada: logos de assets/espada-logo.png (en todos los img de logo.png, por data-logo-base), vídeo de portada
+  assets/portada-espada.mp4 (Twilight Wings ep. 2, 720p sin sonido, el que dio David), JUGAR lleva al panel v-espada
+  (vista previa del layout + vidas, siguiente combate y equipo a mano) en vez de a la biblioteca de Y.
+- Servidor: app/espada.py (base, combates con level caps PROVISIONALES, estado y cambiar), /api/ajustes {base},
+  /api/espada {vidas, combate, equipo}, foto_estado lleva 'base' y 'espada', y /overlay sirve overlay-espada.html
+  si la base es Espada (también la capa ?capa=1, con el hueco del juego en #ff00ff: 1414x793 en 23,23).
+- Layout de Espada (web/overlay-espada.html) = el diseño «Pokelocke Espada · Overlay» de Claude Design
+  (https://claude.ai/artifact/4s1dxc8NnjfzSDyD3seizv); piezas en locke-y/espada/ y copiadas a assets/espada-*.
+- Pruebas: bloque «Pokelocke Sword» de test_app.py.
+- PENDIENTE: fase 3 (leer vidas/equipo del emulador) y fase 4 (abrir un emulador de Switch portable en el hueco del
+  layout; las claves, el firmware y el juego los pone David). Los level caps reales.
+- FASE 4 (2026-12-20): Ryujinx 1.3.3 portable en tools/ryujinx/publish (zip que dio David; sus datos en publish/portable:
+  prod.keys en portable/system, firmware se instala desde el propio Ryujinx). app/ryujinx.py lo abre en su propio
+  proceso (comun.vivo['ryujinx'], aparte de Citra: nada de Y lo mira) y encajar() mueve la ventana para que la ventana
+  hija del juego caiga justo en el hueco (23,23 1414x793 escalado con comun.encaje()); la capa (main.py --capa) pinta
+  el layout de Espada encima. Panel v-espada: caja «Jugar con Ryujinx» (claves, firmware, juego, Jugar).
+  Rutas /api/espada/rom|jugar|claves. El instalador lleva Ryujinx SIN portable/. SIN PROBAR con el juego de verdad:
+  el encaje por ventana hija es la parte que más puede fallar (si Ryujinx no usa hija, la capa tapará mal).
+- 2026-12-20: David dio claves 23.5.0, firmware 23.5.0 y Pokémon ESCUDO (no Espada; mismo locke). prod.keys y title.keys
+  ya en tools/ryujinx/publish/portable/system. Firmware descomprimido en C:\Users\ASUS\Juegos\Switch\Firmware-23.5.0
+  (se instala desde Ryujinx: Herramientas > Instalar firmware). Juego en C:\Users\ASUS\Juegos\Switch\Pokemon Shield\JUEGO
+  y la actualización v1.3.2 en ...\UPDATE v1.3.2 (se añade en Ryujinx: clic derecho > Actualizaciones del juego).
+- 2026-12-20 (b): firmware instalado a mano como lo hace Ryujinx (portable/bis/system/Contents/registered/<id>.nca/00,
+  quitando «.cnmt» del nombre); Ryujinx muestra «Firmware Version: 23.5.0». OJO: al abrirlo se autoactualizó de 1.3.3
+  a 1.4.0 (.NET 10). En portable/Config.json: update_checker_type "Off", game_dirs = carpeta JUEGO y autoload_dirs =
+  UPDATE v1.3.2 (Ryujinx ya reconoce el juego 01008db008c2c000 y carga la actualización). Copia previa en Config.json.bak.

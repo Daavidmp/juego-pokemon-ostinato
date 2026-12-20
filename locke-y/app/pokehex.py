@@ -53,6 +53,7 @@ class Datos:
     def __init__(self, tools, registro=None):
         self.tools = Path(tools)
         self.base, self.habilidad, self.tipos, self.movs = {}, {}, {}, {}
+        self.megas, self.megas_base, nombres = {}, {}, {}
         en = [l.strip().lower() for l in (DATOS / 'Abilities_en.txt').read_text(encoding='utf-8-sig').splitlines()]
         if registro and Path(registro).exists():
             for l in Path(registro).read_text(encoding='utf-8', errors='ignore').splitlines():
@@ -64,6 +65,17 @@ class Datos:
                     resto = l.split('|')[9:12]                                       # sus 3 habilidades (randomizadas)
                     if len(resto) == 3 and int(m[1]) not in self.habilidad:
                         self.habilidad[int(m[1])] = [en.index(h.strip().lower()) if h.strip().lower() in en else 0 for h in resto]
+                    nombres[l.split('|')[1].strip().lower()] = int(m[1])
+                # las megas (entradas 722+, «Charizard-Mega-Y»): sus 3 habilidades randomizadas, por especie y en orden
+                # (X antes que Y); el motor de Ostinato las pone al megaevolucionar (2.6.1)
+                elif m and '-mega' in l.split('|')[1].lower():
+                    base = nombres.get(l.split('|')[1].strip().lower().split('-mega')[0])
+                    resto = l.split('|')[9:12]
+                    if base and len(resto) == 3:
+                        habs = [en.index(h.strip().lower()) if h.strip().lower() in en else 0 for h in resto]
+                        self.megas.setdefault(base, []).append([h or habs[0] for h in habs])     # «--»: la primera, como en la ROM
+                        ps, at, de, ate, dee, ve = map(int, m.groups()[2:])
+                        self.megas_base.setdefault(base, []).append((ps, at, de, ve, ate, dee))
             # lo que viene después en el registro: los movimientos por nivel randomizados (los huevos y los Pokémon nuevos
             # salen con estos, no con los del juego original, que casi siempre son de su tipo) y el parche de la 1.2.4
             # que cambia Superguarda por otra habilidad
@@ -205,7 +217,7 @@ def detalle(claro):
     return {
         **p,
         'especie_nombre': _nombre('especies', p['especie']),
-        'objeto': u16(0x0A), 'exp': u32(0x10), 'habilidad': claro[0x14],
+        'objeto': u16(0x0A), 'exp': u32(0x10), 'habilidad': claro[0x14], 'hab_hueco': {2: 1, 4: 2}.get(claro[0x15], 0),
         'naturaleza': claro[0x1C], 'sexo': (claro[0x1D] >> 1) & 3, 'forma': claro[0x1D] >> 3,
         'evs': list(claro[0x1E:0x24]),
         'movimientos': [u16(0x5A + 2 * k) for k in range(4)],
@@ -303,6 +315,59 @@ def aplicar(claro, c, datos):
     put16(0xF0, ps)
     put16(0x06, sum(struct.unpack_from('<112H', d, 0x08)) & 0xFFFF)
     return bytes(d)
+
+
+# ---------- megas ya puestas (2.6.2) ----------
+# La megapiedra de cada uno: objeto -> (especie, forma). Solo las de X/Y
+PIEDRAS_MEGA = {656: (94, 1), 657: (282, 1), 658: (181, 1), 659: (3, 1), 660: (6, 1), 661: (9, 1), 662: (150, 1), 663: (150, 2),
+                664: (257, 1), 665: (308, 1), 666: (229, 1), 667: (306, 1), 668: (354, 1), 669: (248, 1), 670: (212, 1),
+                671: (127, 1), 672: (142, 1), 673: (448, 1), 674: (460, 1), 675: (115, 1), 676: (130, 1), 677: (359, 1),
+                678: (6, 2), 679: (65, 1), 680: (214, 1), 681: (303, 1), 682: (310, 1), 683: (445, 1), 684: (380, 1), 685: (381, 1)}
+
+
+def forma_mega(claro):
+    """La forma mega que le toca por la piedra que lleva (1 o 2), o 0 si no lleva la suya."""
+    especie, objeto = struct.unpack_from('<HH', claro, 0x08)
+    suya, forma = PIEDRAS_MEGA.get(objeto, (0, 0))
+    return forma if suya == especie else 0
+
+
+def con_forma(claro, forma, datos):
+    """Copia del PK6 con esa forma (0 normal, 1-2 mega), con la habilidad y las estadísticas que tiene en la ROM de esta
+    partida. Los PS no cambian: son los mismos en las megas. None si ya está así o si faltan los datos de la ROM."""
+    especie = struct.unpack_from('<H', claro, 0x08)[0]
+    megas = datos.megas_base.get(especie, [])
+    if not megas or not 0 <= forma <= len(megas) or especie not in datos.habilidad or especie not in datos.base:
+        return None
+    hueco = {2: 1, 4: 2}.get(claro[0x15], 0)
+    habs = datos.megas[especie][forma - 1] if forma else datos.habilidad[especie]
+    hab = habs[hueco] or habs[0]
+    if not hab or claro[0x1D] >> 3 == forma and (claro[0x14] == hab or not forma):
+        return None                                        # la normal ya puesta no se toca: puede llevar otra a propósito
+    d = bytearray(claro)
+    d[0x1D] = (d[0x1D] & 7) | forma << 3
+    d[0x14] = hab
+    ivs = [(struct.unpack_from('<I', d, 0x74)[0] >> (5 * k)) & 31 for k in range(6)]
+    stats = calcular_stats(megas[forma - 1] if forma else datos.base[especie], ivs, list(d[0x1E:0x24]), d[0xEC], d[0x1C], especie)
+    struct.pack_into('<5H', d, 0xF4, *stats[1:])
+    struct.pack_into('<H', d, 0x06, sum(struct.unpack_from('<112H', d, 0x08)) & 0xFFFF)
+    return bytes(d)
+
+
+def megas_equipo(claros, datos):
+    """Qué cambiar en el equipo: {hueco: PK6 nuevo}. El primero que lleva su megapiedra va de mega (solo uno por equipo,
+    como en un combate) y cualquier otro que siga con la forma mega vuelve a la normal."""
+    cambios, puesta = {}, False
+    for i, c in enumerate(claros):
+        p = juego.pokemon(c)
+        if not p or p['huevo'] or p['especie'] not in datos.megas_base or not 1 <= p['nivel'] <= 100:
+            continue
+        forma = 0 if puesta else forma_mega(c)
+        puesta = puesta or forma > 0
+        nuevo = con_forma(c, forma, datos)
+        if nuevo:
+            cambios[i] = nuevo
+    return cambios
 
 
 # ---------- las MT de cada partida ----------

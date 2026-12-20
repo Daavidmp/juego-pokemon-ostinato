@@ -58,6 +58,50 @@ ver(post('/api/quitar', {'id': 'abc123'}, tipo='text/plain')[0] == 403, 'una web
 ver(post('/api/quitar', {'id': 'abc123'}, host='malo.ejemplo.com')[0] == 403, 'otro Host (DNS rebinding) se rechaza')
 s, r = post('/api/quitar', {'id': '../..'})
 ver(s == 400 and fuera.exists() and comun.DATOS.exists(), 'quitar con id «../..» no borra nada')
+
+print('Pokelocke Sword')
+import espada
+
+
+def get(ruta):
+    c = http.client.HTTPConnection('127.0.0.1', srv.server_port, timeout=5)
+    c.request('GET', ruta, headers={'Host': f'127.0.0.1:{srv.server_port}'})
+    r = c.getresponse()
+    return r.status, r.read()
+
+
+s, r = post('/api/ajustes', {'base': 'espada'})
+ver(s == 200 and r.get('base') == 'espada' and espada.base() == 'espada', 'elegir Pokelocke Sword al entrar se guarda')
+ver(post('/api/ajustes', {'base': 'x'})[0] == 400 and espada.base() == 'espada', 'un juego que no existe se rechaza')
+s, r = post('/api/espada', {'vidas': 99, 'combate': 3, 'equipo': [{'especie': 831, 'nombre': 'Wooloo', 'nivel': 150}, None]})
+ver(s == 200 and r['vidas'] == 25 and r['combate']['nombre'] == 'Bea' and len(r['equipo']) == 6
+    and r['equipo'][0] == {'especie': 831, 'nombre': 'Wooloo', 'nivel': 100, 'muerto': False}, 'vidas, combate y equipo de Espada, con sus límites')
+ver(post('/api/espada', {'equipo': [{'especie': 5000}]})[0] == 400 and espada.estado()['equipo'][0]['especie'] == 831, 'un número de Pokédex imposible se rechaza y no cambia nada')
+ver(post('/api/espada', {'vidas': -3})[1]['vidas'] == 0, 'las vidas no bajan de 0')
+ver(b'Pokelocke Sword' in get('/overlay')[1], 'con Espada elegido, /overlay es el layout de Espada')
+post('/api/ajustes', {'base': 'y'})
+ver(b'Mega Pokelocke Y' in get('/overlay')[1] and espada.base() == 'y', 'y con Y elegido, el de siempre')
+comun.biblio.pop('espada', None)
+import ryujinx
+ver(ryujinx.exe() is None or ryujinx.portable() == ryujinx.exe().parent / 'portable', 'Ryujinx guarda sus datos en su carpeta portable')
+falso = tmp / 'espada.nsp'
+falso.write_bytes(b'x')
+claves_antes = ryujinx.hay_claves
+ryujinx.hay_claves = lambda: False
+def rechaza_ryu(rom):
+    try:
+        ryujinx.lanzar(rom)
+    except RuntimeError:
+        return not ryujinx.jugando()
+    return False
+ver(ryujinx.exe() is None or (rechaza_ryu(str(tmp / 'no-existe.nsp')) and rechaza_ryu(str(falso))), 'sin el juego o sin las claves, Ryujinx no se abre')
+ryujinx.hay_claves = claves_antes
+encaje_antes = comun.encaje
+comun.encaje = lambda: (2560 / 1920, 0, 0)
+ver(ryujinx.hueco_en_pantalla() == (31, 31, 1885, 1057), 'el hueco del juego, escalado a un monitor de 2560x1440')
+comun.encaje = encaje_antes
+s_ryu = ryujinx.estado(str(falso))
+ver(s_ryu['rom_existe'] and not s_ryu['jugando'] and s_ryu['cargando'] is None, 'el estado de Ryujinx para el panel')
 import pokehex
 ver(len(pokehex.LEGENDARIOS) == 54 and {150, 151, 382, 489, 493, 494, 649, 716, 721} <= pokehex.LEGENDARIOS and not {25, 133, 373, 445, 637, 715} & pokehex.LEGENDARIOS, 'la lista de legendarios y singulares está completa')
 ver(not {pokehex.especie_huevo_azar() for _ in range(5000)} & pokehex.LEGENDARIOS, 'un huevo aleatorio nunca es legendario ni singular')
@@ -137,6 +181,93 @@ Superguarda -> Damp (entrada 292, habilidad 3)
 dr = pokehex.Datos(Path(tempfile.mkdtemp()), reg)
 ver(dr.movimientos(292, 1)[:3] == [pokehex.NOMBRES['movimientos'].index('Arrumaco'), pokehex.NOMBRES['movimientos'].index('Cambio de Marcha'), 0], 'los huevos salen con los movimientos de la randomización, no los del juego original')
 ver(25 not in dr.habilidades(292), 'y sin Superguarda si el parche la ha cambiado')
+# ---------- megas ya puestas (2.6.2) ----------
+reg_m = Path(tempfile.mkdtemp()) / 'randomizacion.log'
+reg_m.write_text("""  6|Charizard       |FIRE/FLYING      |  78|  84|  78| 109|  85| 100|Cursed Body   |--            |Overgrow      |x
+248|Tyranitar       |ROCK/DARK        | 100| 134| 110|  95| 100|  61|Sticky Hold   |Honey Gather  |Bulletproof   |x
+750|Charizard-Mega-X|FIRE/DRAGON      |  78| 130| 111| 130|  85| 100|Rain Dish     |Rock Head     |Immunity      |x
+751|Charizard-Mega-Y|FIRE/FLYING      |  78| 104|  78| 159| 115| 100|Hustle        |--            |Early Bird    |x
+759|Tyranitar-Mega  |ROCK/DARK        | 100| 164| 150|  95| 120|  71|Tinted Lens   |Big Pecks     |Run Away      |x
+""", encoding='utf-8')
+dm = pokehex.Datos(Path(tempfile.mkdtemp()), reg_m)
+
+
+def de_prueba(especie, objeto, hab, hueco=1, ec=0x1234ABCD):
+    d = bytearray(254)
+    struct.pack_into('<I', d, 0, ec)
+    struct.pack_into('<HH', d, 8, especie, objeto)
+    d[0x14], d[0x15], d[0x1C], d[0x1D], d[0xEC] = hab, hueco, 2, 2, 100
+    st = pokehex.calcular_stats(dm.base[especie], [0] * 6, [0] * 6, 100, 2, especie)
+    struct.pack_into('<7H', d, 0xF0, st[0], *st)
+    struct.pack_into('<H', d, 6, sum(struct.unpack_from('<112H', d, 8)) & 0xFFFF)
+    return bytes(d)
+
+
+hm = lambda n: pokehex.NOMBRES['habilidades'].index(n)
+ttar, vacio = de_prueba(248, 669, hm('Viscosidad')), bytes(254)
+cm = pokehex.megas_equipo([vacio, ttar] + [vacio] * 4, dm)
+mt = pokehex.detalle(cm[1])
+ver(list(cm) == [1] and mt['forma'] == 1 and mt['habilidad'] == hm('Cromolente') and mt['sexo'] == 1, 'con su megapiedra va ya de mega, con la habilidad de su ROM')
+ver(mt['stats'] == pokehex.calcular_stats((100, 164, 150, 71, 95, 120), [0] * 6, [0] * 6, 100, 2, 248) and juego.pokemon(cm[1])['ps'] == juego.pokemon(ttar)['ps'],
+    'y las estadísticas de la mega, con los mismos PS')
+ver(not pokehex.megas_equipo([cm[1]] + [vacio] * 5, dm), 'si ya está puesta no se vuelve a escribir')
+ver(pokehex.con_forma(cm[1], 0, dm) == ttar, 'la vuelta a la forma normal lo deja exactamente igual')
+sin = bytearray(cm[1])
+struct.pack_into('<H', sin, 0x0A, 0)
+struct.pack_into('<H', sin, 6, sum(struct.unpack_from('<112H', sin, 8)) & 0xFFFF)
+ver(pokehex.detalle(pokehex.megas_equipo([bytes(sin)], dm)[0])['forma'] == 0, 'si le quitan la piedra vuelve a la normal')
+ver(not pokehex.megas_equipo([de_prueba(248, 678, 60), de_prueba(6, 0, 130)], dm), 'con la piedra de otro, o sin piedra, no se toca')
+y = pokehex.detalle(pokehex.megas_equipo([de_prueba(6, 678, 130, 2)], dm)[0])
+ver(y['forma'] == 2 and y['habilidad'] == hm('Entusiasmo'), 'Charizardita Y: la forma Y, y si el hueco 2 está vacío, la primera habilidad')
+ver(list(pokehex.megas_equipo([ttar, de_prueba(6, 660, 130)], dm)) == [0], 'solo una mega por equipo: la del primero')
+ver(sorted(pokehex.megas_equipo([de_prueba(6, 660, 130), cm[1]], dm)) == [0, 1], 'si otro se pone delante, pasa a él y el de antes vuelve a la normal')
+ver(len(pokehex.PIEDRAS_MEGA) == 30 and pokehex.NOMBRES['objetos'][669] == 'Tyranitarita', 'las 30 megapiedras de X/Y')
+
+
+class _JuegoMega(juego.RPC):
+    def __init__(self, equipo):
+        self.equipo, self.m, self.escrito, self.combate = 0x8CE1CE8, bytearray(6 * 484), 0, False
+        for i, c in enumerate(equipo):
+            b, s = juego.cifrar(c)
+            self.m[i * 484:i * 484 + 232], self.m[i * 484 + 344:i * 484 + 344 + len(s)] = b, s
+
+    def leer(self, a, n):
+        o = a - self.equipo
+        return bytes(self.m[o:o + n]) if 0 <= o < len(self.m) else bytes([self.combate] * n)
+
+    def escribir(self, a, datos):
+        self.escrito += 1
+        self.m[a - self.equipo:a - self.equipo + len(datos)] = datos
+
+
+rm = _JuegoMega([ttar])
+reloj = [1000.0]
+tiempo_de_verdad, locke.time.time = locke.time.time, lambda: reloj[0]
+guardado.hex_vivo['datos']['jm'] = dm
+evento_de_verdad, apuntados = locke.vigia.evento, []
+locke.vigia.evento = lambda tipo, texto, *a, **k: apuntados.append((tipo, texto))
+for k in ('mega_fuera', 'mega_vistos', 'mega_mirado', 'mega_apuntadas', 'apertura'):
+    comun.vivo.pop(k, None)
+
+
+def pasan(s):
+    for _ in range(s):
+        reloj[0] += 1
+        locke.megas_puestas(rm, {'id': 'jm'})
+
+
+rm.combate = True
+pasan(20)
+ver(rm.escrito == 0, 'en combate no se toca el equipo')
+rm.combate = False
+pasan(3)
+ver(rm.escrito == 0, 'ni nada más salir del combate')
+pasan(12)
+ver(pokehex.detalle(juego.claros_equipo(rm)[0])['forma'] == 1 and rm.escrito == 2 and len(apuntados) == 1 and 'Cromolente' in apuntados[0][1], 'fuera de combate la pone una vez y lo apunta en la actividad')
+pasan(60)
+ver(rm.escrito == 2, 'y no vuelve a escribir')
+ver(not juego.cambiar_hueco(rm, 0, ttar, cm[1]) and rm.escrito == 2, 'si el Pokémon ha cambiado entre medias no se escribe encima')
+locke.time.time, locke.vigia.evento = tiempo_de_verdad, evento_de_verdad
 cb = bytearray(0x2000)
 cb[0x100:0x108] = pokehex.MARCA_MT
 for k, m in enumerate(range(1, 93)):
