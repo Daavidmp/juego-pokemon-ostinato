@@ -7,6 +7,8 @@
 - Encaje: dentro de la ventana de Ryujinx el juego se pinta en una ventana hija (la del renderizador). Se mueve y se
   redimensiona la ventana principal hasta que esa hija cae justo en el hueco del layout; el menú y la barra de estado
   quedan fuera del hueco y los tapa la capa. Que salga esa hija es también la señal de que el juego ya ha cargado.
+- Alt+Q, como con Citra: pasa Ryujinx a una ventana normal (2/3 de la pantalla, centrada) y esconde la capa del
+  layout; otra vez Alt+Q lo vuelve a encajar en el hueco con el layout encima. Solo con el juego ya cargado.
 """
 import ctypes
 import os
@@ -98,7 +100,7 @@ def lanzar(rom=None):
     if rom and os.name == 'nt':
         threading.Thread(target=encajar, daemon=True).start()
         yo = [sys.executable] if getattr(sys, 'frozen', False) else [sys.executable, str(Path(__file__).with_name('main.py'))]
-        subprocess.Popen(yo + ['--capa'])                 # la misma capa que con Y: pinta /overlay?capa=1 (el de Espada)
+        comun.vivo['ryu_capa'] = subprocess.Popen(yo + ['--capa'])   # la misma capa que con Y: pinta /overlay?capa=1 (el de Espada)
 
 
 def abrir_carpeta_claves():
@@ -188,13 +190,77 @@ def al_frente(h):
         u.AttachThreadInput(yo, suyo, False)
 
 
+def capa_visible(ver):
+    """Enseña o esconde la capa del layout (las ventanas del proceso de la capa), como Capa() del lanzador de Citra."""
+    p = comun.vivo.get('ryu_capa')
+    if not p or p.poll() is not None:
+        return
+    u = ctypes.windll.user32
+
+    @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+    def mira(h, _):
+        pid = ctypes.c_ulong()
+        u.GetWindowThreadProcessId(ctypes.c_void_p(h), ctypes.byref(pid))
+        if pid.value == p.pid and (ver or u.IsWindowVisible(ctypes.c_void_p(h))):
+            ex = u.GetWindowLongW(ctypes.c_void_p(h), -20)
+            if ex & 0x80 and ex & 0x08000000:            # WS_EX_TOOLWINDOW y WS_EX_NOACTIVATE: la capa, no otra cosa
+                u.ShowWindow(ctypes.c_void_p(h), 8 if ver else 0)   # SW_SHOWNA / SW_HIDE
+        return True
+    u.EnumWindows(mira, None)
+
+
+def en_ventana(principal):
+    """Ryujinx en una ventana normal de 2/3 de la pantalla, centrada (lo mismo que EnVentana del lanzador de Citra)."""
+    u = ctypes.windll.user32
+    w, h = u.GetSystemMetrics(0), u.GetSystemMetrics(1)
+    vw, vh = w * 2 // 3, h * 2 // 3
+    if u.IsZoomed(ctypes.c_void_p(principal)):
+        u.ShowWindow(ctypes.c_void_p(principal), 9)
+    u.SetWindowPos(ctypes.c_void_p(principal), ctypes.c_void_p(-2), (w - vw) // 2, (h - vh) // 2, vw, vh, 0x0040)  # HWND_NOTOPMOST, SWP_SHOWWINDOW
+    al_frente(principal)
+
+
+class MSG(ctypes.Structure):
+    _fields_ = [('hwnd', ctypes.c_void_p), ('message', ctypes.c_uint), ('wParam', ctypes.c_size_t), ('lParam', ctypes.c_ssize_t),
+                ('time', ctypes.c_ulong), ('x', ctypes.c_long), ('y', ctypes.c_long)]
+
+
+def _alt_q():
+    """True si se ha pulsado Alt+Q (el atajo está registrado en este hilo)."""
+    m, pulsado = MSG(), False
+    while ctypes.windll.user32.PeekMessageW(ctypes.byref(m), None, 0, 0, 1):
+        if m.message == 0x0312:                           # WM_HOTKEY
+            pulsado = True
+    return pulsado
+
+
 def encajar():
-    """Mientras Ryujinx siga abierto: espera a que salga el juego, lo pone delante y lo mantiene en el hueco."""
+    """Mientras Ryujinx siga abierto: espera a que salga el juego, lo pone delante y lo mantiene en el hueco.
+    Alt+Q cambia entre eso y una ventana normal sin el layout."""
     proceso = comun.vivo['ryujinx']
+    u = ctypes.windll.user32
+    atajo = u.RegisterHotKey(None, 1, 0x0001 | 0x4000, ord('Q'))   # MOD_ALT | MOD_NOREPEAT
+    ventana = False
     while proceso.poll() is None:
         try:
             principal = ventana_principal(proceso.pid)
             juego = principal and ventana_juego(principal)
+            for _ in range(10):                           # el atajo se mira cada 0,1 s
+                if _alt_q() and juego and comun.vivo.get('ryu_visto'):
+                    ventana = not ventana
+                    print(time.strftime('%H:%M:%S'), 'Alt+Q: Ryujinx', 'en ventana' if ventana else 'en el layout', flush=True)
+                    if ventana:
+                        capa_visible(False)
+                        en_ventana(principal)
+                    else:
+                        ajustar(principal, juego)
+                        capa_visible(True)
+                        al_frente(principal)
+                if ventana:
+                    capa_visible(False)                   # la capa se vuelve a poner delante sola
+                time.sleep(0.1)
+            if ventana:
+                continue
             if juego:
                 if not comun.vivo.get('ryu_visto'):
                     comun.vivo['ryu_visto'] = time.time()
@@ -208,4 +274,5 @@ def encajar():
                     ajustar(principal, juego)
         except Exception:
             traceback.print_exc()
-        time.sleep(1)
+    if atajo:
+        u.UnregisterHotKey(None, 1)

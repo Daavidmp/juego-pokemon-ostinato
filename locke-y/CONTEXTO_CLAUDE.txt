@@ -868,3 +868,12 @@ Hechas con Gemini Nano Banana 2 editando SIEMPRE la misma base (no generando de 
   (del PkSw.zip de David, pasado por Defender: limpio). game_dirs = esa carpeta y autoload_dirs vacío en los DOS Ryujinx
   (tools/ryujinx/publish/portable y el instalado en %LOCALAPPDATA%\Pokelocke, al que se le copiaron claves y firmware
   23.5.0); copias en Config.json.antes-espada. espada.rom apuntado en datos/biblioteca.json del instalado.
+- 2026-12-20 (d): MANDO DE PS5 en Ryujinx (los dos Config.json; copias .antes-mando). input_config[0]: backend GamepadSDL3,
+  id "0-00000003-054c-0000-e60c-000000016800" (GUID de SDL del DualSense por USB, 030057564c050000e60c000000016800,
+  como System.Guid y con los 4 primeros caracteres -el CRC- a 0000), equis = A, círculo = B, triángulo = X,
+  cuadrado = Y, Options = + y Create = -. Ryujinx 1.4 además tiene player_input_assignments: Player1 con
+  devices [{type "Controller", id del mando}, {type "Keyboard", id "0"}] y enable_dynamic_input_swap true (mando y
+  teclado a la vez). OJO: un valor que Ryujinx no entiende (p. ej. type "Gamepad") le hace RESETEAR todo el Config.json
+  (se pierden game_dirs y el mando). Por Bluetooth el GUID cambia (el bus no es 0003): habría que sacarlo otra vez
+  con SDL3.dll (SDL_GetJoystickGUIDForID).
+- Alt+Q en Espada (ryujinx.encajar): como el lanzador de Citra; la capa se esconde por su proceso (comun.vivo['ryu_capa']).
