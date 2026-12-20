@@ -856,7 +856,8 @@ Hechas con Gemini Nano Banana 2 editando SIEMPRE la misma base (no generando de 
   UPDATE v1.3.2 (Ryujinx ya reconoce el juego 01008db008c2c000 y carga la actualización). Copia previa en Config.json.bak.
 - 3.0.0 (2026-12-20, b): al entrar en Espada sale el MAPA DE GALAR (#es-mapa dentro de v-espada, fijo a toda la ventana):
   assets/espada-tablero.jpg (Firefly, 1584x672, original en espada/assets/tablero-galar.png), entero y pegado abajo,
-  fundido con el cielo por arriba. Botones: Panel del locke (oculta el mapa), Cambiar de juego y Jugar (= es-jugar);
+  cubre la ventana como el de Kalos (zoom con rueda, doble clic y +/−, arrastrar, «ir a mi ficha», ficha de la casilla al
+  pasar el ratón, nubes, cartas de siguiente objetivo y vidas: camGalar, moverGalar, verEtiquetaGalar). Botones: Panel del locke (oculta el mapa), Cambiar de juego y Jugar (= es-jugar);
   en el panel, «Mapa» vuelve. Casillas (app.html: GALAR, GALAR_CASILLAS, pintarGalar): las grandes con pos en px de
   la imagen, las rutas (chica) repartidas por la curva; c = índice de espada.COMBATES. Sin leer el juego, el progreso
   es el «siguiente combate importante» del panel: lo de antes, hecho; esa casilla, la actual. Caras de los líderes en

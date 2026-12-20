@@ -441,20 +441,19 @@
   .elegir-tarjeta .marca-ultima { position: absolute; top: 14px; right: 14px; padding: 2px 12px; border-radius: 999px; background: var(--oro); color: var(--tinta); font-size: 13px; font-weight: 900; }
   /* Pokelocke Sword: al entrar sale el mapa de Galar (assets/espada-tablero.jpg, 1584x672, de Firefly), entero y pegado abajo */
   .es-mapa { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: linear-gradient(#B5DFF2, #C4E5F4); user-select: none; -webkit-user-select: none; }
-  .es-escena { position: absolute; left: 50%; bottom: 0; width: min(100vw, 235.7vh); aspect-ratio: 1584 / 672; transform: translateX(-50%); container-type: inline-size; }
-  .es-escena img.es-mapa-isla { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none;
-    -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
+  .es-escena { position: absolute; left: 50%; top: 50%; width: max(100vw, 235.7vh); aspect-ratio: 1584 / 672; transform: translate(-50%, -50%); container-type: inline-size; touch-action: none; }
+  .es-escena.suave { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .es-escena img.es-mapa-isla { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-user-drag: none; }
+  #v-espada .tb-objetivo { top: 158px; }
+  .es-escena { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-1 -1 26 26' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23fff' stroke-width='5'%3E%3Cpath d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.80 0-4.50-.86-5.99-2.34l-3.60-3.60a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='%231B2030' stroke-width='2'%3E%3Cpath d='M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.80 0-4.50-.86-5.99-2.34l-3.60-3.60a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/g%3E%3C/svg%3E") 15 15, grab; }
+  .es-escena.arrastrando { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-1 -1 26 26' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23fff' stroke-width='5'%3E%3Cpath d='M18 11.50V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.40'/%3E%3Cpath d='M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 9.90V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5'/%3E%3Cpath d='M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='%231B2030' stroke-width='2'%3E%3Cpath d='M18 11.50V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.40'/%3E%3Cpath d='M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2'/%3E%3Cpath d='M10 9.90V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5'/%3E%3Cpath d='M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0'/%3E%3C/g%3E%3C/svg%3E") 15 15, grabbing; }
   .es-escena .tb-casilla .es-cara { position: absolute; left: 50%; bottom: 55%; width: 2.6cqw; height: 2.6cqw; transform: translateX(-50%); border-radius: 50%; border: .18cqw solid #fff; background: #26304F; box-shadow: 0 .3cqw .4cqw rgba(27,32,48,.4); overflow: hidden; animation: flota-cara 3s ease-in-out infinite; }
   .es-escena .tb-casilla .es-cara img { width: 100%; height: 100%; object-fit: cover; }
   .es-escena .pendiente .es-cara { filter: grayscale(.85) brightness(.9); animation: none; }
   @keyframes flota-cara { 50% { transform: translateX(-50%) translateY(-.3cqw); } }
-  .es-escena .es-nombre { position: absolute; left: 50%; top: 115%; transform: translateX(-50%); white-space: nowrap; padding: .15cqw .6cqw; border-radius: 999px; background: rgba(255,255,255,.95); color: var(--tinta); font-size: max(11px, .8cqw); font-weight: 900; box-shadow: 0 .15cqw .4cqw rgba(27,32,48,.3); pointer-events: none; opacity: 0; transition: opacity .15s; }
-  .es-escena .gran .es-nombre, .es-escena .actual .es-nombre { opacity: 1; }
-  .es-escena .tb-casilla:hover .es-nombre { opacity: 1; z-index: 2; }
-  .es-escena .es-nombre small { font-weight: 700; color: var(--suave); }
-  .es-mapa-logo { position: absolute; left: 24px; top: 16px; width: min(300px, 24vw); -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
-  .es-mapa-botones { position: absolute; right: 24px; top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-  .es-mapa-credito { position: absolute; right: 18px; bottom: 10px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .es-mapa-logo { position: absolute; z-index: 5; left: 24px; top: 14px; width: 230px; --borde: linear-gradient(transparent, #000 10%, #000 62%, transparent 98%), linear-gradient(to right, transparent, #000 8%, #000 82%, transparent 99%); -webkit-mask-image: var(--borde); mask-image: var(--borde); -webkit-mask-composite: source-in; mask-composite: intersect; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+  .es-mapa-botones { position: absolute; z-index: 5; right: 24px; top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .es-mapa-credito { position: absolute; z-index: 5; right: 18px; bottom: 10px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
   /* panel de Pokelocke Sword: el layout y lo que se lleva a mano */
   .espada-cuerpo { flex-grow: 1; display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 24px; padding: 24px 40px 32px; align-items: start; }
   @media (max-width: 1100px) { .espada-cuerpo { grid-template-columns: 1fr; } }
@@ -1158,6 +1157,15 @@
       <svg class="tb-camino" viewBox="0 0 1584 672" preserveAspectRatio="none" aria-hidden="true"><polyline class="resto" id="es-resto"/><polyline class="base" id="es-hecho"/><polyline class="brillo" id="es-brillo"/></svg>
       <div id="es-casillas"></div>
     </div>
+    <div class="tb-nubes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="tb-etiqueta oculto" id="es-etiqueta" role="tooltip"></div>
+    <div class="tb-hud tb-zoom" id="es-zoom" role="group" aria-label="Zoom del mapa de Galar">
+      <button type="button" data-zoom="mas" aria-label="Acercar" title="Acercar (también con la rueda del ratón)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" data-zoom="menos" aria-label="Alejar" title="Alejar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-zoom="yo" aria-label="Ir a mi ficha" title="Ir a mi ficha"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
+    </div>
+    <section class="tb-hud tb-carta tb-objetivo" id="es-objetivo" aria-label="Siguiente objetivo"></section>
+    <section class="tb-hud tb-carta tb-marcador" id="es-marcador" aria-label="Vidas"></section>
     <img class="es-mapa-logo" src="/assets/espada-logo.png" alt="Pokelocke Sword">
     <div class="es-mapa-botones">
       <button class="btn btn-neutro" type="button" id="es-ir-panel">Panel del locke</button>
@@ -2065,7 +2073,31 @@ const GALAR_CASILLAS = (() => {
   }
   return out;
 })();
-let galarPintado = '';
+let galarPintado = '', galarVista = null;
+// la ficha de una casilla al pasar el ratón (como la de Kalos)
+function textoGalar(i) {
+  const h = GALAR_CASILLAS[i], {actual, s} = galarVista;
+  const estado = i < actual ? 'Hecho' : i === actual ? 'Siguiente' : 'Pendiente';
+  const foto = h.lider ? `<div class="foto lider"><img src="/assets/espada-lider-${h.lider}.png" alt=""></div>` : `<div class="foto">${ICONOS[h.ico] || ICONOS.ruta}</div>`;
+  const pastilla = h.c !== undefined ? `<span class="tb-pastilla">Level cap ${s.combates[h.c].cap}</span>` : '';
+  return `${foto}<div class="texto"><div class="cab"><span>Casilla ${i + 1} de ${GALAR_CASILLAS.length}</span><span class="situ">${estado}</span></div>
+    <div class="nombre">${esc(h.lider ? 'Líder ' + h.n : h.n)}</div>${h.det ? `<div class="det">${esc(h.det)}</div>` : ''}${pastilla}</div>`;
+}
+function verEtiquetaGalar(c) {
+  const e = $('es-etiqueta'), caja = $('es-mapa').getBoundingClientRect(), r = c.getBoundingClientRect(), i = +c.dataset.i, {actual} = galarVista;
+  e.innerHTML = textoGalar(i);
+  e.className = `tb-etiqueta ${i < actual ? 'hecho' : i === actual ? 'actual' : 'pendiente'}`;
+  const arriba = Math.min(r.top, ...[...c.querySelectorAll('.tb-icono, .tb-ficha, .es-cara')].map((x) => x.getBoundingClientRect().top));
+  const centro = r.left + r.width / 2 - caja.left, y = arriba - e.offsetHeight - 16 - caja.top;
+  const x = Math.min(caja.width - e.offsetWidth - 12, Math.max(12, centro - e.offsetWidth / 2)), debajo = y < 12;
+  e.classList.toggle('abajo', debajo);
+  e.style.left = `${Math.round(x)}px`;
+  e.style.top = `${Math.round(debajo ? r.bottom + 18 - caja.top : y)}px`;
+  e.style.setProperty('--flecha', `${Math.round(Math.min(e.offsetWidth - 26, Math.max(26, centro - x)))}px`);
+  e.style.animation = 'none';
+  void e.offsetWidth;
+  e.style.animation = '';
+}
 function pintarGalar(s) {
   const actual = Math.max(0, GALAR_CASILLAS.findIndex((h) => h.c === s.combate.indice));
   const casillas = GALAR_CASILLAS.map((h, i) => {
@@ -2073,23 +2105,86 @@ function pintarGalar(s) {
     const est = i < actual ? 'hecho' : i === actual ? 'actual' : 'pendiente';
     const cara = h.lider ? `<span class="es-cara"><img src="/assets/espada-lider-${h.lider}.png" alt=""></span>` : '';
     const icono = !cara && ICONOS[h.ico] && i !== actual ? `<span class="tb-icono">${ICONOS[h.ico]}</span>` : '';
-    const cap = h.c !== undefined ? ` <small>· Nv. ${s.combates[h.c].cap}</small>` : '';
-    return `<div class="tb-casilla ${est}${h.chica ? ' chica' : ''}${h.c !== undefined ? ' gran' : ''}" style="left: ${x / 15.84}%; top: ${y / 6.72}%; z-index: ${Math.round(y)};" title="${esc(h.n + (h.det ? ' · ' + h.det : ''))}">
+    return `<div class="tb-casilla ${est}${h.chica ? ' chica' : ''}${h.c !== undefined ? ' gran' : ''}" style="left: ${x / 15.84}%; top: ${y / 6.72}%; z-index: ${Math.round(y)};" data-i="${i}">
       <span class="moneda"></span>${cara}${icono}
       ${i === actual && !cara ? `<span class="tb-ficha">${FICHA}</span>` : ''}
-      ${h.chica && i !== actual ? '' : `<span class="es-nombre">${i === actual ? 'Siguiente: ' : ''}${esc(h.n)}${cap}</span>`}</div>`;
+    </div>`;
   }).join('');
   const fin = GALAR_CASILLAS[actual];
   const linea = (qs) => qs.map((q) => q.map(Math.round).join(',')).join(' ');
   const hechos = linea([...GALAR_TRAMOS.slice(0, fin.seg).flat(), ...(GALAR_TRAMOS[fin.seg] || []).slice(0, fin.k + 1)]);
-  const firma = casillas + hechos;
+  const h = GALAR_CASILLAS[actual], cb = s.combates[h.c];
+  const objetivo = `<div class="tb-retrato">${h.lider ? `<img src="/assets/espada-lider-${h.lider}.png" alt="">` : `<span style="width: 70%; display: flex;">${ICONOS[h.ico] || ICONOS.ruta}</span>`}</div>
+      <div><div class="que">Siguiente objetivo</div><div class="nombre">${esc(h.lider ? 'Líder ' + h.n : h.n)}</div><span class="tb-pastilla">Level cap ${cb.cap}</span></div>`;
+  const total = s.vidas_iniciales || 25, vivas = s.vidas;
+  const marcador = `<div class="tb-fila"><span>Vidas</span><b>${vivas}/${total}</b></div>
+      <div class="tb-vidas">${Array.from({length: total}, (_, k) => icoCorazon.replace('#CC2B0B', k < vivas ? '#CC2B0B' : '#D5DAE5')).join('')}</div>`;
+  galarVista = {actual, s};
+  const firma = casillas + hechos + objetivo + marcador;
   if (firma === galarPintado) return;
   galarPintado = firma;
+  $('es-etiqueta').classList.add('oculto');
+  $('es-objetivo').innerHTML = objetivo;
+  $('es-marcador').innerHTML = marcador;
   $('es-casillas').innerHTML = casillas;
   $('es-resto').setAttribute('points', linea(GALAR_TRAMOS.flat()));
   $('es-hecho').setAttribute('points', hechos);
   $('es-brillo').setAttribute('points', hechos);
 }
+
+// ---------- zoom y arrastre del mapa de Galar (igual que el tablero de Kalos) ----------
+const camGalar = {z: 1, x: 0, y: 0};
+function moverGalar(z, x, y, suave) {
+  const e = $('es-escena'), W = e.offsetWidth, H = e.offsetHeight, vw = $('es-mapa').clientWidth, vh = $('es-mapa').clientHeight;
+  z = Math.min(3, Math.max(1, z));
+  const mx = Math.max(0, (W * z - vw) / 2), my = Math.max(0, (H * z - vh) / 2);
+  Object.assign(camGalar, {z, x: Math.min(mx, Math.max(-mx, x)), y: Math.min(my, Math.max(-my, y))});
+  e.classList.toggle('suave', !!suave);
+  e.style.transform = `translate(calc(-50% + ${camGalar.x}px), calc(-50% + ${camGalar.y}px)) scale(${z})`;
+}
+function zoomGalar(f, px = 0, py = 0, suave) {
+  const z = Math.min(3, Math.max(1, camGalar.z * f)), k = z / camGalar.z;
+  moverGalar(z, px - (px - camGalar.x) * k, py - (py - camGalar.y) * k, suave);
+}
+function centroGalar(ev) {
+  const r = $('es-mapa').getBoundingClientRect();
+  return [ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2];
+}
+function centrarGalar([px, py], z) {
+  const e = $('es-escena');
+  moverGalar(z, -(px / 1584 - .5) * e.offsetWidth * z, -(py / 672 - .5) * e.offsetHeight * z, true);
+}
+const sinEtiquetaGalar = () => $('es-etiqueta').classList.add('oculto');
+$('es-escena').addEventListener('wheel', (ev) => { ev.preventDefault(); sinEtiquetaGalar(); zoomGalar(ev.deltaY < 0 ? 1.15 : 1 / 1.15, ...centroGalar(ev)); }, {passive: false});
+$('es-escena').addEventListener('dblclick', (ev) => zoomGalar(1.6, ...centroGalar(ev), true));
+$('es-escena').addEventListener('dragstart', (ev) => ev.preventDefault());
+$('es-escena').addEventListener('pointerdown', (ev) => {
+  if (ev.button !== 0) return;
+  ev.preventDefault();
+  sinEtiquetaGalar();
+  getSelection()?.removeAllRanges();
+  const desde = {cx: ev.clientX, cy: ev.clientY, x: camGalar.x, y: camGalar.y}, e = $('es-escena');
+  e.setPointerCapture(ev.pointerId);
+  e.classList.add('arrastrando');
+  e.onpointermove = (m) => moverGalar(camGalar.z, desde.x + m.clientX - desde.cx, desde.y + m.clientY - desde.cy);
+  e.onpointerup = e.onpointercancel = () => { e.onpointermove = null; e.classList.remove('arrastrando'); };
+});
+$('es-zoom').onclick = (ev) => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.dataset.zoom === 'mas') zoomGalar(1.4, 0, 0, true);
+  else if (b.dataset.zoom === 'menos') zoomGalar(1 / 1.4, 0, 0, true);
+  else if (galarVista) centrarGalar(GALAR_CASILLAS[galarVista.actual].pos, Math.max(camGalar.z, 2.2));
+};
+$('es-casillas').addEventListener('pointerover', (ev) => {
+  const c = ev.target.closest('.tb-casilla');
+  if (c && galarVista) verEtiquetaGalar(c);
+});
+$('es-casillas').addEventListener('pointerout', (ev) => {
+  const de = ev.target.closest('.tb-casilla');
+  if (de && !de.contains(ev.relatedTarget)) sinEtiquetaGalar();
+});
+addEventListener('resize', () => moverGalar(camGalar.z, camGalar.x, camGalar.y));
 
 function pintarEspada(e) {
   const s = e.espada;
