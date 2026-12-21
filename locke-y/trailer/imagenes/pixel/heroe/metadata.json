@@ -1,0 +1,152 @@
+{
+  "group_id": "c41e24b5-72d0-4960-bd0f-49b420887c51",
+  "states": [
+    {
+      "character": {
+        "id": "2837d938-e2aa-48bc-9cbd-99a401da3a98",
+        "name": "Idle",
+        "prompt": "heroic medieval knight in polished silver steel plate armor, closed great helm with a narrow eye slit, long flowing red cape, holding a longsword, brave and determined stance",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-21T20:58:33.756517+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "parar": {
+            "east": [
+              "Idle/animations/parar/east/frame_000.png",
+              "Idle/animations/parar/east/frame_001.png",
+              "Idle/animations/parar/east/frame_002.png",
+              "Idle/animations/parar/east/frame_003.png",
+              "Idle/animations/parar/east/frame_004.png",
+              "Idle/animations/parar/east/frame_005.png",
+              "Idle/animations/parar/east/frame_006.png",
+              "Idle/animations/parar/east/frame_007.png",
+              "Idle/animations/parar/east/frame_008.png"
+            ]
+          },
+          "tajo": {
+            "east": [
+              "Idle/animations/tajo/east/frame_000.png",
+              "Idle/animations/tajo/east/frame_001.png",
+              "Idle/animations/tajo/east/frame_002.png",
+              "Idle/animations/tajo/east/frame_003.png",
+              "Idle/animations/tajo/east/frame_004.png",
+              "Idle/animations/tajo/east/frame_005.png",
+              "Idle/animations/tajo/east/frame_006.png",
+              "Idle/animations/tajo/east/frame_007.png",
+              "Idle/animations/tajo/east/frame_008.png"
+            ]
+          },
+          "espada_rota": {
+            "east": [
+              "Idle/animations/espada_rota/east/frame_000.png",
+              "Idle/animations/espada_rota/east/frame_001.png",
+              "Idle/animations/espada_rota/east/frame_002.png",
+              "Idle/animations/espada_rota/east/frame_003.png",
+              "Idle/animations/espada_rota/east/frame_004.png",
+              "Idle/animations/espada_rota/east/frame_005.png",
+              "Idle/animations/espada_rota/east/frame_006.png",
+              "Idle/animations/espada_rota/east/frame_007.png",
+              "Idle/animations/espada_rota/east/frame_008.png"
+            ]
+          },
+          "estocada": {
+            "east": [
+              "Idle/animations/estocada/east/frame_000.png",
+              "Idle/animations/estocada/east/frame_001.png",
+              "Idle/animations/estocada/east/frame_002.png",
+              "Idle/animations/estocada/east/frame_003.png",
+              "Idle/animations/estocada/east/frame_004.png",
+              "Idle/animations/estocada/east/frame_005.png",
+              "Idle/animations/estocada/east/frame_006.png",
+              "Idle/animations/estocada/east/frame_007.png",
+              "Idle/animations/estocada/east/frame_008.png"
+            ]
+          },
+          "andar": {
+            "east": [
+              "Idle/animations/andar/east/frame_000.png",
+              "Idle/animations/andar/east/frame_001.png",
+              "Idle/animations/andar/east/frame_002.png",
+              "Idle/animations/andar/east/frame_003.png",
+              "Idle/animations/andar/east/frame_004.png",
+              "Idle/animations/andar/east/frame_005.png",
+              "Idle/animations/andar/east/frame_006.png",
+              "Idle/animations/andar/east/frame_007.png"
+            ]
+          },
+          "alzar_espada": {
+            "east": [
+              "Idle/animations/alzar_espada/east/frame_000.png",
+              "Idle/animations/alzar_espada/east/frame_001.png",
+              "Idle/animations/alzar_espada/east/frame_002.png",
+              "Idle/animations/alzar_espada/east/frame_003.png",
+              "Idle/animations/alzar_espada/east/frame_004.png",
+              "Idle/animations/alzar_espada/east/frame_005.png",
+              "Idle/animations/alzar_espada/east/frame_006.png",
+              "Idle/animations/alzar_espada/east/frame_007.png",
+              "Idle/animations/alzar_espada/east/frame_008.png"
+            ]
+          },
+          "correr": {
+            "east": [
+              "Idle/animations/correr/east/frame_000.png",
+              "Idle/animations/correr/east/frame_001.png",
+              "Idle/animations/correr/east/frame_002.png",
+              "Idle/animations/correr/east/frame_003.png",
+              "Idle/animations/correr/east/frame_004.png",
+              "Idle/animations/correr/east/frame_005.png",
+              "Idle/animations/correr/east/frame_006.png",
+              "Idle/animations/correr/east/frame_007.png"
+            ]
+          },
+          "recibir": {
+            "east": [
+              "Idle/animations/recibir/east/frame_000.png",
+              "Idle/animations/recibir/east/frame_001.png",
+              "Idle/animations/recibir/east/frame_002.png",
+              "Idle/animations/recibir/east/frame_003.png",
+              "Idle/animations/recibir/east/frame_004.png",
+              "Idle/animations/recibir/east/frame_005.png",
+              "Idle/animations/recibir/east/frame_006.png",
+              "Idle/animations/recibir/east/frame_007.png",
+              "Idle/animations/recibir/east/frame_008.png"
+            ]
+          },
+          "derrota": {
+            "east": [
+              "Idle/animations/derrota/east/frame_000.png",
+              "Idle/animations/derrota/east/frame_001.png",
+              "Idle/animations/derrota/east/frame_002.png",
+              "Idle/animations/derrota/east/frame_003.png",
+              "Idle/animations/derrota/east/frame_004.png",
+              "Idle/animations/derrota/east/frame_005.png",
+              "Idle/animations/derrota/east/frame_006.png",
+              "Idle/animations/derrota/east/frame_007.png",
+              "Idle/animations/derrota/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-21T21:05:26.813091"
+}
