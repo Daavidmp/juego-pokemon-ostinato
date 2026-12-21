@@ -880,3 +880,22 @@ Hechas con Gemini Nano Banana 2 editando SIEMPRE la misma base (no generando de 
   (e) 2026-12-20: espada/datos_juego/ESPADA_DATOS.md + json/ = todos los datos de Espada (Pokémon, movimientos, encuentros,
       líderes con su level cap real, estructura de la partida) para el randomizador y el vial SIN tener el juego. Salen de
       PKHeX/PokeAPI/WikiDex (copiados en la carpeta), no de nuestro .xci. Se rehace con `python espada/datos_juego/extraer.py`.
+- 2026-12-21: layout de Espada con el panel de los 8 líderes bajo las vidas (variante B de Claude Design,
+  https://claude.ai/artifact/2625q8cCjnb68JGfmFxMAX): en gris hasta ganarlos = los combates antes de espada.combate.
+- 2026-12-21: PokeFeur (github.com/JonatanUHC/PokeFeurRandomSWSH, fijado al commit e69afd5b) en el panel de Espada,
+  botón «Randomizar…» (/api/espada/pokefeur, ryujinx.pokefeur): lo baja a tools/pokefeur, abre su .bat y, al cerrarlo,
+  ryujinx.pasar_mod copia mods/contents/0100ABF008968000, games/<id>/mods.json (rutas corregidas) y
+  sdcard/config/swsh-mods-exl de %AppData%\Ryujinx al Ryujinx portable (PokeFeur solo conoce el de AppData).
+  PIDE Espada 1.3.2 (falta la actualización de ESPADA; la v1.3.2 que hay es de Escudo) y su romfs + exefs sacados
+  con Ryujinx (clic derecho › Extraer datos), y Python 3 (py -3). SIN PROBAR con el juego.
+- 2026-12-21 (b): NORMAS DE ESPADA. normas/normas-espada.html (+ PDF Normas-Pokelocke-Sword.pdf), sacado del contrato de Y:
+  random progresivo = fuerza parecida (SimilarBST, un solo mod), 1 por ruta con shiny extra, sin huevos, sin legendarios,
+  MT/DT al azar sin límite de potencia, importantes con 6, +20 %, sin megas, dinamax/gigamax vetados, el combate con Paul
+  tras el inicial no cuenta, estilo Fijo, Caramelo Raro infinito, vial E, intercambios aleatorios sin legendarios.
+  PokeFeur va SIN ventana con ryujinx.POKEFEUR_NORMAS; /api/espada/pokefeur pide romfs y exefs (se guardan en
+  biblioteca espada.dump) y ryujinx.quitar_dinamax quita el bit 31 de +0x1C en cada trainer_poke del mod.
+  PENDIENTE (no hecho en el juego): vial con E, Caramelo Raro infinito y estilo Fijo (Espada no se lee de memoria: harían
+  falta trucos de Atmosphere para 1.3.2, build A3B75BCD3311385A, o editar la partida cifrada), e intercambios en los que
+  el NPC acepte cualquier Pokémon (PokeFeur cambia los dos lados; habría que estudiar field_trade.bin).
+- 2026-12-21 (c): en Espada no hay torneos: 3 paradas con un combate contra el rival (al mejor de 3) tras Naboru (3.ª),
+  tras Morris (6.ª) y tras Lionel; gana el Pokelocke quien gane más de los tres. Normas ya cambiadas (cláusulas 9-12, Anexo II).

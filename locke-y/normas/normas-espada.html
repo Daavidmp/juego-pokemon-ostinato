@@ -1,0 +1,352 @@
+<!doctype html>
+<!-- PDF: google-chrome --headless=new --no-pdf-header-footer --virtual-time-budget=15000
+     --print-to-pdf=Normas-Pokelocke-Sword.pdf normas-espada.html -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Contrato Pokelocke Sword</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --rojo: #c8102e; --rojo-osc: #7a0a1c; --noche: #1b1820; --tinta: #2a2426; --suave: #75696b; --linea: #e3d6cf; }
+  @page { size: A4; margin: 18mm 20mm 20mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 400 11.2pt/1.55 'EB Garamond', serif; color: var(--tinta); background: #fff; }
+  h1, h2, h3 { margin: 0; font-weight: 600; }
+
+  /* portada: la misma que la guía */
+  .portada { height: 297mm; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10mm; background: radial-gradient(circle at 50% 42%, #3a1420 0, var(--noche) 62%); color: #fff;
+    page-break-after: always; text-align: center; font-family: Nunito, sans-serif; }
+  .portada img { width: 140mm; filter: drop-shadow(0 6mm 10mm rgba(0,0,0,.5)); }
+  .portada h1 { font: 600 34pt Fredoka, sans-serif; letter-spacing: .5pt; }
+  .portada p { margin: 0; color: #d9cfd6; font-size: 12pt; }
+  .portada .raya { width: 30mm; height: 1.2mm; border-radius: 1mm; background: var(--rojo); }
+
+  /* encabezado del contrato */
+  .membrete { text-align: center; padding-bottom: 6mm; margin-bottom: 7mm; border-bottom: 3px double var(--rojo-osc); }
+  .membrete .exp { font: 600 8.5pt Nunito, sans-serif; letter-spacing: 2.5pt; text-transform: uppercase; color: var(--suave); }
+  .membrete h2 { font: 700 25pt/1.1 'Cormorant Garamond', serif; color: var(--rojo-osc); margin: 2mm 0 1mm; letter-spacing: .5pt; }
+  .membrete .ref { font-style: italic; color: var(--suave); }
+
+  .lugar { text-align: right; font-style: italic; margin-bottom: 6mm; }
+  .hueco { display: inline-block; min-width: 38mm; border-bottom: 1px solid var(--tinta); }
+  .hueco.corto { min-width: 14mm; }
+  .hueco.largo { min-width: 80mm; }
+
+  .apartado { font: 700 13pt 'Cormorant Garamond', serif; letter-spacing: 4pt; text-align: center;
+    color: var(--rojo-osc); margin: 7mm 0 4mm; display: flex; align-items: center; gap: 4mm; break-after: avoid; }
+  .apartado::before, .apartado::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
+  p { margin: 0 0 3mm; text-align: justify; hyphens: auto; }
+  .exponen p { padding-left: 9mm; text-indent: -9mm; }
+  .exponen .num { display: inline-block; width: 9mm; text-indent: 0; color: var(--rojo-osc); }
+
+  .clausula { margin-bottom: 3.5mm; break-inside: avoid; }
+  .clausula h3 { font: 700 13pt 'Cormorant Garamond', serif; color: var(--tinta); margin-bottom: 1mm; break-after: avoid; }
+  .clausula h3 span { color: var(--rojo); font-variant: small-caps; letter-spacing: .5pt; margin-right: 1.5mm; }
+  .clausula ol { margin: 0 0 2mm; padding-left: 7mm; }
+  .clausula li { margin-bottom: 1mm; text-align: justify; }
+  .clausula li::marker { color: var(--rojo-osc); font-weight: 600; }
+  .nota { font-size: 9.5pt; color: var(--suave); font-style: italic; }
+  .tecla { font: 700 8.5pt Nunito, sans-serif; border: 1px solid #bfb2ac; border-bottom-width: 2px; border-radius: 1.2mm;
+    padding: 0 1.4mm; background: #faf6f3; }
+
+  .tabla { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 10.5pt; }
+  .tabla th { font: 700 8pt Nunito, sans-serif; letter-spacing: 1pt; text-transform: uppercase; color: var(--rojo-osc);
+    text-align: left; border-bottom: 1.5px solid var(--rojo-osc); padding: 1.5mm 2mm; }
+  .tabla td { border-bottom: 1px solid var(--linea); padding: 1.6mm 2mm; vertical-align: top; }
+  .tabla td:first-child { white-space: nowrap; font-weight: 600; }
+
+  /* firmas y sello */
+  .firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 16mm; margin-top: 14mm; break-inside: avoid; position: relative; }
+  .firma { text-align: center; }
+  .firma .linea { height: 22mm; border-bottom: 1px solid var(--tinta); }
+  .firma b { display: block; margin-top: 1.5mm; font: 700 11pt 'Cormorant Garamond', serif; letter-spacing: 1.5pt; text-transform: uppercase; }
+  .firma small { color: var(--suave); font-style: italic; }
+  .sello { position: absolute; left: 50%; top: 2mm; transform: translateX(-50%) rotate(-12deg); width: 30mm; height: 30mm; }
+  .bloque-firma, .cierre { break-inside: avoid; }
+
+  .premios td { vertical-align: middle; padding: 1.5mm 2mm; }
+  .fila-premios { display: flex; gap: 5mm; align-items: flex-end; }
+  .premio { display: flex; flex-direction: column; align-items: center; gap: 1mm; width: 24mm; text-align: center;
+    font: 700 7.5pt/1.2 Nunito, sans-serif; color: var(--suave); }
+  .premio img, .premio svg { width: 11mm; height: 11mm; object-fit: contain; }
+  .medallero { display: inline-grid; place-items: center; min-width: 11mm; height: 11mm; border-radius: 50%; padding: 0 1.5mm;
+    font: 700 10pt 'Cormorant Garamond', serif; background: #efe9e6; color: var(--tinta); }
+  .medallero.oro { background: linear-gradient(135deg, #f7d774, #c9962b); color: #4a3205; }
+  .medallero.plata { background: linear-gradient(135deg, #eef0f3, #a9aeb6); color: #33373d; }
+  .medallero.bronce { background: linear-gradient(135deg, #f0b98a, #a8622e); color: #3d1f08; }
+  .nada { font-style: italic; color: var(--suave); }
+  .anexo { page-break-before: always; }
+  .pie { margin-top: 4mm; font: 400 8pt Nunito, sans-serif; color: var(--suave); text-align: center; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <img src="../assets/espada-logo.png" alt="Pokelocke Sword">
+  <div class="raya"></div>
+  <h1>Contrato de normas</h1>
+  <p>Lo que se firma antes de salir de Pueblo Yarda</p>
+</section>
+
+<header class="membrete">
+  <div class="exp">Liga de Galar · Expediente Pokelocke Sword</div>
+  <h2>Contrato de participación<br>en el Pokelocke Sword</h2>
+  <div class="ref">Pokémon Espada · Normas Pokelocke · 25 vidas</div>
+</header>
+
+<p class="lugar">En Pueblo Yarda (Galar), a <span class="hueco corto"></span> de <span class="hueco"></span> de 20<span class="hueco corto"></span></p>
+
+<div class="apartado">REUNIDOS</div>
+<p>De una parte, el entrenador o entrenadora <span class="hueco largo"></span>, en adelante <b>el Entrenador</b>,
+que juega con su propia partida de Pokémon Espada en la app Pokelocke.</p>
+<p>Y de otra parte, <b>David Martínez Palacios</b>, en nombre de <b>la Organización del Pokelocke</b>, que vela por el cumplimiento de estas normas
+y que se reserva el derecho a reírse de cada vida perdida.</p>
+<p>Ambas partes se reconocen la capacidad necesaria para obligarse y, a tal efecto,</p>
+
+<div class="apartado">EXPONEN</div>
+<div class="exponen">
+  <p><b class="num">I.</b> Que el Entrenador desea recorrer la región de Galar de principio a fin, desde Pueblo Yarda hasta
+  derrotar al Campeón Lionel, con un juego randomizado según las <b>Normas Pokelocke</b> descritas en el Anexo I, y
+  ganar a su rival en los tres combates que se juegan por el camino.</p>
+  <p><b class="num">II.</b> Que la app Pokelocke lleva la cuenta de vidas, el equipo y el siguiente combate, y que lo que
+  marca la app es lo que vale, salvo error evidente que la Organización corregirá.</p>
+  <p><b class="num">III.</b> Que ambas partes acuerdan regirse por las siguientes</p>
+</div>
+
+<div class="apartado">CLÁUSULAS</div>
+
+<div class="clausula">
+  <h3><span>Primera.</span> Objeto</h3>
+  <p>El presente contrato regula la partida del Entrenador en el Pokelocke Sword: cómo se capturan Pokémon,
+  cómo se pierden vidas, qué ayudas tiene a lo largo del camino y cómo se juegan los combates contra el rival.</p>
+</div>
+
+<div class="clausula">
+  <h3><span>Segunda.</span> Las vidas</h3>
+  <ol>
+    <li>El Entrenador empieza con <b>25 vidas</b>. Este número no se puede cambiar.</li>
+    <li>Cada Pokémon que llega a <b>0 PS</b> resta una vida. Cuenta <b>una sola vez</b>, aunque luego se reviva.</li>
+    <li>El <b>primer combate</b>, el de Paul justo después de recibir el Pokémon inicial, <b>no cuenta</b>: los Pokémon
+    que se debiliten en él quedan perdonados.</li>
+    <li>Si las vidas llegan a <b>cero</b>, el Entrenador ha perdido el Pokelocke.</li>
+    <li>Cerrar el juego <b>sin guardar</b> cuando se ha debilitado un Pokémon, para no perder la vida, está
+    <b>terminantemente prohibido</b>: es la trampa más grave del Pokelocke y la Organización anulará la partida.</li>
+    <li>Si el juego <b>se cuelga</b> después de un combate y hay que repetirlo, los Pokémon que se debiliten en el
+    <b>combate repetido no cuentan</b>.</li>
+  </ol>
+</div>
+
+<div class="clausula">
+  <h3><span>Tercera.</span> Las capturas</h3>
+  <ol>
+    <li>Solo se puede capturar <b>un Pokémon por ruta</b> (o zona). La primera captura en una zona la deja gastada.
+    Cada zona del <b>Área Silvestre</b> con nombre propio en el mapa cuenta como una zona.</li>
+    <li>Los Pokémon <b>shiny</b> no cuentan: son <b>uno extra</b>, se pueden capturar siempre y no gastan la zona.</li>
+    <li>Los Pokémon <b>legendarios y singulares no se pueden capturar</b>, ni salvajes ni en encuentros fijos. Si sale
+    uno, hay que derrotarlo o huir. El que la historia obliga a capturar <b>no se puede usar</b>.</li>
+    <li>No hay <b>huevos</b>: ni caja de huevos ni huevos de la guardería.</li>
+  </ol>
+</div>
+
+<div class="clausula">
+  <h3><span>Cuarta.</span> La dificultad que sube</h3>
+  <ol>
+    <li>El juego es un <b>random progresivo</b>: cada Pokémon, salvaje o de un entrenador, se cambia por otro al azar
+    de <b>fuerza parecida</b> a la del original, así que la dificultad sube con la historia.</li>
+    <li>Cada MT y cada DT enseña un <b>ataque al azar</b>, sin límite de potencia, durante toda la partida.</li>
+    <li>Los combates importantes (rivales, líderes, el equipo Yell, los villanos con nombre y el Torneo de Campeones)
+    llevan un <b>equipo de seis</b>, con el as al final.</li>
+    <li>Los entrenadores tienen un <b>20 % más de nivel</b> que en el juego original.</li>
+    <li>En este juego <b>no hay megaevoluciones</b>.</li>
+  </ol>
+</div>
+
+<div class="clausula">
+  <h3><span>Quinta.</span> Dinamax y Gigamax, vetados</h3>
+  <ol>
+    <li>Los entrenadores <b>no dinamaxizan ni gigamaxizan</b>: el juego está preparado para que no puedan.</li>
+    <li>El Entrenador <b>tampoco puede</b> dinamaxizar ni gigamaxizar, ni en los gimnasios ni en las incursiones. Hacerlo
+    se considera trampa.</li>
+  </ol>
+</div>
+
+<div class="clausula">
+  <h3><span>Sexta.</span> El nivel tope</h3>
+  <p>Ningún Pokémon del equipo puede superar el <b>nivel tope</b>: el del Pokémon más alto del próximo líder,
+  con el +20 % incluido. El propio juego no deja subir de ese nivel y la app indica el tope de cada tramo.</p>
+</div>
+
+<div class="clausula">
+  <h3><span>Séptima.</span> Ajustes de la partida</h3>
+  <ol>
+    <li>El <b>estilo de combate</b> es <b>Fijo</b>: no se cambia de Pokémon gratis al debilitar al rival.</li>
+    <li>Al empezar, el Entrenador tiene en la mochila un <b>Caramelo Raro infinito</b>, que nunca se gasta. Su uso está
+    sujeto a la cláusula sexta.</li>
+    <li>Los <b>intercambios</b> del juego dan un Pokémon <b>aleatorio</b>, que <b>nunca es legendario</b>.</li>
+  </ol>
+</div>
+
+<div class="clausula">
+  <h3><span>Octava.</span> El vial</h3>
+  <ol>
+    <li>El vial cura a todo el equipo vivo: PS, estado y PP. <b>No revive</b> a los debilitados.</li>
+    <li>Tiene <b>una sola carga</b> y se usa con la tecla <span class="tecla">E</span>, <b>solo fuera de combate</b>.</li>
+    <li>Se recarga cada vez que el equipo se cura en un <b>Centro Pokémon</b>.</li>
+  </ol>
+</div>
+
+<div class="clausula">
+  <h3><span>Novena.</span> Las paradas</h3>
+  <ol>
+    <li>El Pokelocke tiene <b>tres paradas</b>: al ganar la <b>3.ª medalla</b> (Naboru), al ganar la <b>6.ª medalla</b>
+    (Morris) y al <b>derrotar a Lionel</b>.</li>
+    <li>Al llegar a una parada, el Entrenador <b>deja de avanzar</b>: no puede seguir la historia, entrar en zonas
+    nuevas ni retar al siguiente gimnasio hasta que se juegue el combate contra su rival.</li>
+    <li>Mientras tanto <b>sí puede preparar su equipo</b> en las zonas que ya ha recorrido: entrenar, cambiar
+    Pokémon, movimientos y objetos, siempre respetando el nivel tope y el resto de cláusulas.</li>
+  </ol>
+</div>
+
+<div class="clausula">
+  <h3><span>Décima.</span> Los combates contra el rival</h3>
+  <ol>
+    <li>En cada parada se juega <b>un combate contra el rival</b> del Pokelocke: tres en total.</li>
+    <li>Cada combate se juega <b>al mejor de tres</b>, con el equipo que el Entrenador tenga en ese momento.</li>
+    <li>Se juega con <b>Sleep Clause</b>: no se puede dormir a <b>más de un Pokémon</b> del rival a la vez. Para dormir
+    a otro, el que estaba dormido tiene que haberse <b>despertado</b> o haberse <b>debilitado</b>.</li>
+    <li>Lo mismo con la habilidad <b>Efecto Espora</b>, que puede dormir a más de uno: solo puede dormir a otro
+    Pokémon cuando el que estaba dormido se haya <b>despertado</b> o se haya <b>debilitado</b>.</li>
+    <li>Se juega con <b>Item Clause</b>: dos Pokémon del mismo equipo no pueden llevar <b>el mismo objeto</b>.</li>
+    <li>Sin dinamaxizar ni gigamaxizar (cláusula quinta). Los Pokémon que caen en estos combates <b>no restan vidas</b>.</li>
+  </ol>
+</div>
+
+<div class="clausula">
+  <h3><span>Undécima.</span> Premios</h3>
+  <table class="tabla premios">
+    <tr><th>Combate</th><th>Premio para el ganador</th></tr>
+    <tr><td><span class="medallero oro">Tras Naboru</span></td><td><div class="fila-premios"><div class="premio"><img src="img/capsula-habilidad.png" alt=""><span>Cápsula Habilidad</span></div><div class="premio"><img src="img/menta.png" alt=""><span>Menta a su elección</span></div></div></td></tr>
+    <tr><td><span class="medallero oro">Tras Morris</span></td><td><div class="fila-premios"><div class="premio"><img src="img/capsula-habilidad.png" alt=""><span>Cápsula Habilidad</span></div><div class="premio"><img src="img/menta.png" alt=""><span>Menta a su elección</span></div></div></td></tr>
+    <tr><td><span class="medallero">Tras Lionel</span></td><td><div class="fila-premios"><span class="nada">Decide quién gana el Pokelocke</span></div></td></tr>
+  </table>
+</div>
+
+<div class="clausula">
+  <h3><span>Duodécima.</span> Cómo se gana el Pokelocke</h3>
+  <p>Gana el Pokelocke quien gane <b>más de los tres combates</b> contra el rival. Para jugar el último hay que
+  <b>derrotar a Lionel con vidas</b>: quien se queda sin vidas pierde el Pokelocke.</p>
+</div>
+
+<div class="clausula">
+  <h3><span>Decimotercera.</span> Correcciones</h3>
+  <p>Las vidas se llevan en el panel de Pokelocke (botones <span class="tecla">−</span> y <span class="tecla">+</span>),
+  siempre a la vista del stream. Corregir a favor propio sin motivo se considera trampa y la Organización puede
+  anular la partida.</p>
+</div>
+
+<div class="clausula">
+  <h3><span>Decimocuarta.</span> Las incursiones</h3>
+  <ol>
+    <li>Las incursiones Dinamax forman parte del Pokelocke y se rigen por las mismas cláusulas que el resto de la
+    partida, sin dinamaxizar (cláusula quinta).</li>
+    <li>Cada Pokémon que llegue a <b>0 PS</b> en una incursión <b>cuenta como muerte</b> y resta una vida, igual que en
+    cualquier otro combate (cláusula segunda).</li>
+  </ol>
+</div>
+
+<div class="cierre">
+<div class="clausula">
+  <h3><span>Decimoquinta.</span> Aceptación</h3>
+  <p>Con su firma, el Entrenador declara haber leído y aceptado todas las cláusulas y los anexos, y se compromete
+  a jugar limpio, a no reiniciar para salvar a un Pokémon y a llorar cada vida perdida en directo.</p>
+</div>
+
+<div class="bloque-firma">
+  <p>Y en prueba de conformidad, ambas partes firman el presente contrato en el lugar y fecha arriba indicados.</p>
+  <div class="firmas">
+    <div class="firma"><div class="linea"></div><b>El Entrenador</b><small>Nombre y firma</small></div>
+    <div class="firma"><div class="linea"></div><b>La Organización</b><small>David Martínez Palacios</small></div>
+    <svg class="sello" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><radialGradient id="cera" cx="40%" cy="35%"><stop offset="0" stop-color="#e2384f"/><stop offset="1" stop-color="#7a0a1c"/></radialGradient>
+        <path id="arco" d="M50 50 m-31 0 a31 31 0 1 1 62 0 a31 31 0 1 1 -62 0"/></defs>
+      <path d="M50 3 C60 6 66 2 74 9 C82 15 90 18 92 30 C95 40 99 46 95 58 C92 70 94 78 84 86 C74 94 66 96 52 97 C40 98 30 96 21 88 C11 80 5 72 4 60 C2 48 3 38 9 28 C16 16 22 10 34 6 C42 3 44 1 50 3Z" fill="url(#cera)"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#f6c9d0" stroke-opacity=".55" stroke-width="1.2"/>
+      <text font-family="Cormorant Garamond" font-weight="700" font-size="8.4" letter-spacing="1.6" fill="#fde7ea" fill-opacity=".85"><textPath href="#arco">POKELOCKE SWORD · GALAR ·</textPath></text>
+      <text x="50" y="62" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="36" fill="#fde7ea" fill-opacity=".9">S</text>
+    </svg>
+  </div>
+</div>
+</div>
+
+<section class="anexo">
+  <header class="membrete">
+    <div class="exp">Anexo I</div>
+    <h2>Condiciones de la randomización</h2>
+    <div class="ref">Lo que cambia y lo que no en la partida</div>
+  </header>
+  <table class="tabla">
+    <tr><th>Elemento</th><th>Condición</th></tr>
+    <tr><td>Pokémon salvajes</td><td>Aleatorios, de fuerza parecida a los originales de cada zona. Sin legendarios.</td></tr>
+    <tr><td>Iniciales</td><td>Aleatorios, de fuerza parecida a los originales.</td></tr>
+    <tr><td>Regalos y encuentros fijos</td><td>Aleatorios, de fuerza parecida. Sin legendarios.</td></tr>
+    <tr><td>Entrenadores</td><td>Equipos aleatorios de fuerza parecida, sin legendarios y un 20 % más de nivel. Combates importantes con equipo de seis. Nadie dinamaxiza.</td></tr>
+    <tr><td>Ataques de los rivales</td><td>Los que su Pokémon aprende de forma natural a su nivel.</td></tr>
+    <tr><td>MT y DT</td><td>Cada una enseña un ataque al azar.</td></tr>
+    <tr><td>Intercambios del juego</td><td>Aleatorios. Lo que te dan nunca es legendario.</td></tr>
+    <tr><td>Habilidades, estadísticas y tipos</td><td>Sin cambios.</td></tr>
+    <tr><td>Objetos</td><td>Sin cambios.</td></tr>
+    <tr><td>Evoluciones</td><td>Sin cambios, salvo las de intercambio, que pasan a ser al nivel 40.</td></tr>
+    <tr><td>Shiny</td><td>Se ven en el mapa antes del combate.</td></tr>
+    <tr><td>Nivel tope</td><td>El propio juego no deja pasar del nivel del próximo líder.</td></tr>
+  </table>
+</section>
+
+<section class="anexo">
+  <header class="membrete">
+    <div class="exp">Anexo II</div>
+    <h2>Calendario</h2>
+    <div class="ref">Tres partes y tres combates contra el rival</div>
+  </header>
+  <table class="tabla">
+    <tr><th>Cuándo</th><th>Qué toca</th></tr>
+    <tr><td>Primera parte</td><td>De Pueblo Yarda a la 3.ª medalla (Naboru). Al conseguirla, se para y se prepara el equipo.</td></tr>
+    <tr><td>1.er combate</td><td>Contra el rival, al mejor de tres.</td></tr>
+    <tr><td>Segunda parte</td><td>De la 3.ª a la 6.ª medalla (Morris). Otra parada.</td></tr>
+    <tr><td>2.º combate</td><td>Contra el rival, al mejor de tres.</td></tr>
+    <tr><td>Tercera parte</td><td>De la 6.ª medalla a Lionel, que hay que derrotar con vidas.</td></tr>
+    <tr><td>3.er combate</td><td>Contra el rival: decide quién gana el Pokelocke.</td></tr>
+  </table>
+
+  <table class="tabla" style="margin-top:4mm">
+    <tr><th>Medalla</th><th>Líder</th><th>Qué ocurre</th></tr>
+    <tr><td>1.ª</td><td>Percy</td><td>—</td></tr>
+    <tr><td>2.ª</td><td>Cathy</td><td>—</td></tr>
+    <tr><td>3.ª</td><td>Naboru</td><td>Parada: 1.er combate contra el rival.</td></tr>
+    <tr><td>4.ª</td><td>Judith</td><td>—</td></tr>
+    <tr><td>5.ª</td><td>Sally</td><td>—</td></tr>
+    <tr><td>6.ª</td><td>Morris</td><td>Parada: 2.º combate contra el rival.</td></tr>
+    <tr><td>7.ª</td><td>Nerio</td><td>—</td></tr>
+    <tr><td>8.ª</td><td>Roy</td><td>Camino del Torneo de Campeones.</td></tr>
+    <tr><td>Campeón</td><td>Lionel</td><td>Parada: 3.er combate contra el rival, el que decide.</td></tr>
+  </table>
+
+  <header class="membrete" style="margin-top:5mm">
+    <div class="exp">Anexo III</div>
+    <h2>Teclas durante la partida</h2>
+    <div class="ref">Solo funcionan con el juego abierto</div>
+  </header>
+  <table class="tabla">
+    <tr><th>Tecla</th><th>Qué hace</th></tr>
+    <tr><td><span class="tecla">E</span></td><td>Usa el vial (fuera de combate).</td></tr>
+    <tr><td><span class="tecla">Alt</span> + <span class="tecla">Q</span></td><td>Pasa el juego a una ventana normal y vuelve al layout.</td></tr>
+  </table>
+  <p class="pie">Pokémon y sus nombres © Nintendo / Game Freak / The Pokémon Company. Documento sin ánimo de lucro
+  para jugar entre amigos.</p>
+</section>
+
+</body>
+</html>

@@ -11,7 +11,9 @@
   layout; otra vez Alt+Q lo vuelve a encajar en el hueco con el layout encima. Solo con el juego ya cargado.
 """
 import ctypes
+import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -24,6 +26,20 @@ import comun
 HUECO = (23, 23, 1414, 793)          # la pantalla del juego en el layout de Espada (1920x1080), dentro del marco blanco
 CAPA_MAX = 180                        # si el juego no sale en este tiempo, la capa deja el cartel y pone el layout
 EXTENSIONES = '*.nsp *.xci *.nca *.nro *.nso'
+ESPADA_ID = '0100ABF008968000'
+# PokeFeur (randomizador de Espada/Escudo 1.3.2 pensado para nuzlocke, GPL-3.0), fijado a un commit revisado
+POKEFEUR_ZIP = 'https://github.com/JonatanUHC/PokeFeurRandomSWSH/archive/e69afd5b9d4e5f892237bb7fb30aed10101d9c0a.zip'
+# lo que PokeFeur deja en el Ryujinx de %AppData%: el mod, su lista activada y la config del módulo en juego (exlaunch)
+POKEFEUR_RUTAS = (f'mods/contents/{ESPADA_ID}', f'games/{ESPADA_ID.lower()}/mods.json', 'sdcard/config/swsh-mods-exl')
+# las normas de Pokelocke Sword en PokeFeur (sin ventana): fuerza parecida a la del original (sube sola con la historia),
+# entrenadores +20 % de nivel y sin legendarios, combates importantes con 6, MT y DT al azar, intercambios al azar sin
+# legendarios, evoluciones por intercambio a nivel, level caps de los líderes en el juego y shinies visibles en el mapa
+POKEFEUR_NORMAS = ['-GameVersion', 'Sword', '-TrainerSpeciesMode', 'SimilarBST', '-TrainerMoveMode', 'LastLevelUp4',
+                   '-TrainerLevelMultiplier', '1.2', '-ForceBossTeamsToSix', '-BossTeamsToSixScope', 'MajorBosses',
+                   '-TrainerLegendaryPolicy', 'None', '-GrassEncounterMode', 'SimilarBST', '-StaticEncounterMode', 'SimilarBST',
+                   '-GiftMode', 'SimilarBST', '-StarterMode', 'SimilarBST', '-TradeMode', 'Random',
+                   '-TmMoveMode', 'Random', '-RandomizeTechnicalRecords', '-NormalizeTradeEvolutions:$true',
+                   '-TradeEvolutionLevel', '40', '-GymLeagueStoryLevelCap', '-ModOverworldShiny', '-ReportLanguage', 'en']
 
 
 def exe():
@@ -72,8 +88,13 @@ def cargando():
     return None if s > CAPA_MAX else round(s)
 
 
+def hay_mod():
+    p = portable()
+    return bool(p) and (p / POKEFEUR_RUTAS[0]).exists()
+
+
 def estado(rom):
-    return {'instalado': bool(exe()), 'claves': hay_claves(), 'firmware': hay_firmware(),
+    return {'instalado': bool(exe()), 'claves': hay_claves(), 'firmware': hay_firmware(), 'mod': hay_mod(),
             'rom': rom, 'rom_existe': bool(rom) and Path(rom).exists(),
             'jugando': jugando(), 'cargando': cargando()}
 
@@ -110,6 +131,73 @@ def abrir_carpeta_claves():
     c.mkdir(parents=True, exist_ok=True)
     if os.name == 'nt':
         os.startfile(c)
+
+
+def pasar_mod(origen, destino):
+    """Copia el mod de PokeFeur del Ryujinx «origen» al «destino» (sustituye el que hubiera) y corrige las rutas
+    de mods.json, que apuntan a la carpeta de origen. Devuelve si había mod."""
+    if not (origen / POKEFEUR_RUTAS[0]).exists():
+        return False
+    for rel in POKEFEUR_RUTAS:
+        o, d = origen / rel, destino / rel
+        if o.is_dir():
+            shutil.rmtree(d, ignore_errors=True)
+            shutil.copytree(o, d)
+        elif o.exists():
+            d.parent.mkdir(parents=True, exist_ok=True)
+            lista = json.loads(o.read_text(encoding='utf-8-sig'))
+            for m in lista.get('mods', []):
+                if str(m.get('path', '')).lower().startswith(str(origen).lower()):
+                    m['path'] = str(destino) + m['path'][len(str(origen)):]
+            d.write_text(json.dumps(lista, indent=2), encoding='utf-8')
+    return True
+
+
+def quitar_dinamax(mods, romfs):
+    """Ningún entrenador dinamaxiza ni gigamaxiza: quita la marca «puede dinamaxizar» (bit 31 del u32 en +0x1C de
+    cada Pokémon de 0x20 bytes) en los trainer_poke del mod; los que el mod no trae se copian antes del volcado."""
+    cambiados = 0
+    for mod in [m for m in mods.iterdir() if (m / 'romfs').is_dir()] if mods.exists() else []:
+        dest = mod / 'romfs' / 'bin' / 'trainer' / 'trainer_poke'
+        dest.mkdir(parents=True, exist_ok=True)
+        for f in (Path(romfs) / 'bin' / 'trainer' / 'trainer_poke').glob('trainer_poke_*.bin'):
+            if not (dest / f.name).exists():
+                shutil.copy2(f, dest / f.name)
+        for f in dest.glob('trainer_poke_*.bin'):
+            b = bytearray(f.read_bytes())
+            for o in range(0x1C + 3, len(b) - len(b) % 0x20, 0x20):
+                if b[o] & 0x80:
+                    b[o] &= 0x7F
+                    cambiados += 1
+            f.write_bytes(bytes(b))
+    return cambiados
+
+
+def pokefeur(romfs, exefs):
+    r"""Randomiza Espada con PokeFeur (lo descarga a tools/pokefeur la primera vez) con las normas de Pokelocke Sword,
+    sin su ventana, y pasa el mod al Ryujinx de Pokelocke: PokeFeur solo sabe instalarlo en %AppData%\Ryujinx."""
+    import emulador
+    if not exe():
+        raise RuntimeError('Falta Ryujinx: tiene que estar en tools/ryujinx (Ryujinx.exe).')
+    if jugando():
+        raise RuntimeError('Cierra Ryujinx antes de randomizar.')
+    raiz = comun.TOOLS / 'pokefeur'
+    ps1 = next(raiz.rglob('CustomSwShRandomizer.ps1'), None) if raiz.exists() else None
+    if not ps1:
+        emulador.descargar_zip(POKEFEUR_ZIP, raiz, 'PokeFeur')
+        ps1 = next(raiz.rglob('CustomSwShRandomizer.ps1'))
+    comun.tarea('Randomizando Espada con PokeFeur (unos minutos)…', paso=2)
+    r = subprocess.run(['powershell', '-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(ps1), '-NoGui',
+                        '-SourceRomfs', str(romfs), '-SourceExefs', str(exefs)] + POKEFEUR_NORMAS,
+                       cwd=str(ps1.parent), capture_output=True, text=True, errors='replace',
+                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    (comun.TOOLS / 'pokefeur.log').write_text(r.stdout + '\n' + r.stderr, encoding='utf-8')
+    if r.returncode:
+        raise RuntimeError(f'PokeFeur ha fallado (detalles en tools/pokefeur.log): {(r.stderr or r.stdout).strip()[-300:]}')
+    comun.tarea('Pasando el mod a Ryujinx…', paso=3)
+    if not pasar_mod(Path(os.environ.get('APPDATA', '')) / 'Ryujinx', portable()):
+        raise RuntimeError('PokeFeur no ha dejado ningún mod de Espada (detalles en tools/pokefeur.log).')
+    quitar_dinamax(portable() / POKEFEUR_RUTAS[0], romfs)
 
 
 # ---------- la ventana de Ryujinx en el hueco del layout ----------

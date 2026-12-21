@@ -1194,6 +1194,7 @@
           <li id="es-r-emu"><span aria-hidden="true"></span><span>Ryujinx<small></small></span></li>
           <li id="es-r-claves"><span aria-hidden="true"></span><span>Claves de tu Switch (prod.keys)<small></small></span><button class="btn btn-neutro" type="button" id="es-claves">Carpeta de claves</button></li>
           <li id="es-r-firmware"><span aria-hidden="true"></span><span>Firmware<small></small></span><button class="btn btn-neutro" type="button" id="es-ryujinx">Abrir Ryujinx</button></li>
+          <li id="es-r-mod"><span aria-hidden="true"></span><span>Randomizador PokeFeur<small></small></span><button class="btn btn-neutro" type="button" id="es-pokefeur">Randomizar…</button></li>
           <li id="es-r-juego"><span aria-hidden="true"></span><span>Pokémon Espada<small></small></span><button class="btn btn-neutro" type="button" id="es-rom">Elegir juego…</button></li>
         </ul>
         <button class="btn btn-rojo grande" type="button" id="es-jugar">Jugar</button>
@@ -2000,13 +2001,16 @@ function pintarRyujinx(e) {
   fila('es-r-claves', r.claves, r.claves ? 'Puestas' : 'Sácalas de tu Switch y ponlas en la carpeta');
   fila('es-r-firmware', r.firmware, r.firmware ? 'Instalado' : 'En Ryujinx: Herramientas › Instalar firmware');
   fila('es-r-juego', r.rom_existe, r.rom ? (r.rom_existe ? r.rom.split(/[\\/]/).pop() : 'No encuentro el archivo: elígelo otra vez') : 'Tu copia en NSP o XCI');
+  fila('es-r-mod', r.mod, r.mod ? 'Mod puesto (otra vez = nueva randomización)' : 'Con las normas. Pide Espada 1.3.2 y su romfs/exefs (en Ryujinx: clic derecho › Extraer datos)');
   $('es-claves').disabled = $('es-ryujinx').disabled = $('es-rom').disabled = !r.instalado;
+  $('es-pokefeur').disabled = !r.instalado || r.jugando;
   $('es-jugar').disabled = !(r.instalado && r.claves && r.rom_existe) || r.cargando !== null;
   $('es-jugar').textContent = r.cargando !== null ? `Abriendo el juego… ${r.cargando} s` : r.jugando ? 'Ir al juego' : 'Jugar';
 }
 $('es-claves').onclick = () => api('/api/espada/claves');
 $('es-ryujinx').onclick = () => api('/api/espada/jugar', {juego: false});
 $('es-rom').onclick = () => api('/api/espada/rom');
+$('es-pokefeur').onclick = () => api('/api/espada/pokefeur');
 $('es-jugar').onclick = () => api('/api/espada/jugar', {juego: true});
 $('es-mapa-jugar').onclick = () => $('es-jugar').click();
 $('es-ir-panel').onclick = () => $('es-mapa').classList.add('oculto');

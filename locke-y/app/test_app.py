@@ -100,6 +100,27 @@ encaje_antes = comun.encaje
 comun.encaje = lambda: (2560 / 1920, 0, 0)
 ver(ryujinx.hueco_en_pantalla() == (31, 31, 1885, 1057), 'el hueco del juego, escalado a un monitor de 2560x1440')
 comun.encaje = encaje_antes
+ryu_a, ryu_b = tmp / 'ryu_a', tmp / 'ryu_b'
+ver(not ryujinx.pasar_mod(ryu_a, ryu_b), 'sin mod de PokeFeur no se copia nada')
+(ryu_a / ryujinx.POKEFEUR_RUTAS[0] / 'Randomizer' / 'romfs').mkdir(parents=True)
+(ryu_a / ryujinx.POKEFEUR_RUTAS[0] / 'Randomizer' / 'romfs' / 'x.bin').write_bytes(b'1')
+(ryu_a / ryujinx.POKEFEUR_RUTAS[1]).parent.mkdir(parents=True)
+(ryu_a / ryujinx.POKEFEUR_RUTAS[1]).write_text(json.dumps({'mods': [{'name': 'Randomizer', 'path': str(ryu_a / ryujinx.POKEFEUR_RUTAS[0] / 'Randomizer'), 'enabled': True}]}))
+(ryu_b / ryujinx.POKEFEUR_RUTAS[0] / 'Viejo').mkdir(parents=True)
+ver(ryujinx.pasar_mod(ryu_a, ryu_b) and (ryu_b / ryujinx.POKEFEUR_RUTAS[0] / 'Randomizer' / 'romfs' / 'x.bin').exists()
+    and not (ryu_b / ryujinx.POKEFEUR_RUTAS[0] / 'Viejo').exists()
+    and json.loads((ryu_b / ryujinx.POKEFEUR_RUTAS[1]).read_text())['mods'][0]['path'] == str(ryu_b / ryujinx.POKEFEUR_RUTAS[0] / 'Randomizer'),
+    'el mod de PokeFeur pasa al Ryujinx portable, sustituye al viejo y mods.json apunta a la copia')
+dump_tp = tmp / 'dump' / 'romfs' / 'bin' / 'trainer' / 'trainer_poke'
+dump_tp.mkdir(parents=True)
+pk_din = bytearray(0x40)
+pk_din[0x1F] = 0xC0                    # el 1.º puede dinamaxizar y es shiny
+pk_din[0x3F] = 0x00
+(dump_tp / 'trainer_poke_001.bin').write_bytes(bytes(pk_din))
+mods_tp = ryu_b / ryujinx.POKEFEUR_RUTAS[0]
+ver(ryujinx.quitar_dinamax(mods_tp, tmp / 'dump' / 'romfs') == 1
+    and (mods_tp / 'Randomizer' / 'romfs' / 'bin' / 'trainer' / 'trainer_poke' / 'trainer_poke_001.bin').read_bytes()[0x1F] == 0x40,
+    'ningún entrenador dinamaxiza: se quita la marca (y el shiny se queda), también en los que el mod no traía')
 s_ryu = ryujinx.estado(str(falso))
 ver(s_ryu['rom_existe'] and not s_ryu['jugando'] and s_ryu['cargando'] is None, 'el estado de Ryujinx para el panel')
 import pokehex

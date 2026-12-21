@@ -9,17 +9,18 @@ import ryujinx
 
 BASES = ('y', 'espada')
 VIDAS = 25
-# los combates importantes de Espada, en orden; los level caps son provisionales (pendientes de los reales)
+# los combates importantes de Espada, en orden; level cap = el Pokémon más alto del líder (WikiDex) con el +20 % de las
+# normas (ryujinx.POKEFEUR_NORMAS), redondeado como PokeFeur
 COMBATES = (
-    ('Milo', 'Gimnasio · tipo Planta', 20),
-    ('Nessa', 'Gimnasio · tipo Agua', 24),
-    ('Kabu', 'Gimnasio · tipo Fuego', 27),
-    ('Bea', 'Gimnasio · tipo Lucha', 36),
-    ('Opal', 'Gimnasio · tipo Hada', 38),
-    ('Gordie', 'Gimnasio · tipo Roca', 42),
-    ('Piers', 'Gimnasio · tipo Siniestro', 46),
-    ('Raihan', 'Gimnasio · tipo Dragón', 48),
-    ('Leon', 'Campeón de Galar', 65),
+    ('Milo', 'Gimnasio · tipo Planta', 24),
+    ('Nessa', 'Gimnasio · tipo Agua', 29),
+    ('Kabu', 'Gimnasio · tipo Fuego', 32),
+    ('Bea', 'Gimnasio · tipo Lucha', 43),
+    ('Opal', 'Gimnasio · tipo Hada', 46),
+    ('Gordie', 'Gimnasio · tipo Roca', 50),
+    ('Piers', 'Gimnasio · tipo Siniestro', 55),
+    ('Raihan', 'Gimnasio · tipo Dragón', 58),
+    ('Leon', 'Campeón de Galar', 78),
 )
 
 

@@ -190,6 +190,23 @@ def elegir_rom(titulo='Añadir juego: elige la ROM descifrada de Pokémon Y',
     return resultado[0] if resultado else ''
 
 
+def elegir_carpeta(titulo):
+    resultado = []
+
+    def dialogo():
+        import tkinter as tk
+        from tkinter import filedialog
+        raiz = tk.Tk()
+        raiz.withdraw()
+        raiz.attributes('-topmost', True)
+        resultado.append(filedialog.askdirectory(parent=raiz, title=titulo, mustexist=True))
+        raiz.destroy()
+    hilo = threading.Thread(target=dialogo)
+    hilo.start()
+    hilo.join()
+    return resultado[0] if resultado else ''
+
+
 # ---------- servidor ----------
 
 TIPOS = {'.html': 'text/html; charset=utf-8', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg',
@@ -420,6 +437,18 @@ class Servidor(BaseHTTPRequestHandler):
             ryujinx.lanzar(rom)
         elif ruta == '/api/espada/claves':
             ryujinx.abrir_carpeta_claves()
+        elif ruta == '/api/espada/pokefeur':      # randomizar Espada con PokeFeur y las normas; el mod va al Ryujinx portable
+            with comun.lock:
+                dump = dict(comun.biblio.get('espada', {}).get('dump') or {})
+            for k, titulo in (('romfs', 'la carpeta romfs'), ('exefs', 'la carpeta exefs')):
+                if d.get('elegir') or not dump.get(k) or not Path(dump[k]).is_dir():
+                    dump[k] = elegir_carpeta(f'Pokelocke Sword: elige {titulo} de Espada 1.3.2 (Ryujinx › Extraer datos)')
+                    if not dump[k]:
+                        return {'cancelado': True}
+            with comun.lock:
+                comun.biblio.setdefault('espada', {})['dump'] = dump
+                comun.guardar()
+            comun.en_segundo_plano('Randomizar Espada', ryujinx.pokefeur, dump['romfs'], dump['exefs'])
         elif ruta == '/api/espada':               # Pokelocke Sword: vidas, siguiente combate y equipo, a mano
             with comun.lock:
                 r = espada.cambiar(d)
