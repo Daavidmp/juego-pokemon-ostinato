@@ -25,6 +25,8 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#061128
 .lider.hecho{border-color:#35B6FF;box-shadow:0 0 10px #35B6FF}
 .lider.hecho img{filter:none}
 .lider.hecho span{color:#fff}
+.lider b{position:absolute;top:3px;right:3px;padding:1px 4px;border-radius:5px;font-family:Bungee,sans-serif;font-size:10px;line-height:12px;font-weight:400;color:#6B7AA6;background:rgba(4,6,13,.85)}
+.lider.hecho b{color:#35B6FF}
 </style>
 </head><body>
 <div id="raiz">
@@ -108,7 +110,8 @@ function pintar(e) {
   $('c-detalle').textContent = c.detalle || '';
   const ganados = Number(c.indice) || 0;
   $('lideres').innerHTML = LIDERES.map((n, i) => `<div class="lider${i < ganados ? ' hecho' : ''}">`
-    + `<img src="/assets/espada-lider-${n.toLowerCase()}.png" alt=""><span>${n}</span></div>`).join('');
+    + `<img src="/assets/espada-lider-${n.toLowerCase()}.png" alt=""><span>${n}</span>`
+    + `<b>Nv ${esc((s.combates || [])[i]?.cap ?? '')}</b></div>`).join('');   // su level cap
   const cap = String(c.cap ?? '').padStart(2, '0');   // 3 cifras con Lionel (100)
   $('c-cap').innerHTML = [...cap].map((d) => `<div class="digito">${esc(d)}<i></i></div>`).join('');
   const eq = (s.equipo || []).concat([null, null, null, null, null, null]).slice(0, 6);

@@ -148,6 +148,28 @@ ver(eq_sav[0] == {'especie': 831, 'nombre': 'Lanita', 'nivel': 12, 'muerto': Fal
     and eq_sav[1] == {'especie': 816, 'nombre': 'N.º 816', 'nivel': 9, 'muerto': True} and eq_sav[2:] == [None] * 4,
     'el equipo de Espada sale de la partida guardada (mote, nivel y debilitado = muerto)')
 ver(espada.equipo_de_partida(partida[:-1] + b'\0') is None, 'un archivo que no es una partida de Espada se ignora')
+bolsa_t = bytearray(1214 * 4)
+bolsa_t[espada.OTROS:espada.OTROS + 4] = ((3 << 15) | 1).to_bytes(4, 'little')          # una Master Ball suelta
+claro_n = (bloque_sc(espada.KESTILO, 10, b'\0' * 4) + bloque_sc(espada.KITEM, 4, bytes(bolsa_t))
+           + bloque_sc(espada.KPARTY, 4, equipo_pk + b'\0' * (4 * 0x158) + b'\2' + b'\0' * 3))
+cifrada_n = bytes(b ^ espada.XORPAD[k % 0x7F] for k, b in enumerate(claro_n + b'\0' * 0x100000))
+partida_n = cifrada_n + hashlib.sha256(espada.INTRO + cifrada_n + espada.OUTRO).digest()
+con_normas = espada.normas_en_partida(partida_n)
+ab = espada._abrir(con_normas)
+bolsa_n = espada.leer_bloque(ab, espada.KITEM)
+ver(espada.leer_bloque(ab, espada.KESTILO) == (1).to_bytes(4, 'little')
+    and int.from_bytes(bolsa_n[espada.OTROS + 4:espada.OTROS + 8], 'little') == (999 << 15) | 50
+    and bolsa_n[espada.OTROS:espada.OTROS + 4] == bolsa_t[espada.OTROS:espada.OTROS + 4]
+    and espada.equipo_de_partida(con_normas)[0]['nombre'] == 'Lanita',
+    'antes de jugar: estilo Fijo y 999 Caramelos Raros en un hueco libre, sin tocar lo demás de la partida')
+ab2 = espada._abrir(con_normas)
+b2 = bytearray(espada.leer_bloque(ab2, espada.KITEM)); b2[espada.OTROS + 4:espada.OTROS + 8] = ((7 << 15) | 50 | 0x40000000).to_bytes(4, 'little')
+espada.poner_bloque(ab2, espada.KITEM, b2)
+gastada = espada.cerrar(ab2)
+rellena = espada.normas_en_partida(gastada)
+ver(espada.normas_en_partida(con_normas) is None and rellena
+    and int.from_bytes(espada.leer_bloque(espada._abrir(rellena), espada.KITEM)[espada.OTROS + 4:espada.OTROS + 8], 'little') == (999 << 15) | 50 | 0x40000000,
+    'el caramelo gastado vuelve a 999 al abrir el juego; si ya está todo, la partida no se toca')
 portable_antes = ryujinx.portable
 (tmp / 'ryu_sav' / 'bis' / 'user' / 'save' / '0000000000000001' / '0').mkdir(parents=True)
 (tmp / 'ryu_sav' / 'bis' / 'user' / 'save' / '0000000000000001' / '0' / 'main').write_bytes(partida)

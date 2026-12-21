@@ -72,36 +72,73 @@ def _xorshift(clave):
         x = avanza(x)
 
 
-def bloque_equipo(partida):
-    """El bloque del equipo (en claro) de un archivo «main» de Espada/Escudo, o None si no lo es."""
+def _abrir(partida):
+    """Quita la capa de fuera de un archivo «main» de Espada/Escudo y localiza sus bloques: (datos, {clave: (inicio,
+    largo, bytes de cabecera)}), o None si no es una partida de Espada (el hash no cuadra)."""
     import hashlib
     if len(partida) < 0x1000 or hashlib.sha256(INTRO + partida[:-32] + OUTRO).digest() != partida[-32:]:
         return None
     n = len(partida) - 32
     pad = (XORPAD * (n // len(XORPAD) + 1))[:n]
-    d = (int.from_bytes(partida[:n], 'little') ^ int.from_bytes(pad, 'little')).to_bytes(n, 'little')
-    i = 0
+    d = bytearray((int.from_bytes(partida[:n], 'little') ^ int.from_bytes(pad, 'little')).to_bytes(n, 'little'))
+    bloques, i = {}, 0
     while i + 5 <= n:
         clave = int.from_bytes(d[i:i + 4], 'little')
         xk = _xorshift(clave)
-        tipo = d[i + 4] ^ next(xk)
+        tipo, cab = d[i + 4] ^ next(xk), 1
         i += 5
         if tipo in (1, 2):                    # booleanos sin datos
             continue
         if tipo in (4, 5):                    # objeto (bytes) o lista (n elementos de un tipo)
             largo = int.from_bytes(bytes(b ^ next(xk) for b in d[i:i + 4]), 'little')
-            i += 4
+            i, cab = i + 4, 5
             if tipo == 5:
                 largo *= TAM_TIPO.get(d[i] ^ next(xk), 0)
-                i += 1
+                i, cab = i + 1, 6
         elif tipo in TAM_TIPO:
             largo = TAM_TIPO[tipo]
         else:
-            return None                       # no cuadra: no es una partida de Espada
-        if clave == KPARTY:
-            return bytes(b ^ next(xk) for b in d[i:i + largo])
+            break                             # relleno del final (el hash ya dice que es de Espada)
+        bloques[clave] = (i, largo, cab)
         i += largo
-    return None
+    return d, bloques
+
+
+def _flujo(clave, cab, largo):
+    xk = _xorshift(clave)
+    for _ in range(cab):
+        next(xk)
+    return [next(xk) for _ in range(largo)]
+
+
+def leer_bloque(abierta, clave):
+    d, bloques = abierta
+    if clave not in bloques:
+        return None
+    i, largo, cab = bloques[clave]
+    return bytes(a ^ b for a, b in zip(d[i:i + largo], _flujo(clave, cab, largo)))
+
+
+def poner_bloque(abierta, clave, claro):
+    d, bloques = abierta
+    i, largo, cab = bloques[clave]
+    d[i:i + largo] = bytes(a ^ b for a, b in zip(claro[:largo], _flujo(clave, cab, largo)))
+
+
+def cerrar(abierta):
+    """La partida otra vez cifrada y con su hash, lista para escribir."""
+    import hashlib
+    d = abierta[0]
+    n = len(d)
+    pad = (XORPAD * (n // len(XORPAD) + 1))[:n]
+    cuerpo = (int.from_bytes(bytes(d), 'little') ^ int.from_bytes(pad, 'little')).to_bytes(n, 'little')
+    return cuerpo + hashlib.sha256(INTRO + cuerpo + OUTRO).digest()
+
+
+def bloque_equipo(partida):
+    """El bloque del equipo (en claro) de un archivo «main» de Espada/Escudo, o None si no lo es."""
+    abierta = _abrir(partida)
+    return abierta and leer_bloque(abierta, KPARTY)
 
 
 def pk8(cifrado):
@@ -128,6 +165,57 @@ def equipo_de_partida(partida):
         return None
     eq = [pk8(b[k * TAM_PK8:(k + 1) * TAM_PK8]) for k in range(min(b[6 * TAM_PK8], 6))]
     return eq + [None] * (6 - len(eq))
+
+
+# normas que pone Pokelocke en la partida antes de abrir el juego (claves de PKHeX, SaveBlockAccessor8SWSH y MyItem8)
+KITEM, KESTILO = 0x1177C2C4, 0x765468C3          # mochila; opción «estilo de combate» (0 Cambios, 1 Fijo)
+OTROS, HUECOS_OTROS, CARAMELO = 0x2F8, 550, 50     # bolsillo «Otros objetos»: inicio y huecos; Caramelo Raro
+
+
+def normas_en_partida(partida):
+    """Estilo de combate Fijo y 999 Caramelos Raros (el caramelo infinito: se rellena cada vez que se abre el juego).
+    Devuelve la partida cambiada, o None si no es de Espada o no hay nada que cambiar."""
+    abierta = _abrir(partida)
+    if not abierta or KITEM not in abierta[1]:
+        return None
+    cambia = False
+    if KESTILO in abierta[1] and leer_bloque(abierta, KESTILO) != (1).to_bytes(4, 'little'):
+        poner_bloque(abierta, KESTILO, (1).to_bytes(4, 'little'))
+        cambia = True
+    bolsa = bytearray(leer_bloque(abierta, KITEM))
+    huecos = [OTROS + 4 * k for k in range(HUECOS_OTROS)]
+    sitio = next((o for o in huecos if int.from_bytes(bolsa[o:o + 4], 'little') & 0x7FF == CARAMELO), None)
+    if sitio is None:
+        sitio = next((o for o in huecos if not int.from_bytes(bolsa[o:o + 4], 'little') & 0x7FF), None)
+    if sitio is not None:
+        viejo = int.from_bytes(bolsa[sitio:sitio + 4], 'little')
+        nuevo = (viejo & 0xC0000000) | (999 << 15) | CARAMELO        # sin tocar las marcas «nuevo» y «favorito»
+        if nuevo != viejo:
+            bolsa[sitio:sitio + 4] = nuevo.to_bytes(4, 'little')
+            poner_bloque(abierta, KITEM, bolsa)
+            cambia = True
+    return cerrar(abierta) if cambia else None
+
+
+def preparar_partidas():
+    """Antes de abrir Ryujinx (con el juego cerrado: si no, al guardar lo pisaría): las normas en cada partida de
+    Espada que haya. Ryujinx guarda la buena en 0/ y la copia de trabajo en 1/; se cambian las dos."""
+    p = ryujinx.portable()
+    if not p:
+        return 0
+    hechas = 0
+    for f in (p / 'bis' / 'user' / 'save').glob('*/*/main'):
+        try:
+            if f.stat().st_size < 0x100000:
+                continue
+            nueva = normas_en_partida(f.read_bytes())
+            if nueva:
+                f.with_suffix('.pokelocke-antes').write_bytes(f.read_bytes())     # copia por si acaso
+                f.write_bytes(nueva)
+                hechas += 1
+        except OSError as e:
+            print('no se pudieron poner las normas en', f, e, flush=True)
+    return hechas
 
 
 def leer_equipo(s):

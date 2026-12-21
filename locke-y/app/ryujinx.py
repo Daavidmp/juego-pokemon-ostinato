@@ -117,6 +117,9 @@ def lanzar(rom=None):
             raise RuntimeError('Faltan las claves de tu Switch (prod.keys). Pulsa «Carpeta de claves» y ponlas ahí.')
     portable().mkdir(parents=True, exist_ok=True)
     poner_red()
+    if rom:
+        import espada                   # aquí: espada importa este módulo
+        espada.preparar_partidas()      # estilo Fijo y caramelo infinito, con el juego aún cerrado
     print(time.strftime('%H:%M:%S'), 'abrir Ryujinx', 'con el juego' if rom else 'sin juego', flush=True)
     comun.vivo.update(ryujinx=subprocess.Popen([str(e)] + ([str(rom)] if rom else []), cwd=str(e.parent)),
                       ryu_lanzado=time.time(), ryu_visto=None, ryu_juego=bool(rom))
