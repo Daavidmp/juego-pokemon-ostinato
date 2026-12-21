@@ -166,6 +166,19 @@ ver(cfg_red['multiplayer_mode'] == 1 and _re.fullmatch('Ryujinx-[0-9a-f]{8}', cf
     'online, Ryujinx juega en red (LDN) con la contraseña del grupo del anfitrión y sin tocar el resto de ajustes')
 comun.red['sesion'], _con.certificado_servidor = sesion_antes, cert_antes
 ryujinx.portable = portable_antes
+import struct as _st
+fb = bytearray(88)                     # field_trade.bin mínimo: raíz -> lista con un intercambio
+_st.pack_into('<I', fb, 0, 12)
+_st.pack_into('<HHH', fb, 4, 6, 8, 4); _st.pack_into('<iI', fb, 12, 12 - 4, 20 - 16)
+_st.pack_into('<II', fb, 20, 1, 72 - 24)
+vt = [0] * 19; vt[8], vt[17], vt[18] = 4, 8, 12
+_st.pack_into('<HH19H', fb, 28, 42, 16, *vt)
+_st.pack_into('<iIB3xI', fb, 72, 72 - 28, 831, 1, 52)        # da Wooloo; pide Zigzagoon (forma 1)
+f_trade = mods_tp / 'Randomizer' / 'romfs' / 'bin' / 'script_event_data' / 'field_trade.bin'
+f_trade.parent.mkdir(parents=True)
+f_trade.write_bytes(bytes(fb))
+ver(ryujinx.trueque_libre(mods_tp) == 1 and _st.unpack_from('<IB3xI', f_trade.read_bytes(), 76) == (831, 0, 0),
+    'intercambios con NPC: el NPC no pide un Pokémon concreto y sigue dando el suyo')
 s_ryu = ryujinx.estado(str(falso))
 ver(s_ryu['rom_existe'] and not s_ryu['jugando'] and s_ryu['cargando'] is None, 'el estado de Ryujinx para el panel')
 import pokehex

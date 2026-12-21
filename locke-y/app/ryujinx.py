@@ -199,6 +199,37 @@ def quitar_dinamax(mods, romfs):
     return cambiados
 
 
+def _campo_fb(b, tabla, n):
+    """Dirección del campo n de una tabla FlatBuffers, o None si la tabla no lo lleva (vale su defecto, 0)."""
+    vt = tabla - int.from_bytes(b[tabla:tabla + 4], 'little', signed=True)
+    if 4 + 2 * n + 2 > int.from_bytes(b[vt:vt + 2], 'little'):
+        return None
+    o = int.from_bytes(b[vt + 4 + 2 * n:vt + 6 + 2 * n], 'little')
+    return tabla + o if o else None
+
+
+def trueque_libre(mods):
+    """Intercambios con NPC: el NPC no pide ningún Pokémon concreto. En field_trade.bin (EncounterTradeArchive de
+    pkNX: campo 8 lo que da, 17 y 18 la forma y la especie que pide) se ponen a 0 la especie y la forma pedidas.
+    SIN PROBAR en el juego: si con 0 no acepta nada, se ve al intentar el primer intercambio."""
+    cambiados = 0
+    for f in mods.glob('*/romfs/bin/script_event_data/field_trade.bin') if mods.exists() else []:
+        b = bytearray(f.read_bytes())
+        raiz = int.from_bytes(b[0:4], 'little')
+        v = _campo_fb(b, raiz, 0)
+        v += int.from_bytes(b[v:v + 4], 'little')
+        for k in range(int.from_bytes(b[v:v + 4], 'little')):
+            p = v + 4 + 4 * k
+            t = p + int.from_bytes(b[p:p + 4], 'little')
+            for n, tam in ((17, 1), (18, 4)):
+                a = _campo_fb(b, t, n)
+                if a is not None and any(b[a:a + tam]):
+                    b[a:a + tam] = bytes(tam)
+                    cambiados += n == 18
+        f.write_bytes(bytes(b))
+    return cambiados
+
+
 def hay_python():
     """PokeFeur necesita Python 3 (lo busca como «py -3», «python» o «python3»); el Pokelocke instalado no lo lleva."""
     for orden in (['py', '-3', '--version'], ['python', '--version'], ['python3', '--version']):
@@ -240,6 +271,7 @@ def pokefeur(romfs, exefs):
     if not pasar_mod(Path(os.environ.get('APPDATA', '')) / 'Ryujinx', portable()):
         raise RuntimeError('PokeFeur no ha dejado ningún mod de Espada (detalles en tools/pokefeur.log).')
     quitar_dinamax(portable() / POKEFEUR_RUTAS[0], romfs)
+    trueque_libre(portable() / POKEFEUR_RUTAS[0])
 
 
 # ---------- la ventana de Ryujinx en el hueco del layout ----------
