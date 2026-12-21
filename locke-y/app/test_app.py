@@ -122,6 +122,40 @@ mods_tp = ryu_b / ryujinx.POKEFEUR_RUTAS[0]
 ver(ryujinx.quitar_dinamax(mods_tp, tmp / 'dump' / 'romfs') == 1
     and (mods_tp / 'Randomizer' / 'romfs' / 'bin' / 'trainer' / 'trainer_poke' / 'trainer_poke_001.bin').read_bytes()[0x1F] == 0x40,
     'ningún entrenador dinamaxiza: se quita la marca (y el shiny se queda), también en los que el mod no traía')
+import hashlib, juego as _j
+def pk8_cifrado(ec, especie, mote, nivel, ps):
+    d = bytearray(0x158)
+    d[0:4] = ec.to_bytes(4, 'little'); d[8:10] = especie.to_bytes(2, 'little')
+    d[0x58:0x58 + 2 * len(mote)] = mote.encode('utf-16-le'); d[0x8A:0x8C] = ps.to_bytes(2, 'little'); d[0x148] = nivel
+    d[6:8] = (sum(int.from_bytes(d[k:k + 2], 'little') for k in range(8, 0x148, 2)) & 0xFFFF).to_bytes(2, 'little')
+    orden, bloques = _j.ORDEN[_j.bloque_orden(ec)], [None] * 4
+    for k in range(4):
+        bloques[orden[k]] = d[8 + 0x50 * k:8 + 0x50 * k + 0x50]
+    return bytes(d[:8]) + _j._xor(b''.join(bloques), ec) + _j._xor(bytes(d[0x148:]), ec)
+def bloque_sc(clave, tipo, datos=b'', sub=None):
+    xk = espada._xorshift(clave)
+    cab = bytes([tipo])
+    if tipo in (4, 5):
+        cab += (len(datos) // (espada.TAM_TIPO[sub] if sub else 1)).to_bytes(4, 'little') + (bytes([sub]) if sub else b'')
+    return clave.to_bytes(4, 'little') + bytes(b ^ next(xk) for b in cab + datos)
+equipo_pk = pk8_cifrado(0xDEADBEEF, 831, 'Lanita', 12, 30) + pk8_cifrado(0x0BADF00D, 816, '', 9, 0)
+claro = (bloque_sc(0x11111111, 2) + bloque_sc(0x22222222, 10, b'\1\2\3\4') + bloque_sc(0x33333333, 5, b'\0' * 8, sub=9)
+         + bloque_sc(espada.KPARTY, 4, equipo_pk + b'\0' * (4 * 0x158) + b'\2' + b'\0' * 3))
+cifrada = bytes(b ^ espada.XORPAD[k % 0x7F] for k, b in enumerate(claro + b'\0' * 0x100000))
+partida = cifrada + hashlib.sha256(espada.INTRO + cifrada + espada.OUTRO).digest()
+eq_sav = espada.equipo_de_partida(partida)
+ver(eq_sav[0] == {'especie': 831, 'nombre': 'Lanita', 'nivel': 12, 'muerto': False}
+    and eq_sav[1] == {'especie': 816, 'nombre': 'N.º 816', 'nivel': 9, 'muerto': True} and eq_sav[2:] == [None] * 4,
+    'el equipo de Espada sale de la partida guardada (mote, nivel y debilitado = muerto)')
+ver(espada.equipo_de_partida(partida[:-1] + b'\0') is None, 'un archivo que no es una partida de Espada se ignora')
+portable_antes = ryujinx.portable
+(tmp / 'ryu_sav' / 'bis' / 'user' / 'save' / '0000000000000001' / '0').mkdir(parents=True)
+(tmp / 'ryu_sav' / 'bis' / 'user' / 'save' / '0000000000000001' / '0' / 'main').write_bytes(partida)
+ryujinx.portable = lambda: tmp / 'ryu_sav'
+with comun.lock:
+    ver(espada.estado()['equipo'][0]['nombre'] == 'Lanita', 'el layout de Espada coge el equipo de la partida de Ryujinx')
+    comun.biblio.pop('espada', None)
+ryujinx.portable = portable_antes
 s_ryu = ryujinx.estado(str(falso))
 ver(s_ryu['rom_existe'] and not s_ryu['jugando'] and s_ryu['cargando'] is None, 'el estado de Ryujinx para el panel')
 import pokehex

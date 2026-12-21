@@ -11,7 +11,7 @@ Layout elegido: **Q** (pantalla del juego 1420x799 a la izquierda, equipo en 6 t
 
 Decisiones del diseño:
 - Solo se muestra el **siguiente líder**, con su dibujo ocupando la tarjeta y sobresaliendo por arriba, y el **level cap** abajo a la izquierda como contador de dos dígitos. Cambia de líder al avanzar.
-- 25 vidas en una cuadrícula de 5x5. Los fan arts del equipo van en las 6 tarjetas.
+- 25 vidas en una cuadrícula de 5x5. Los fan arts del equipo van en las 6 tarjetas. El equipo se lee solo de la partida guardada de Ryujinx (`portable/bis/user/save/*/*/main`, formato de PKHeX) cada vez que el juego guarda; un Pokémon debilitado sale tachado.
 - Los level caps del diseño (14 a 56) son inventados, hay que poner los reales.
 
 Cambio del 2026-12-20: fuera la tarjeta del líder con su dibujo. El panel derecho queda así: logo entero (`assets/logo/logo-espada-entero.png`, 460x258), contenedor «Siguiente combate importante» con nombre, detalle y level cap (440x150; se elige en el ajuste `combate`: los 8 líderes y Leon) y panel de vidas más alto (440x618, corazones de 78 px).
