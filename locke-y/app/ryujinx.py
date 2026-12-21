@@ -11,6 +11,7 @@
   layout; otra vez Alt+Q lo vuelve a encajar en el hueco con el layout encima. Solo con el juego ya cargado.
 """
 import ctypes
+import hashlib
 import json
 import os
 import shutil
@@ -115,6 +116,7 @@ def lanzar(rom=None):
         if not hay_claves():
             raise RuntimeError('Faltan las claves de tu Switch (prod.keys). Pulsa «Carpeta de claves» y ponlas ahí.')
     portable().mkdir(parents=True, exist_ok=True)
+    poner_red()
     print(time.strftime('%H:%M:%S'), 'abrir Ryujinx', 'con el juego' if rom else 'sin juego', flush=True)
     comun.vivo.update(ryujinx=subprocess.Popen([str(e)] + ([str(rom)] if rom else []), cwd=str(e.parent)),
                       ryu_lanzado=time.time(), ryu_visto=None, ryu_juego=bool(rom))
@@ -122,6 +124,30 @@ def lanzar(rom=None):
         threading.Thread(target=encajar, daemon=True).start()
         yo = [sys.executable] if getattr(sys, 'frozen', False) else [sys.executable, str(Path(__file__).with_name('main.py'))]
         comun.vivo['ryu_capa'] = subprocess.Popen(yo + ['--capa'])   # la misma capa que con Y: pinta /overlay?capa=1 (el de Espada)
+
+
+def clave_grupo():
+    """La contraseña de grupo LDN de Ryujinx («Ryujinx-» y 8 hexadecimales): la misma para todos los Pokelocke del
+    mismo anfitrión (sale de su certificado), así en el servidor público de Ryujinx solo os veis entre vosotros."""
+    import conexion
+    pem = comun.red.get('sesion') and conexion.certificado_servidor()
+    return pem and 'Ryujinx-' + hashlib.sha256(pem.encode()).hexdigest()[:8]
+
+
+def poner_red():
+    """Juego en red de Espada (Comunicación local del juego): Ryujinx LDN con la contraseña del grupo. Sin sesión
+    online no se toca nada. Si Ryujinx aún no ha creado su Config.json, se pone la próxima vez."""
+    f, clave = portable() / 'Config.json', clave_grupo()
+    if not clave or not f.exists():
+        return
+    try:
+        cfg = json.loads(f.read_text(encoding='utf-8-sig'))
+        modo = 'LdnRyu' if isinstance(cfg.get('multiplayer_mode'), str) else 1      # MultiplayerMode.LdnRyu
+        if cfg.get('multiplayer_mode') != modo or cfg.get('multiplayer_ldn_passphrase') != clave:
+            cfg.update(multiplayer_mode=modo, multiplayer_ldn_passphrase=clave)
+            f.write_text(json.dumps(cfg, indent=2), encoding='utf-8')
+    except (OSError, ValueError) as e:
+        print('no se pudo poner el juego en red de Ryujinx:', e, flush=True)
 
 
 def abrir_carpeta_claves():

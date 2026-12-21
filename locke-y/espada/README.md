@@ -15,3 +15,9 @@ Decisiones del diseño:
 - Los level caps del diseño (14 a 56) son inventados, hay que poner los reales.
 
 Cambio del 2026-12-20: fuera la tarjeta del líder con su dibujo. El panel derecho queda así: logo entero (`assets/logo/logo-espada-entero.png`, 460x258), contenedor «Siguiente combate importante» con nombre, detalle y level cap (440x150; se elige en el ajuste `combate`: los 8 líderes y Leon) y panel de vidas más alto (440x618, corazones de 78 px).
+
+## Combates contra el rival (en red)
+Con la sesión online iniciada, al pulsar Jugar Pokelocke pone Ryujinx en modo «Ryujinx LDN» con una contraseña de grupo
+que sale del certificado del anfitrión: todos los Pokelocke del mismo anfitrión tienen la misma y en el servidor
+público de Ryujinx (ldn.ryujinx.app) solo se ven entre ellos. En el juego: botón Y (Comunicación Y) >
+Combate, en comunicación local (no por internet). Los dos tenéis que tener la misma versión del juego (1.3.2).

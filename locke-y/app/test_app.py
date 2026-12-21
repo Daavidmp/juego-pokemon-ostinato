@@ -155,6 +155,16 @@ ryujinx.portable = lambda: tmp / 'ryu_sav'
 with comun.lock:
     ver(espada.estado()['equipo'][0]['nombre'] == 'Lanita', 'el layout de Espada coge el equipo de la partida de Ryujinx')
     comun.biblio.pop('espada', None)
+(tmp / 'ryu_sav' / 'Config.json').write_text(json.dumps({'multiplayer_mode': 0, 'multiplayer_ldn_passphrase': '', 'otro': 7}))
+import conexion as _con
+sesion_antes, cert_antes = comun.red['sesion'], _con.certificado_servidor
+comun.red['sesion'], _con.certificado_servidor = {'usuario': 'ash'}, lambda: 'PEM-DEL-ANFITRION'
+ryujinx.poner_red()
+cfg_red = json.loads((tmp / 'ryu_sav' / 'Config.json').read_text())
+import re as _re
+ver(cfg_red['multiplayer_mode'] == 1 and _re.fullmatch('Ryujinx-[0-9a-f]{8}', cfg_red['multiplayer_ldn_passphrase']) and cfg_red['otro'] == 7,
+    'online, Ryujinx juega en red (LDN) con la contraseña del grupo del anfitrión y sin tocar el resto de ajustes')
+comun.red['sesion'], _con.certificado_servidor = sesion_antes, cert_antes
 ryujinx.portable = portable_antes
 s_ryu = ryujinx.estado(str(falso))
 ver(s_ryu['rom_existe'] and not s_ryu['jugando'] and s_ryu['cargando'] is None, 'el estado de Ryujinx para el panel')
