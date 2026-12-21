@@ -79,6 +79,7 @@ ver(s == 200 and r['vidas'] == 25 and r['combate']['nombre'] == 'Bea' and len(r[
 ver(post('/api/espada', {'equipo': [{'especie': 5000}]})[0] == 400 and espada.estado()['equipo'][0]['especie'] == 831, 'un número de Pokédex imposible se rechaza y no cambia nada')
 ver(post('/api/espada', {'vidas': -3})[1]['vidas'] == 0, 'las vidas no bajan de 0')
 ver(b'Pokelocke Sword' in get('/overlay')[1], 'con Espada elegido, /overlay es el layout de Espada')
+ver('Pokelocke Sword' in web.contrato_html() and 'Mega Pokelocke Y' not in web.contrato_html(), 'con Espada elegido, el contrato es el de Espada')
 post('/api/ajustes', {'base': 'y'})
 ver(b'Mega Pokelocke Y' in get('/overlay')[1] and espada.base() == 'y', 'y con Y elegido, el de siempre')
 comun.biblio.pop('espada', None)

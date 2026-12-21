@@ -173,6 +173,19 @@ def quitar_dinamax(mods, romfs):
     return cambiados
 
 
+def hay_python():
+    """PokeFeur necesita Python 3 (lo busca como «py -3», «python» o «python3»); el Pokelocke instalado no lo lleva."""
+    for orden in (['py', '-3', '--version'], ['python', '--version'], ['python3', '--version']):
+        try:
+            r = subprocess.run(orden, capture_output=True, text=True, timeout=15,
+                               creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if (r.stdout + r.stderr).strip().startswith('Python 3'):
+            return True
+    return False
+
+
 def pokefeur(romfs, exefs):
     r"""Randomiza Espada con PokeFeur (lo descarga a tools/pokefeur la primera vez) con las normas de Pokelocke Sword,
     sin su ventana, y pasa el mod al Ryujinx de Pokelocke: PokeFeur solo sabe instalarlo en %AppData%\Ryujinx."""
@@ -181,6 +194,9 @@ def pokefeur(romfs, exefs):
         raise RuntimeError('Falta Ryujinx: tiene que estar en tools/ryujinx (Ryujinx.exe).')
     if jugando():
         raise RuntimeError('Cierra Ryujinx antes de randomizar.')
+    if not hay_python():
+        raise RuntimeError('Para randomizar Espada hace falta Python 3. Instálalo desde python.org (marca «Add python.exe '
+                           'to PATH»), cierra y abre Pokelocke y vuelve a pulsar «Randomizar…».')
     raiz = comun.TOOLS / 'pokefeur'
     ps1 = next(raiz.rglob('CustomSwShRandomizer.ps1'), None) if raiz.exists() else None
     if not ps1:

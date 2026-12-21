@@ -145,8 +145,9 @@ CONTRATO_PANTALLA = '''<style>
 
 
 def contrato_html():
-    """normas/normas.html con sus imágenes servidas por la app y, si ya se ha firmado, los huecos rellenos."""
-    html = (comun.NORMAS / 'normas.html').read_text(encoding='utf-8')
+    """El contrato del juego elegido (normas.html de Y o normas-espada.html) con sus imágenes servidas por la app y,
+    si ya se ha firmado, los huecos rellenos (los dos contratos tienen los mismos huecos)."""
+    html = (comun.NORMAS / ('normas-espada.html' if espada.base() == 'espada' else 'normas.html')).read_text(encoding='utf-8')
     html = html.replace('src="../assets/', 'src="/assets/').replace('src="img/', 'src="/docs/img/')
     html = html.replace('</head>', CONTRATO_PANTALLA + '</head>', 1)
     html = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*<link href="https://fonts\.googleapis\.com/[^"]+" rel="stylesheet">',
