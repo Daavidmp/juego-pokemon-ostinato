@@ -19,6 +19,12 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#061128
 .digito i{position:absolute;left:0;right:0;top:36px;height:3px;background:#000}
 .panel{background:#35B6FF;border-radius:24px 6px 24px 6px;box-shadow:0 0 18px #35B6FF}
 .panel>.dentro{position:absolute;inset:3px;background:#0A1330;border-radius:21px 4px 21px 4px}
+.lider{position:relative;overflow:hidden;border:2px solid #26335C;border-radius:12px 3px 12px 3px;background:#18203A}
+.lider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) brightness(.5)}
+.lider span{position:absolute;left:0;right:0;bottom:0;padding:8px 0 1px;text-align:center;font-family:Bungee,sans-serif;font-size:12px;line-height:14px;color:#6B7AA6;background:linear-gradient(rgba(4,6,13,0),rgba(4,6,13,.95))}
+.lider.hecho{border-color:#35B6FF;box-shadow:0 0 10px #35B6FF}
+.lider.hecho img{filter:none}
+.lider.hecho span{color:#fff}
 </style>
 </head><body>
 <div id="raiz">
@@ -51,8 +57,8 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#061128
   <img class="a" src="/assets/espada-logo.png" alt="Pokelocke Sword" style="left:1450px;top:14px;width:460px;height:258px">
 
   <!-- vidas -->
-  <div class="a panel" style="left:1460px;top:410px;width:440px;height:650px">
-    <div class="dentro" style="padding:14px 20px 20px;display:flex;flex-direction:column;justify-content:space-between">
+  <div class="a panel" style="left:1460px;top:410px;width:440px;height:490px">
+    <div class="dentro" style="padding:14px 20px 18px;display:flex;flex-direction:column;overflow:hidden">
       <img src="/assets/espada-grabado.png" alt="" style="position:absolute;left:0;top:0;width:434px;height:644px;opacity:.35">
       <div style="position:relative;display:flex;align-items:center;justify-content:space-between">
         <div style="display:flex;align-items:baseline;gap:12px">
@@ -61,8 +67,13 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#061128
         </div>
         <img src="/assets/vial.png" alt="Vial" style="width:51px;height:66px;image-rendering:pixelated">
       </div>
-      <div id="corazones" style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 0;justify-items:center"></div>
+      <div id="corazones" style="position:relative;flex:1;padding-top:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:space-between;justify-items:center"></div>
     </div>
+  </div>
+
+  <!-- líderes de gimnasio: en gris hasta ganarlos (los ganados son los combates de antes del siguiente) -->
+  <div class="a panel" style="left:1460px;top:916px;width:440px;height:144px">
+    <div class="dentro" id="lideres" style="padding:10px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px"></div>
   </div>
 </div>
 
@@ -79,7 +90,9 @@ const CORAZON = ['M2 0h3v1h-3zM8 0h3v1h-3zM1 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM1
   'M2 1h3v1h-3zM8 1h3v1h-3zM1 2h1v1h-1zM4 2h2v1h-2zM7 2h5v1h-5zM1 3h1v1h-1zM3 3h9v1h-9zM1 4h10v1h-10zM1 5h10v1h-10zM2 6h8v1h-8zM3 7h6v1h-6zM4 8h4v1h-4zM5 9h2v1h-2z',
   'M11 4h1v1h-1zM11 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM8 8h1v1h-1zM7 9h1v1h-1zM6 10h1v1h-1z', 'M2 2h2v1h-2zM2 3h1v1h-1z'];
 const VIVA = ['#000', '#E3262E', '#A3121F', '#FFF'], PERDIDA = ['#000', '#26335C', '#1B2547', '#3A4A7A'];
-const corazon = (c) => `<svg width="78" height="72" viewBox="0 0 13 12" shape-rendering="crispEdges" aria-hidden="true">${CORAZON.map((d, i) => `<path d="${d}" fill="${c[i]}"/>`).join('')}</svg>`;
+const corazon = (c) => `<svg width="66" height="61" viewBox="0 0 13 12" shape-rendering="crispEdges" aria-hidden="true">${CORAZON.map((d, i) => `<path d="${d}" fill="${c[i]}"/>`).join('')}</svg>`;
+
+const LIDERES = ['Milo', 'Nessa', 'Kabu', 'Bea', 'Opal', 'Gordie', 'Piers', 'Raihan'];
 
 let pintado = '';
 function pintar(e) {
@@ -93,6 +106,9 @@ function pintar(e) {
   const c = s.combate || {};
   $('c-nombre').textContent = c.nombre || '—';
   $('c-detalle').textContent = c.detalle || '';
+  const ganados = Number(c.indice) || 0;
+  $('lideres').innerHTML = LIDERES.map((n, i) => `<div class="lider${i < ganados ? ' hecho' : ''}">`
+    + `<img src="/assets/espada-lider-${n.toLowerCase()}.png" alt=""><span>${n}</span></div>`).join('');
   const cap = String(c.cap ?? '').padStart(2, '0').slice(-2);
   $('c-d1').textContent = cap[0]; $('c-d2').textContent = cap[1];
   const eq = (s.equipo || []).concat([null, null, null, null, null, null]).slice(0, 6);
