@@ -1,0 +1,57 @@
+SKILLS Y HERRAMIENTAS DEL TRÁILER «LA PUERTA GRANDE» (2026-12-22)
+=======================================================================
+
+SKILLS DE CLAUDE CODE INSTALADAS
+--------------------------------
+Están en ~/.claude/skills. Antes de instalarlas se revisó su código: no traen hooks, ni servidores MCP, ni conexiones
+a internet, ni leen claves.
+
+claude-drawing (cloveric/claude-drawing-skill, MIT)
+  Dibujo procedural con código (numpy y Pillow), con 83 estilos.
+  USADA para las pruebas de estilo:
+    - teatro de sombras (lib/shadowpuppet.py);
+    - ánfora griega de figuras negras (lib/blackfigure.py);
+    - caballeros marioneta articulados dibujados por código, translúcidos y opacos.
+  Las tres se descartaron: los diseños hechos por código «están raros». De ahí salió la idea del teatrillo de
+  marionetas, que luego se hizo con Firefly.
+
+code-video (Win-Hao/code-video, MIT)
+  Vídeos con código: Canvas, SVG o p5.js, con Playwright y ffmpeg.
+  Instalada, NO usada.
+
+animate (cth9191/animate, MIT)
+  Animaciones procedurales con estilos y música sintetizada.
+  Instalada, NO usada.
+
+svg-animations (supermemoryai/skills, MIT)
+  Ilustración y animación en SVG.
+  Instalada, NO usada.
+
+remotion-best-practices, remotion-create, remotion-render, remotion-studio (remotion-dev/skills, oficiales)
+  Vídeo con React y Remotion.
+  Instaladas, NO usadas.
+
+
+HERRAMIENTAS USADAS DE VERDAD
+-----------------------------
+Adobe Firefly
+  Todos los diseños: las marionetas y los objetos sobre verde puro, y los decorados en 16:9.
+  Claude solo pasa los prompts y las referencias de estilo.
+
+Python: Pillow + numpy
+  El recorte del verde y toda la animación, en scripts/marionetas_*.py:
+    - cada figura se mueve entera, por claves;
+    - sombras, estelas de las armas, chispas, polvo, lluvia, relámpagos, luces y temblores de cámara.
+
+imageio-ffmpeg (el ffmpeg que trae)
+  Codifica cada acto en libx264 y monta el tráiler con fundidos (xfade), en scripts/montar_trailer.py.
+
+Georgia Bold (fuente de Windows)
+  El nivel bordado en los estandartes.
+
+
+PENDIENTE
+---------
+Suno     la música; el prompt está en GUION.md.
+PixelLab conectado, pero en esta etapa no se ha usado. Se usó para los sprites de la versión en pixel art, ya
+         descartada.
