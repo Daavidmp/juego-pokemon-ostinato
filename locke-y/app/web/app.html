@@ -1168,7 +1168,7 @@
     <section class="tb-hud tb-carta tb-marcador" id="es-marcador" aria-label="Vidas"></section>
     <img class="es-mapa-logo" src="/assets/espada-logo.png" alt="Pokelocke Sword">
     <div class="es-mapa-botones">
-      <button class="btn btn-neutro" type="button" id="es-ir-panel">Panel del locke</button>
+      <button class="btn btn-neutro" type="button" id="es-ir-hex">PokéHex</button>
       <button class="btn btn-neutro" type="button" data-cambiar-juego>Cambiar de juego</button>
       <button class="btn btn-rojo" type="button" id="es-mapa-jugar">Jugar</button>
     </div>
@@ -1756,6 +1756,31 @@
   </main>
 </section>
 
+<!-- ============ POKÉHEX DE SWORD ============ -->
+<section class="vista" id="v-eshex">
+  <header>
+    <div class="marca"><button class="btn btn-neutro" type="button" id="eh-salir">‹ Mapa</button><span class="titulo">PokéHex · Sword</span></div>
+    <button class="btn btn-neutro" type="button" id="eh-panel">Panel del locke</button>
+  </header>
+  <main class="contenido" style="display: flex; flex-direction: column; gap: 16px;">
+    <div class="error oculto" id="eh-error" role="alert"></div>
+    <form class="tarjeta" id="eh-entrar" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: end;">
+      <label class="campo">Contraseña<input type="password" id="eh-pass" autocomplete="current-password"></label>
+      <button class="btn btn-rojo" type="submit">Entrar</button>
+    </form>
+    <div id="eh-dentro" class="oculto" style="display: flex; flex-direction: column; gap: 16px;">
+      <p class="aviso-hex">Con el juego cerrado. Antes de guardar se deja una copia de la partida (main.pokehex-antes).</p>
+      <div class="hex-equipo" id="eh-huecos"></div>
+      <form class="tarjeta oculto" id="eh-editor" style="display: flex; flex-direction: column; gap: 14px;"></form>
+      <form class="tarjeta" id="eh-clave" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: end;">
+        <label class="campo">Contraseña actual<input type="password" id="eh-actual" autocomplete="current-password" required></label>
+        <label class="campo">Contraseña nueva<input type="password" id="eh-nueva" autocomplete="new-password" minlength="4" required></label>
+        <button class="btn btn-neutro" type="submit">Cambiar contraseña</button>
+      </form>
+    </div>
+  </main>
+</section>
+
 <!-- ============ POKÉHEX ============ -->
 <section class="vista" id="v-pokehex">
   <header>
@@ -2014,7 +2039,7 @@ $('es-rom').onclick = () => api('/api/espada/rom');
 $('es-pokefeur').onclick = () => api('/api/espada/pokefeur');
 $('es-jugar').onclick = () => api('/api/espada/jugar', {juego: true});
 $('es-mapa-jugar').onclick = () => $('es-jugar').click();
-$('es-ir-panel').onclick = () => $('es-mapa').classList.add('oculto');
+$('es-ir-hex').onclick = () => abrirEsHex();
 $('es-ver-mapa').onclick = () => $('es-mapa').classList.remove('oculto');
 // ---------- tablero de Galar (Pokelocke Sword) ----------
 // casillas del mapa de Galar (assets/espada-tablero.jpg, px de 1584×672), en el orden de la historia de Espada.
@@ -5577,7 +5602,7 @@ function pintar(e) {
     c.textContent = e.conectado ? 'Leyendo el juego' : 'Esperando al juego…';
     return;
   }
-  if (hex.abierto) return;
+  if (hex.abierto || eh.abierto) return;
   if (t && (!t.fin || (t.error && t.mensaje !== errorVisto))) pintarModal(t);
   else cerrarModal();
   if (enviado && t && t.fin) {                         // preparado: de vuelta a la biblioteca (si falló, se sigue en esta pantalla)
@@ -5976,6 +6001,83 @@ function pintarMochila() {
     } catch (e) { alert(e.message); }
   };
 }
+
+// ---------- PokéHex de Sword (solo el equipo) ----------
+const eh = {abierto: false, token: null, datos: null, equipo: [], sel: null};
+const STATS8 = ['PS', 'Atq', 'Def', 'Vel', 'AtE', 'DfE'];
+function ehError(m) { $('eh-error').textContent = m || ''; $('eh-error').classList.toggle('oculto', !m); }
+async function ehApi(que, d = {}) {
+  ehError();
+  const r = await fetch('/api/espada/hex/' + que, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({...d, token: eh.token})});
+  const j = await r.json();
+  if (j.error) { ehError(j.error); throw new Error(j.error); }
+  return j;
+}
+// cada vez que se abre, pide la contraseña
+function abrirEsHex() {
+  Object.assign(eh, {abierto: true, token: null, sel: null});
+  ehError(); $('eh-pass').value = '';
+  $('eh-entrar').classList.remove('oculto'); $('eh-dentro').classList.add('oculto');
+  vista('eshex'); $('eh-pass').focus();
+}
+function cerrarEsHex(mapa) {
+  eh.abierto = false; eh.token = null;
+  $('es-mapa').classList.toggle('oculto', !mapa);
+  vista('espada'); pintado = ''; if (ultimo) pintar(ultimo);
+}
+const ehLista = (pares, sel) => pares.map(([v, n]) => `<option value="${v}"${+v === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+function ehPintar() {
+  const D = eh.datos;
+  $('eh-huecos').innerHTML = eh.equipo.map((p, i) => `<button type="button" class="hex-poke" data-eh="${i}" aria-pressed="${eh.sel === i}"><b>${esc(p.huevo ? 'Huevo' : p.mote)}</b><span>${p.huevo ? 'Sin abrir' : `${esc(D.especies[p.especie])} · Nv. ${p.nivel}`}</span><span>${p.huevo ? '' : `${p.ps}/${p.stats[0]} PS${p.shiny ? ' · ★' : ''}`}</span></button>`).join('') || '<p class="suave">El equipo está vacío.</p>';
+  const p = eh.equipo[eh.sel], ed = $('eh-editor');
+  ed.classList.toggle('oculto', !p || p.huevo);
+  if (!p || p.huevo) return;
+  const num = (id, txt, v, min, max) => `<label class="campo">${txt}<input type="number" id="${id}" min="${min}" max="${max}" value="${v}" required></label>`;
+  const seis = (clave, max) => `<div class="hex-seis">${STATS8.map((s, k) => `<label>${s}<input type="number" min="0" max="${max}" data-eh-${clave}="${k}" value="${p[clave][k]}" required></label>`).join('')}</div>`;
+  ed.innerHTML = `<h2>${esc(p.mote)} <span class="suave">(${esc(D.especies[p.especie])}) · ${p.stats.map((v, k) => `${STATS8[k]} ${v}`).join(' · ')}</span></h2>
+    <div class="hex-form">
+      <label class="campo">Mote<input id="eh-mote" maxlength="12" value="${esc(p.mote)}" required></label>
+      ${num('eh-nivel', 'Nivel', p.nivel, 1, 100)}
+      <label class="campo">Naturaleza<select id="eh-naturaleza">${ehLista(D.naturalezas.map((n, i) => [i, n]), p.naturaleza)}</select></label>
+      <label class="campo">Objeto que lleva<select id="eh-objeto">${ehLista(D.objetos.map((n, i) => [i, i ? n : '(nada)']).filter(([i, n]) => i === 0 || i === p.objeto || (n && !n.startsWith('?'))), p.objeto)}</select></label>
+      ${p.movimientos.map((m, k) => `<label class="campo">Movimiento ${k + 1}<select data-eh-mov="${k}">${ehLista([[0, '(ninguno)'], ...D.movimientos], m)}</select></label>`).join('')}
+      <label class="check"><input type="checkbox" id="eh-shiny"${p.shiny ? ' checked' : ''}> Variocolor (shiny)</label>
+    </div>
+    <div><b>IV (0-31)</b>${seis('ivs', 31)}</div>
+    <div><b>EV (0-252, 510 en total)</b>${seis('evs', 252)}</div>
+    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+      <button class="btn btn-neutro" type="submit" value="curar">Curar del todo</button>
+      <button class="btn btn-rojo" type="submit">Guardar cambios</button>
+    </div>`;
+}
+$('eh-entrar').onsubmit = async (ev) => {
+  ev.preventDefault();
+  try {
+    eh.datos = await ehApi('entrar', {clave: $('eh-pass').value});
+    eh.token = eh.datos.token;
+    $('eh-entrar').classList.add('oculto'); $('eh-dentro').classList.remove('oculto');
+    eh.equipo = []; ehPintar();
+    eh.equipo = (await ehApi('leer')).equipo; ehPintar();
+  } catch (e) { /* ya está en eh-error */ }
+};
+$('eh-huecos').onclick = (ev) => { const b = ev.target.closest('[data-eh]'); if (b) { eh.sel = +b.dataset.eh; ehPintar(); } };
+$('eh-editor').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const nums = (sel) => [...document.querySelectorAll(sel)].map((x) => +x.value);
+  const cambios = {mote: $('eh-mote').value, nivel: +$('eh-nivel').value, naturaleza: +$('eh-naturaleza').value,
+    objeto: +$('eh-objeto').value, shiny: $('eh-shiny').checked, movimientos: nums('[data-eh-mov]'),
+    ivs: nums('[data-eh-ivs]'), evs: nums('[data-eh-evs]'), curar: ev.submitter?.value === 'curar'};
+  try { eh.equipo = (await ehApi('pokemon', {hueco: eh.sel, cambios})).equipo; ehPintar(); } catch (e) { /* en eh-error */ }
+};
+$('eh-clave').onsubmit = async (ev) => {
+  ev.preventDefault();
+  try {
+    await ehApi('clave', {actual: $('eh-actual').value, nueva: $('eh-nueva').value});
+    $('eh-clave').reset(); alert('Contraseña cambiada. Entra con la nueva.'); abrirEsHex();
+  } catch (e) { /* en eh-error */ }
+};
+$('eh-salir').onclick = () => cerrarEsHex(true);
+$('eh-panel').onclick = () => cerrarEsHex(false);
 
 $('b-hex-cancelar').onclick = () => $('hex-clave').classList.add('oculto');
 $('hex-form-clave').onsubmit = async (ev) => {

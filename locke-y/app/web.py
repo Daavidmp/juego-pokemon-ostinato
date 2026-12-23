@@ -17,6 +17,7 @@ import comun
 import conexion
 import emulador
 import espada
+import espada_hex
 import guardado
 import locke
 import pokehex
@@ -513,6 +514,8 @@ class Servidor(BaseHTTPRequestHandler):
                 comun.guardar()
         elif ruta.startswith('/api/online/'):
             return conexion.online_accion(ruta.rsplit('/', 1)[1], d)
+        elif ruta.startswith('/api/espada/hex/'):
+            return espada_hex.accion(ruta.rsplit('/', 1)[1], d)
         elif ruta.startswith('/api/pokehex/'):
             return guardado.pokehex_accion(ruta.rsplit('/', 1)[1], d)
         else:

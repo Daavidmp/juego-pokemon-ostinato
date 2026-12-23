@@ -33,10 +33,10 @@ POKEFEUR_ZIP = 'https://github.com/JonatanUHC/PokeFeurRandomSWSH/archive/e69afd5
 # lo que PokeFeur deja en el Ryujinx de %AppData%: el mod, su lista activada y la config del módulo en juego (exlaunch)
 POKEFEUR_RUTAS = (f'mods/contents/{ESPADA_ID}', f'games/{ESPADA_ID.lower()}/mods.json', 'sdcard/config/swsh-mods-exl')
 # las normas de Pokelocke Sword en PokeFeur (sin ventana): fuerza parecida a la del original (sube sola con la historia),
-# entrenadores +20 % de nivel y sin legendarios, combates importantes con 6, MT y DT al azar, intercambios al azar sin
+# entrenadores +35 % de nivel y sin legendarios, combates importantes con 6, MT y DT al azar, intercambios al azar sin
 # legendarios, evoluciones por intercambio a nivel, level caps de los líderes en el juego y shinies visibles en el mapa
 POKEFEUR_NORMAS = ['-GameVersion', 'Sword', '-TrainerSpeciesMode', 'SimilarBST', '-TrainerMoveMode', 'LastLevelUp4',
-                   '-TrainerLevelMultiplier', '1.2', '-ForceBossTeamsToSix', '-BossTeamsToSixScope', 'MajorBosses',
+                   '-TrainerLevelMultiplier', '1.35', '-ForceBossTeamsToSix', '-BossTeamsToSixScope', 'MajorBosses',
                    '-TrainerLegendaryPolicy', 'None', '-GrassEncounterMode', 'SimilarBST', '-StaticEncounterMode', 'SimilarBST',
                    '-GiftMode', 'SimilarBST', '-StarterMode', 'SimilarBST', '-TradeMode', 'Random',
                    '-TmMoveMode', 'Random', '-RandomizeTechnicalRecords', '-NormalizeTradeEvolutions:$true',

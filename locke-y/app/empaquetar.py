@@ -120,6 +120,9 @@ def pyinstaller():
              # opciones de la biblioteca: vídeo de normas, guía y contrato (se rellena con la firma)
              ('video/normas.mp4', 'video'), ('guia/Guia-Mega-Pokelocke-Y.pdf', 'guia'),
              ('normas/normas.html', 'normas'), ('normas/normas-espada.html', 'normas'), ('normas/img', 'normas/img'),
+             ('espada/datos_juego/json/pokemon.json', 'espada/datos_juego/json'),
+             ('espada/datos_juego/json/movimientos.json', 'espada/datos_juego/json'),
+             ('espada/datos_juego/json/textos.json', 'espada/datos_juego/json'),
              (version_app(), 'app')]          # la versión, para comparar con la del servidor al buscar actualizaciones
     args = [str(Path(sys.executable).parent / 'pyinstaller'), '--noconfirm', '--clean', '--onedir', '--noconsole', '--noupx',
             '--name', 'Pokelocke', '--icon', str(RAIZ / 'assets' / 'icono.ico'), '--version-file', str(version_pyinstaller()),
